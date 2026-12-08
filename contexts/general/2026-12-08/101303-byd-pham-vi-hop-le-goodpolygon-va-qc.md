@@ -1,15 +1,17 @@
 # Đánh giá tính hợp lệ dữ liệu, Phạm vi gán nhãn, Goodpolygon và Kiểm duyệt Warning (V1.2 & SOP)
 
-Nguồn gốc: `versions/haiwai-v1.2/full-spec.md` (Mục `1`, `3.1.1`, `3.1.2`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `2.3.1`, `3.1`, `3.10`), và `guides/06-goodpolygon-va-kiem-duyet.md`.
+Nguồn gốc: `versions/haiwai-v1.2/full-spec.md` (Mục `1`, `3.1.1`, `3.1.2`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `2.3.1`, `3.1`, `3.10`), `versions/300-10-v3.2.1/full-spec.md` (Mục `4.1`, `5`), và `guides/06-goodpolygon-va-kiem-duyet.md`.
 
 ## Tiêu chí đánh dấu Task không hợp lệ trước khi gán nhãn
 
-Nếu tồn tại **bất kỳ một trong 8 điều kiện** sau, đánh dấu tác vụ là **Dữ liệu không hợp lệ (`无效数据`)**, chọn đúng lý do tương ứng và nộp trực tiếp (không gán nhãn):
+Nếu tồn tại **bất kỳ một trong 8 điều kiện** sau, đánh dấu tác vụ là **Dữ liệu không hợp lệ (`无效数据` / `Invalid Scenario`)**, chọn đúng lý do tương ứng và nộp trực tiếp (không gán nhãn):
 
-- **Phạm vi tác nghiệp liên tục `< 150 m`:** Là lý do không hợp lệ phổ biến nhất ở dữ liệu nước ngoài. Dùng phím `M` (`Measure Distance`) đo chiều dài phần bản đồ nền point cloud tác nghiệp được dọc quỹ đạo (cho phép sai số vài mét; với cua gắt, rẽ trái/phải, quay đầu thì đo dọc theo cung tròn).
-- **Bản đồ nền chồng tầng theo phương thẳng đứng:** Xuất hiện các tuyến đường cắt nhau / chồng nhiều tầng (cầu vượt, hầm) trên bản đồ nền.
+- **Phạm vi tác nghiệp liên tục ngắn hơn ngưỡng tối thiểu:**
+  - Theo **`Nước ngoài V1.2` + SOP (`< 150 m`):** Lý do không hợp lệ phổ biến nhất ở dữ liệu nước ngoài. Dùng phím `M` (`Measure Distance`) đo chiều dài phần bản đồ nền point cloud tác nghiệp được dọc quỹ đạo (cho phép sai số vài mét; với cua gắt, rẽ trái/phải, quay đầu thì đo dọc theo cung tròn).
+  - Đối chiếu **`300-10 v3.2.1` (Mục `5`):** Ngưỡng chiều dài liên tục là **`≥ 180 m`** (tạm không áp dụng ràng buộc này cho cua gắt, rẽ trái/phải, quay đầu).
+- **Bản đồ nền chồng tầng theo phương thẳng đứng:** Xuất hiện các tuyến đường cắt nhau / chồng nhiều tầng (cầu vượt, hầm) trên bản đồ nền (ảnh mẫu: `assets/sop/sop_08_img_doxcnYKdPs.png`).
 - **Quỹ đạo thu thập phần lớn trong bãi đỗ xe:** Bao gồm cả bãi đỗ xe nổi trên mặt đất và hầm đỗ xe ngầm.
-- **Lệch ánh xạ (`映射偏离`):** Kết quả gán khớp với ảnh BEV nhưng khi chiếu ngược sang ảnh 2D bị lệch vị trí rõ rệt.
+- **Lệch ánh xạ (`映射偏离` / `Mapping drift`):** Kết quả gán khớp với ảnh BEV nhưng khi chiếu ngược sang ảnh 2D bị lệch vị trí rõ rệt.
 - **Vạch làn không rõ ràng (`车道线不清晰`):** Không nhận diện được đặc trưng các vạch làn then chốt (gặp ca chưa chắc chắn cần phản hồi trao đổi).
 - **Thiếu hụt đám mây điểm nghiêm trọng (`点云缺失严重`):** Tỷ lệ thiếu point cloud tại vùng lõi **vượt quá `30%`**.
 - **Xe thu thập đi ngược chiều (`采集车逆行`):** Hướng di chuyển của xe thu thập ngược chiều quy định của đường.
@@ -19,8 +21,8 @@ Nếu tồn tại **bất kỳ một trong 8 điều kiện** sau, đánh dấu 
 
 Một đối tượng chỉ được gán nhãn khi thỏa mãn **đồng thời 2 điều kiện**:
 
-- **Vùng bản đồ nền hợp lệ (`有效底图区域`):** Khu vực có **màu xám đậm** trên BEV (độ tin cậy point cloud cao). Khu vực màu **xám trắng hoặc đen** (point cloud kém hoặc không có) là vùng không hợp lệ.
-- **Vùng đường hợp lệ (`有效道路区域`):** Khu vực nằm **giữa mép trong của hai dải cách ly vật lý hai bên đường** (hộ lan, lan can, dải cây xanh, bụi cây hoặc tổ hợp hộ lan + bụi cây). Đối tượng ngoài dải cách ly vật lý không cần gán.
+- **Vùng bản đồ nền hợp lệ (`有效底图区域`):** Khu vực có **màu xám đậm** trên BEV (độ tin cậy point cloud cao). Khu vực màu **xám trắng hoặc đen** (point cloud kém hoặc không có) là vùng không hợp lệ (ảnh mẫu: `assets/haiwai-v1.2/p27_01_xref246.png`).
+- **Vùng đường hợp lệ (`有效道路区域`):** Khu vực nằm **giữa mép trong của hai dải cách ly vật lý hai bên đường** (hộ lan, lan can, dải cây xanh, bụi cây hoặc tổ hợp hộ lan + bụi cây). Đối tượng ngoài dải cách ly vật lý không cần gán (ảnh mẫu: `assets/haiwai-v1.2/p28_01_xref249.png`).
 
 ## Quy tắc gán nhãn làn đối diện và ngưỡng đoạn rõ 50 mét
 
@@ -39,16 +41,10 @@ Mỗi tác vụ có **tối đa MỘT `Goodpolygon`** duy nhất, vẽ bằng c�
 - **Hai cạnh song song hướng đường đối với `Roadedge`:** Đặt **ra ngoài `Roadedge` khoảng `1/2` bề rộng làn**.
 - **Hai cạnh song song hướng đường đối với `RoadMarker`:** Đặt **sát cạnh ngay bên ngoài**, tuyệt đối không cắt qua `RoadMarker`.
 
-## Quy trình kiểm duyệt Warning Tool trước khi nộp
+## Quy trình kiểm duyệt Warning Tool và tiêu chuẩn chất lượng QC
 
-- Mở `Warning Tool` ở bảng bên phải (đóng vai trò QC checklist bắt buộc).
+- Mở `Warning Tool` ở bảng bên phải (đóng vai trò QC checklist bắt buộc — ảnh: `assets/sop/sop_05_img_OjZodMQgjo.png`).
 - Kiểm tra lần lượt từng mục cảnh báo: lỗi thật đã sửa xong → bấm **`Confirm`**; cảnh báo giả (`false alarm`) → bấm **`Ignore`**.
 - Bấm **`Refresh`** để xác nhận không còn cảnh báo nào chưa xử lý. **Chỉ được nộp (submit) sau khi 100% cảnh báo đã được xác nhận.**
 - Kiểm tra chéo chiếu ngược 2D (`2D Focus` / `Alt + 1`) để loại trừ lỗi cao độ bất thường trên `Roadedge` và `RoadMarker`.
-
-## Ảnh mẫu BEV đánh giá tính hợp lệ và phạm vi gán nhãn
-
-- `assets/sop/sop_08_img_doxcnYKdPs.png`: Ví dụ tác vụ không hợp lệ do bản đồ nền có tuyến đường cắt/chồng tầng theo phương thẳng đứng.
-- `assets/haiwai-v1.2/p27_01_xref246.png`: Phân biệt vùng bản đồ nền hợp lệ màu xám đậm (mũi tên đỏ) và vùng không hợp lệ màu xám trắng/đen (mũi tên vàng).
-- `assets/haiwai-v1.2/p28_01_xref249.png`: Minh họa vùng đường hợp lệ nằm bên trong mép hai dải cách ly vật lý; vùng ngoài dải cách ly (mũi tên vàng) không gán nhãn.
-
+- **Tiêu chuẩn KPI độ chính xác nghiệm thu (tham chiếu `300-10 v3.2.1` Phụ lục `4.1`):** Phần tử trọng yếu đạt **`≥ 99.5%`**, phần tử không trọng yếu đạt **`≥ 98%`**, và tỷ lệ đạt chuẩn tổng thể bàn giao nhà cung cấp đạt **`≥ 98%`**.

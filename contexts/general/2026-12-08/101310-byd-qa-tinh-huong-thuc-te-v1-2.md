@@ -4,12 +4,12 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
 
 ## Tình huống 1 — Khoảng hở Roadedge tại hốc vỉa hè lát đá có hàng rào sắt
 
-- **Kết luận:** **Bắt buộc gán `Roadedge`**, không để trống khoảng hở giữa hai đoạn `Flat_curb` và `Height-varying curb` khi phía sau hốc lát đá có hàng rào sắt bịt kín và vạch đỗ xe máy/xe đạp (không phải ngã rẽ cho ô tô).
+- **Kết luận:** **Bắt buộc gán `Roadedge`**, không để trống khoảng hở giữa hai đoạn `Flat_curb` và `Height-varying curb` khi phía sau hốc lát đá có hàng rào sắt bịt kín và vạch đỗ xe máy/xe đạp (không phải ngã rẽ cho ô tô; ảnh thực tế: `assets/haiwai-v1.2/qa_01_roadedge_recess.jpg`).
 - **Cách vẽ & thuộc tính:** Vẽ nối tiếp dọc **mép ngoài tiếp giáp giữa mặt đường nhựa và nền đá** cho đồng nhất toàn tuyến; đoạn hạ cốt phẳng ngang mặt đường để `Flat_curb` (`平路沿`), đoạn bó vỉa bắt đầu nhô cao rõ rệt ngắt đổi sang `Height-varying curb` (`高度变化路沿`). *(Căn cứ: V1.2 Mục `2.3`, `3.1.6 (7, 9)`.)*
 
 ## Tình huống 2 — Vị trí Lane trên đường có chỗ đỗ xe theo V1.2
 
-- **Kết luận:** **`Lane` đặt chính giữa phần mặt đường lưu thông KHÔNG TÍNH khu đỗ xe** — tức tính từ ranh giới khu đỗ xe (vạch biên chỗ đỗ hoặc mép hông/bánh xe dãy xe đỗ) tới `Border` trung tâm hoặc mép đường đối diện. **Không** vẽ `Lane` cho khu đỗ xe.
+- **Kết luận:** **`Lane` đặt chính giữa phần mặt đường lưu thông KHÔNG TÍNH khu đỗ xe** — tức tính từ ranh giới khu đỗ xe (vạch biên chỗ đỗ hoặc mép hông/bánh xe dãy xe đỗ) tới `Border` trung tâm hoặc mép đường đối diện (ảnh: `assets/haiwai-v1.2/p64_02_xref449.png`, `assets/haiwai-v1.2/p65_01_xref453.png`). **Không** vẽ `Lane` cho khu đỗ xe.
 - **Theo bề rộng tổng (gồm chỗ đỗ — Mục `3.7 V1.2`):**
   - Tổng rộng `< 6 m`: vẽ `1` `Lane` giữa phần không tính chỗ đỗ; nếu phần không tính chỗ đỗ **`> 3.5 m`** thì gán `Làn siêu rộng không vạch nước ngoài`.
   - Tổng rộng `≥ 6 m`: đoạn có chỗ đỗ vẽ giữa phần không tính chỗ đỗ; tại vị trí **hết chỗ đỗ xe**, tạo nối topo **`1 tách nhiều`** chia đều `3 m`/làn cho đoạn rộng phía sau.
@@ -27,8 +27,8 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
 
 ## Tình huống 5 — Lane sau Stopline xe cơ giới khi có khu chờ xe phi cơ giới trước ngã tư
 
-- **Kết luận:** **KHÔNG vẽ tiếp `Lane` sau `Stopline` xe cơ giới.** `Lane` đi vào nút giao dừng lại ngay tại `Stopline` xe cơ giới, không vẽ vượt vào khu chờ xe phi cơ giới hay vào trong ngã tư; chỉ vẽ `Lane` mới ở phía thoát ra bên kia ngã tư.
-- **Căn cứ:** Kịch bản vạch dừng kép (`3.1.7 (5)`) chỉ gán `Stopline` cho xe cơ giới, không gán `Stopline` cho xe phi cơ giới, không gán `Border` giữa hai vạch dừng, vùng giữa gán `RoadMarker` loại `Khu chờ xe phi cơ giới`. Cạnh Mặt nút giao nằm sát khít ngay sau `Stopline` xe cơ giới (`3.1.8 (7b)`). Nếu hết chỗ đỗ xe ngay sát `Stopline` thì dừng `Lane` tại `Stopline`, không tách `1 → N` sau `Stopline`. *(Ngoại lệ vẽ `Lane` qua vạch ngựa vằn chỉ áp dụng cho **khu chờ ô tô** ở Mục `3.8`, không áp dụng cho khu chờ xe phi cơ giới.)*
+- **Kết luận:** **KHÔNG vẽ tiếp `Lane` sau `Stopline` xe cơ giới.** `Lane` đi vào nút giao dừng lại ngay tại `Stopline` xe cơ giới, không vẽ vượt vào khu chờ xe phi cơ giới hay vào trong ngã tư; chỉ vẽ `Lane` mới ở phía thoát ra bên kia ngã tư (ảnh: `assets/haiwai-v1.2/p47_02_xref370.png`).
+- **Căn cứ:** Kịch bản vạch dừng kép (`3.1.7 (5)`) chỉ gán `Stopline` cho xe cơ giới, không gán `Stopline` cho xe phi cơ giới, không gán `Border` giữa hai vạch dừng, vùng giữa gán `RoadMarker` loại `Khu chờ xe phi cơ giới` (`Non-motorized vehicle waiting area`). Cạnh Mặt nút giao nằm sát khít ngay sau `Stopline` xe cơ giới (`3.1.8 (7b)`). Nếu hết chỗ đỗ xe ngay sát `Stopline` thì dừng `Lane` tại `Stopline`, không tách `1 → N` sau `Stopline`. *(Ngoại lệ vẽ `Lane` qua vạch ngựa vằn chỉ áp dụng cho **khu chờ ô tô** ở Mục `3.8`, không áp dụng cho khu chờ xe phi cơ giới.)*
 
 ## Tình huống 6 — Quy tắc khi nào Snap nối liền và khi nào để hở 40 cm giữa các đường khác thuộc tính
 
@@ -38,10 +38,3 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
   - **`Lane`:** Không nối khớp vào/ra vòng xuyến (`3.5`); cấm nối làn khẩn cấp / phi cơ giới (`3.1.4 (7)`); nhánh đường cấp thấp không nối topo vào đường chính (`3.10.1 (5)`); đi vào nút giao dừng tại `Stopline`.
   - **`Border`:** Khi nối đơn ↔ kép, đầu mút của **vạch còn lại** (góc lệch lớn hơn) trong cặp vạch kép để hở (`3.1.5 (8)`); giao cắt thực tế có miệng mở/khe hở thì vẽ rời theo thực tế (`3.1.5 (9)`).
   - **`Roadedge`:** Chỉ để hở `≤ 40 cm` tại biên ngã rẽ ngược chiều (`3.1.6 (10)`).
-
-## Ảnh BEV thực tế đi kèm các tình huống Q&A
-
-- `assets/haiwai-v1.2/qa_01_roadedge_recess.jpg`: Ảnh thực tế Tình huống 1 — khoảng hở hốc vỉa hè lát đá có hàng rào sắt giữa `30124-Roadedge Flat_curb` và `30125-Roadedge Height-varying curb`.
-- `assets/haiwai-v1.2/p64_02_xref449.png` và `assets/haiwai-v1.2/p65_01_xref453.png`: Ảnh thực tế Tình huống 2 & 3 — vị trí `Lane` đặt giữa `Border` trung tâm và ranh giới chỗ đỗ xe / bánh xe đỗ, cùng sơ đồ tách `1 → N` khi hết chỗ đỗ (`≥ 6 m`).
-- `assets/haiwai-v1.2/p47_02_xref370.png`: Ảnh minh họa Tình huống 5 — vạch dừng kép xe cơ giới + khu chờ xe phi cơ giới trước ngã tư (`Lane` dừng ngay tại `Stopline` xe cơ giới).
-
