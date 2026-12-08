@@ -1,0 +1,147 @@
+# 01. Sổ tay gán nhãn `Lane` — Đường tâm làn (V1.2)
+
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Lane` từ [`haiwai-v1.2/full-spec.md`](../versions/haiwai-v1.2/full-spec.md) (`Mục 2.1`, `3.1.4`, `3.2–3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Thuật ngữ topo](thuat-ngu/quan-he-topo.md) | [Làn thủy triều](thuat-ngu/lan-thuy-trieu.md)
+
+---
+
+## 1. Định nghĩa & Yêu cầu hình học
+
+- **Định nghĩa:** Đường nối **ảo** biểu đạt vị trí chính giữa làn đường, thể hiện hướng đi của làn và mối quan hệ kết nối giữa các làn với nhau.
+- **Dạng gán nhãn:** Đường (`polyline`).
+- **Hướng điểm:** Thứ tự điểm bắt buộc **khớp với hướng xe chạy** thực tế của làn đường.
+
+![Minh họa đường tâm làn](../assets/haiwai-v1.2/p02_01_xref94.png)
+
+---
+
+## 2. Bảng thuộc tính `Lane` (Mục 2.1.2)
+
+| Thuộc tính | Giá trị / Loại | Mô tả & Quy tắc nhận diện | Minh họa |
+| :--- | :--- | :--- | :--- |
+| `lane_id` | Tự động (`0, 1, 2...`) | Tự sinh sau khi vẽ | — |
+| `direction` | `Một chiều` (`单向`) / `Hai chiều` (`双向`) | Hướng lưu thông của làn | — |
+| `type` | **Làn thường** (`普通车道`) | Làn xe cơ giới thông thường | — |
+| `type` | **Làn thủy triều** (`潮汐车道`) | Làn đổi hướng theo lưu lượng, biên thường là 2 cặp vạch đứt kép vàng | ![Làn thủy triều](../assets/haiwai-v1.2/p03_01_xref102.png) |
+| `type` | **Làn biến đổi** (`可变车道`) | Chủ yếu tại nút giao, có chữ *"可变车道"* hoặc vạch răng cưa | ![Làn biến đổi](../assets/haiwai-v1.2/p03_02_xref104.png) |
+| `type` | **Làn khẩn cấp** (`应急车道`) | Làn lưu thông/dừng đỗ khẩn cấp | — |
+| `type` | **Làn xe phi cơ giới** (`非机动车道`) | Dành riêng cho xe phi cơ giới và xe máy | ![Làn xe phi cơ giới](../assets/haiwai-v1.2/p04_01_xref107.png) |
+| `type` | **Làn dành riêng cho xe buýt + Vịnh xe buýt `(V1.2)`** (`公交专用车道+公交港湾`) | Làn xe buýt độc lập (2 bên vạch đứt vàng, chữ *"公交专用车道"* / *"BUS"*, hoặc biển xanh xe buýt) **và toàn bộ phần vịnh dừng xe buýt ở Mục 3.3** | ![Làn xe buýt 1](../assets/haiwai-v1.2/p04_02_xref111.png)<br>![Làn xe buýt 2](../assets/haiwai-v1.2/p04_03_xref112.png)<br>![Biển xe buýt](../assets/haiwai-v1.2/p05_01_xref115.png) |
+| `type` | **Làn chờ** (`等待车道`) | Làn khu chờ rẽ trái/đi thẳng/rẽ phải tại nút giao | — |
+| `type` | **Làn khu vực không vạch** (`无线区域车道`) | Dùng cho các đường nối giao cắt trong kịch bản `N biến M` | — |
+| `type` | **Làn khu vực không vạch trước trạm thu phí** (`收费站前无线区域车道`) | Đoạn không vạch dẫn vào/ra trạm thu phí | — |
+| `type` | **Làn tàu điện (nước ngoài)** (`海外有轨电车车道`) | Chỉ gán khi có **cách ly vật lý** với làn cơ giới (áp dụng cả Hồng Kông) | ![Làn tàu điện](../assets/haiwai-v1.2/p05_02_xref116.png) |
+| `type` | **Làn xe taxi (nước ngoài)** (`海外出租车道`) | Làn dành riêng cho taxi | — |
+| `type` | **Làn dành riêng cho xe cảnh sát (nước ngoài)** (`海外警车专用道`) | Làn dành riêng cho xe cảnh sát | — |
+| `type` | **Làn siêu rộng không vạch (nước ngoài)** (`海外无线超宽车道`) | Áp dụng theo **Mục 3.7** (`≥ 6 m`, `3.5 m < W < 6 m`, và kịch bản có chỗ đỗ xe) | ![Làn siêu rộng không vạch](../assets/haiwai-v1.2/p05_03_xref119.png) |
+| `type` | **Khác** (`其他`) | Không thuộc các loại trên | — |
+
+---
+
+## 3. Quy tắc chung & Quy tắc Topo (Mục 3.1.4)
+
+1. **Tính đầy đủ:** Gán toàn bộ tâm làn trong vùng hợp lệ (nhìn thấy rõ → gán trực tiếp; che khuất một phần nhưng suy luận liên tục được → suy đoán bù; che kín không có căn cứ → không gán).
+2. **Ngưỡng bề rộng:** Bề rộng làn **`≥ 2.5 m`** *(trừ làn khẩn cấp, phi cơ giới, xe máy)*.
+3. **Thi công tạm thời:** Làn bị cọc tiêu ngăn nhưng vẫn lưu thông bình thường → **vẫn gán**; làn bị rào kín không thể đi → **không gán**.
+4. **Ngắt đoạn & bắt dính (Topo):**
+   - Ngắt đoạn tại vị trí **đổi thuộc tính** hoặc **tách/nhập topo**.
+   - Hai đoạn trước và sau phải **dùng chung đúng 1 tọa độ điểm (snap khớp)** tại chỗ ngắt.
+   - Góc kẹp tiếp tuyến tại điểm ngắt **`< 45°`**.
+5. **Số tâm làn:** Trừ làn phi cơ giới, bên trong nút giao và vị trí biến đổi số làn, mỗi làn chỉ có duy nhất **1** đường tâm làn khớp đầu–cuối thực tế.
+6. **Quy tắc nối `1 biến N` / `N biến 1` (`V1.1`):**
+   - **Cấm nối:** Tâm làn khẩn cấp với bất kỳ loại làn nào khác; tâm làn cơ giới với tâm làn phi cơ giới.
+   - **Cho phép nối:** Cùng loại với nhau; làn loại khác với làn thường (trừ trường hợp cấm trên).
+
+   ![Topo 1 biến N và làn khẩn cấp](../assets/haiwai-v1.2/p30_01_xref268.png)
+
+7. **Làn mở rộng / thu hẹp dần:** Điểm kết thúc đoạn biến đổi là nơi vạch biên bắt đầu song song hướng đường:
+   - Sau biến đổi **`≥ 6 m`**: chia đều gần `3 m`/làn ($N = \lfloor W/3 \rfloor$).
+   - Sau biến đổi **`< 6 m`**: không tách, nối `1-1`.
+
+   ![Mở rộng >= 6m và < 6m](../assets/haiwai-v1.2/p30_02_xref271.png)
+
+8. **Khu vực không vạch `N → N` (số làn không đổi) (`V1.1`):**
+   - Thuộc tính trước/sau **giống nhau** → **không ngắt đoạn**, vẽ 1 đường liên tục. *(Lưu ý: Ảnh cũ tại Mục 4 trang 82 có vẽ ngắt đoạn gán `Làn khu vực không vạch`, cần ưu tiên quy tắc mới V1.1 này hoặc xác nhận QA.)*
+   - Thuộc tính **thay đổi** → ngắt đoạn; vùng không vạch **ưu tiên gán loại làn cơ giới đặc biệt** (xe buýt / thủy triều / biến đổi).
+
+   ![N sang N đổi thuộc tính](../assets/haiwai-v1.2/p31_02_xref277.png)
+
+9. **Khu vực không vạch `N → M` ($N, M \ge 2$) (`V1.1`):** Nối tất cả các cặp khả dĩ; đoạn nối giao cắt trong vùng không vạch gán **`Làn khu vực không vạch`**.
+
+   ![Kịch bản N biến M](../assets/haiwai-v1.2/p32_01_xref281.png)
+
+10. **Thông số hình học khi tách `1 → 2` / nhập `2 → 1`:** Cách vạch làn bên cạnh **`> 1.3 m`**, chiều dài đoạn tách/nhập **`< 90 m`**.
+11. **Nhiều làn nhập vào:** Có vạch phân tách giữa các làn → nhập từng điểm riêng; không có vạch phân tách → gộp thành `1` đường rồi mới nhập vào làn chính.
+12. **Vào/ra nút giao & vạch dẫn hướng:**
+    - Không có vạch làn trước/sau nút giao vẫn phải kéo `Lane` tới sát vị trí nút giao (`Stopline` / cạnh Mặt nút giao).
+    - **Không** gán `Lane` bên trong vạch dẫn hướng nút giao và vạch dẫn hướng xe phi cơ giới đi ngang.
+
+---
+
+## 4. Quy tắc `Lane` theo từng kịch bản đặc biệt
+
+### 4.1 Làn quay đầu chuyên biệt (`Mục 3.2`, `V1.2`)
+- Kết nối topo với tâm làn khác; đối diện nhiều làn cũng chỉ vẽ **1 làn quay đầu**.
+- **`(V1.2)`** Cấm xung đột luật giao thông: **cấm quay đầu** qua vạch liền đơn / vạch liền kép; vạch kép liền–đứt chỉ được quay đầu từ phía **nét đứt**.
+
+### 4.2 Vịnh dừng xe (`Mục 3.3`, `V1.2`)
+- **`(V1.2)`** Tâm làn biểu diễn vịnh xe buýt gán loại **`Làn dành riêng cho xe buýt + Vịnh xe buýt`**.
+- **Vịnh dừng khẩn cấp:** Không vẽ tâm làn.
+- **Vịnh dừng nằm ngoài làn phi cơ giới:** Vạch ngăn là **nét đứt** → vẽ nối thông vào vịnh, ngắt làn phi cơ giới trước/sau chỗ chuyển làn; vạch ngăn là **nét liền** → không vẽ tâm làn vào vịnh. Nếu song song mở thẳng không tách nhập → không tạo topo.
+
+### 4.3 Đường có chỗ đỗ xe & Làn siêu rộng không vạch nước ngoài (`Mục 3.4`, `3.7`, `V1.2`)
+- **Đường không vạch siêu rộng (`Mục 3.7`):**
+  - Hai chiều rộng `≥ 6 m`: chia đôi ranh giới hai chiều, mỗi bên chia đều `≥ 3 m`/làn, hướng **Một chiều**, loại **`Làn siêu rộng không vạch nước ngoài`**.
+  - Hai chiều có 1 bên `≥ 6 m`: chia đều bên đó `≥ 3 m`/làn, hướng **Một chiều**.
+  - Hai chiều `3.5 m < W < 6 m`: vẽ `1` đường **Hai chiều**; một chiều `3.5 m < W < 6 m`: vẽ `1` đường **Một chiều** — đều gán **`Làn siêu rộng không vạch nước ngoài`**.
+- **Bổ sung kịch bản có chỗ đỗ xe (`Mục 3.7 V1.2`):**
+  - **Không tính khu đỗ xe vào bề rộng đặt tâm làn** — đặt `Lane` chính giữa phần mặt đường lưu thông thực tế (từ `border` trung tâm / mép đường bên kia tới vạch biên chỗ đỗ xe hoặc mép hông/bánh xe của dãy xe đỗ). **Chỗ đỗ xe không vẽ tâm làn.**
+  - Tổng rộng (gồm chỗ đỗ) **`< 6 m`**: nếu phần không tính chỗ đỗ **`> 3.5 m`** → gán `Làn siêu rộng không vạch nước ngoài`.
+  - Tổng rộng (gồm chỗ đỗ) **`≥ 6 m`**: đoạn có chỗ đỗ vẽ giữa phần không tính chỗ đỗ; tại nơi **chỗ đỗ kết thúc** tạo kết nối topo **`1 tách nhiều`** chia đều `3 m`/làn cho đoạn rộng phía sau.
+
+  ![Vị trí Lane có chỗ đỗ xe < 6m](../assets/haiwai-v1.2/p64_02_xref449.png)
+  ![Sơ đồ tách 1 sang nhiều khi hết chỗ đỗ >= 6m](../assets/haiwai-v1.2/p65_01_xref453.png)
+
+- **Đường thường có chỗ đỗ (`Mục 3.4` & `Mục 4`):**
+  - Bề rộng phần làn lưu thông `W ≥ 3 m` và khe hở giữa ô đỗ `H < 10 m`: tách thành 2 làn; `W < 3 m`: giữ `1` làn thường.
+  - Dãy ô đỗ ven lề bản thân rộng `< 3 m` hoặc đường có bồn hoa ngăn cứng chỉ còn 1 làn chạy → **bỏ qua chỗ đỗ**, không gộp thành làn siêu rộng.
+
+### 4.4 Vòng xuyến (`Mục 3.5`, `V1.2`)
+- **Trong vòng xuyến:** Có ít nhất **1 bên** vạch làn → gán tâm làn; nếu vạch làn mòn → gán tâm làn khi phần còn nhìn thấy **`> 40%`** chu vi (hoặc có ký hiệu/đảo dẫn hướng xác nhận). Không có vạch làn → không gán.
+- **Khép kín & ưu tiên:** Tâm làn trong vòng xuyến **không nối khớp (`不挂接`)** với tâm làn ngoài vòng xuyến; nối thành vòng tròn khép kín *(trừ khi bị vạch đi thẳng cắt qua)*; **ưu tiên tâm làn trong vòng xuyến** khi xung đột với làn ra/vào.
+- **Ra/vào vòng xuyến:** Đủ 2 bên vạch → gán bình thường; chỉ có 1 bên vạch → áp dụng quy tắc làn siêu rộng + số làn trước/sau ngựa vằn, ngắt theo vạch làn ngắn hơn, **không nối/không topo**.
+- **Không đè lên khu vực dẫn hướng.**
+- **Nhánh rẽ phải vòng xuyến:** Khoảng cách tới vạch vòng xuyến ngoài cùng **`< 4 m`** → vẽ `1` tâm làn ở giữa nối cả hai; **`> 4 m`** → vẽ tách riêng liên tục, không ngắt.
+
+### 4.5 Trạm thu phí (`Mục 3.6`)
+- Đoạn vào/ra không vạch → suy đoán bù tâm làn, gán **`Làn khu vực không vạch trước trạm thu phí`**, nối thành **instance dài liên tục** với tâm làn trong trạm.
+- Mở rộng lối vào / thu hẹp lối ra: nối `1-1` instance dài theo **"nguyên tắc gần nhất"** (góc kẹp nhỏ nhất), các làn dư nối topo theo nguyên tắc gần nhất.
+
+### 4.6 Khu chờ, Đường chính–phụ, Đường cấp thấp (`Mục 3.8–3.10`)
+- **Khu chờ ô tô (`3.8`):** Tâm làn xuyên qua vạch ngựa vằn nối với tâm làn ngoài nút giao, **ngắt đoạn và kết thúc tại vạch dừng** của khu chờ.
+- **Đường chính–phụ không vạch (`3.9`):** Nối ngang ở chính giữa hai mép đường nhánh nối, snap vào tâm làn hai bên, hướng từ đường xe Ego sang đường phụ, gán **`Làn thường hai chiều`**.
+- **Đường cấp thấp (`3.10.1`):**
+  - Rộng `< 6 m` → `1` làn hai chiều; rộng `> 6 m` → `2` làn **một chiều** (`单向双车道`).
+  - Đoạn đổi bề rộng dài `< 60 m` giữ nguyên; `> 60 m` mới nối topo `1 ↔ 2`.
+  - Không vẽ `Lane` trên mặt đường chưa trải mặt (đường đất).
+  - Đường nhánh (ngưỡng dài `10 m`, rộng `≥ 2.5 m`): vẽ song song mép đường, **không cần nối topo**.
+
+### 4.7 Thi công, Vạch ngựa vằn, Tàu điện, Xe máy Brazil (`Mục 3.11–3.15`, `4`)
+- **Thi công (`3.11.2`, `V1.1`):**
+  - Một phần làn bị chặn: vạch ngăn làn bên cạnh là **nét đứt** (hoặc nét liền nhưng có biển báo chuyển làn rõ) → chuyển làn sang làn đi được; vạch ngăn là **nét liền** và không có biển chỉ dẫn → cho phép **cụt đầu**.
+  - Toàn tuyến bị rào kín (hoặc cọc tiêu/rào nước bít đường) → **ngắt cụt** ngang cạnh ngắn vạch làn/mép đường, không chuyển sang đường khác.
+- **Vạch ngựa vằn không topo (`3.12`):** `1` hoặc `2` vạch ngựa vằn không rẽ trái/phải (và nhánh rẽ phải riêng) → `Lane` **xuyên qua liên tục, không ngắt**.
+- **Vạch dừng kép + khu chờ xe phi cơ giới trước ngã 4 (`Q&A`):** `Lane` **dừng tại `Stopline` xe cơ giới**, không vẽ qua khu chờ xe phi cơ giới hay vào trong ngã 4.
+- **Làn tàu điện (`3.14`):** Chỉ gán `Làn tàu điện nước ngoài` khi có cách ly vật lý; dùng chung làn cơ giới hoặc trong khu cấm dừng → gán **`Làn thường`**.
+- **Làn xe máy Brazil (`3.15`, `V1.1`):** **Không** vẽ `Lane` bên trong.
+- **Thiếu đám mây điểm (`Mục 4`):** Kéo `Lane` bằng cạnh ngắn của vạch làn bên cạnh, không cần ngắt đồng bộ.
+
+---
+
+## 5. Mẹo thao tác trên web (SOP) & Đối chiếu `300-10 v3.2.1`
+
+- **Sinh `Lane` nhanh bằng phím `K` (`Generate Lane`):** Để hiệu quả nhất, **chưa vội ngắt nhỏ `Border` biên** trong lúc đang sinh `Lane`. Bấm `K` → giữ `Ctrl` + click `Border` trái (thả `Ctrl`) → giữ `Ctrl` + click `Border` phải (thả `Ctrl`) để tự tạo `Lane` ở giữa.
+- **Vẽ thủ công / tái sử dụng:** Dùng `Polyline` (`L`), hoặc với đoạn thẳng dài có thể **copy 1 `Border`**, dời vào chính giữa làn, bấm **`H`** bám cao độ rồi đổi thuộc tính thành `Lane`.
+- **Thứ tự vẽ với `Roadedge`:** Nếu `Roadedge` đồng thời là biên của `Lane`, **vẽ `Roadedge` trước** rồi mới vẽ `Lane`.
+- **Thiết lập mặc định:** Luôn **TẮT `F3`** (chỉ bật tạm khi snap đầu–cuối topo) và **BẬT `R`** (khóa kéo cả đường).
+- **Đối chiếu `300-10 v3.2.1`:** Bản `300-10` dùng mã số `0..8, 99` (chi tiết xem [`07-bang-thuoc-tinh-nhanh.md`](07-bang-thuoc-tinh-nhanh.md#1-lane--đường-tâm-làn-polyline-khớp-hướng-xe-chạy)); chưa có 4 loại làn đặc thù nước ngoài (`tàu điện`, `taxi`, `cảnh sát`, `siêu rộng không vạch`) và ở `300-10` vịnh xe buýt chưa gộp chung thuộc tính với làn xe buýt như `V1.2`.

@@ -1,0 +1,113 @@
+# 05. Sổ tay gán nhãn `Roadmarker` — Ký hiệu mặt đường (V1.2)
+
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadmarker` từ [`haiwai-v1.2/full-spec.md`](../versions/haiwai-v1.2/full-spec.md) (`Mục 2.5`, `3.1.8`, `3.5`, `3.6`, `3.10.4`, `3.12`, `3.13`, `3.15`, `4`) và [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 3.8`, `3.9.2`).
+> **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
+
+---
+
+## 1. Định nghĩa & Yêu cầu hình học
+
+- **Định nghĩa:** Các phần tử ký hiệu trên mặt đường hỗ trợ việc lưu thông, gồm 2 nhóm lớn: **Mũi tên** và **Các ký hiệu / vùng chức năng khác** (vạch ngựa vằn, khu cấm dừng, đảo dẫn hướng, mặt nút giao...).
+- **2 phương thức gán nhãn:**
+  - **Khung chữ nhật bao ngoài:** Cho ký hiệu độc lập có biên rõ ràng, mũi tên chỉ hướng, ký hiệu xe đạp/người đi bộ, gờ giảm tốc.
+  - **Đa giác (`polygon`):** Cho vùng dạng mặt có hình thái bất quy tắc và phân khu chức năng (vạch ngựa vằn, khu vực dẫn hướng, khu cấm dừng, các loại mặt nút giao). **Bắt buộc vẽ theo chiều ngược kim đồng hồ.**
+- **Độ chính xác:** Bám sát ranh giới thực tế của ký hiệu trên mặt đường; kiểm tra ánh xạ ảnh 2D đảm bảo **không có điểm bất thường về cao độ**.
+
+---
+
+## 2. Danh mục đầy đủ 36 loại `Roadmarker` (Mục 2.5.2)
+
+### 2.1 Nhóm Mũi tên chỉ hướng & Ký hiệu cấm (17 loại — Khung chữ nhật)
+
+| Nhóm | Danh sách loại | Ghi chú |
+| :--- | :--- | :--- |
+| **Mũi tên đơn (6)** | `直行箭头` (Đi thẳng), `左弯或向左合流` (Rẽ cong/nhập trái), `右弯或向右合流` (Rẽ cong/nhập phải), `左转箭头` (Rẽ trái), `右转箭头` (Rẽ phải), `掉头箭头` (Quay đầu) | Hướng khung trùng hướng mũi tên |
+| **Mũi tên tổ hợp (7)** | `直行+左转`, `直行+右转`, `直行+掉头`, `直行+左转+右转`, `直行+左转+掉头`, `左转+右转`, `左转+掉头` | Hướng khung trùng hướng mũi tên |
+| **Ký hiệu cấm (4)** | `X禁止符` (Ký hiệu cấm `'X'`), `禁止左转箭头` (Cấm rẽ trái), `禁止右转箭头` (Cấm rẽ phải), `禁止掉头箭头` (Cấm quay đầu) | Ký hiệu `'X'` thường đi kèm mũi tên vàng |
+
+### 2.2 Nhóm Ký hiệu & Vùng chức năng phổ thông (12 loại)
+
+| Loại | Hình dạng | Mô tả & Minh họa |
+| :--- | :--- | :--- |
+| **Mặt nút giao** (`路口面`) | Đa giác | Phạm vi nút giao thường (2+ tuyến giao nhau có thể đổi hướng) — ![Mặt nút giao](../assets/haiwai-v1.2/p18_04_xref203.png) |
+| **Vùng đảo dẫn hướng** (`导流面` / `导流区`) | Đa giác | Vùng vạch xương cá / chữ V dẫn hướng — ![Đảo dẫn hướng](../assets/haiwai-v1.2/p19_01_xref206.png) |
+| **Vạch qua đường (ngựa vằn)** (`斑马线`) | Đa giác | ![Ngựa vằn](../assets/haiwai-v1.2/p19_02_xref207.png) |
+| **Khu vực cấm dừng đỗ** (`禁停区`) | Đa giác | Thường là vạch lưới mắt võng vàng — ![Cấm dừng](../assets/haiwai-v1.2/p20_03_xref214.png) |
+| **Khu chờ xe phi cơ giới** (`非机动车等待区`) | Đa giác | Vùng giữa vạch dừng ô tô và vạch dừng xe phi cơ giới — ![Khu chờ phi cơ giới](../assets/haiwai-v1.2/p20_04_xref215.png) |
+| **Mặt nút giao chữ T** (`丁字路口面`) | Đa giác | `Link` không cắt nhau (đường phụ chỉ nhập thuận dòng vào đường chính) — ![Chữ T](../assets/haiwai-v1.2/p21_01_xref218.png) |
+| **Mặt nút giao vòng xuyến** (`环岛路口面`) | Đa giác | Lối vào và lối ra vòng xuyến vẽ tách riêng — ![Vòng xuyến](../assets/haiwai-v1.2/p21_02_xref219.png) |
+| **Ký hiệu báo trước vạch qua đường** (`人行横道预告图案`) | Khung/Ký hiệu | Hình thoi trắng báo trước vạch ngựa vằn — ![Hình thoi](../assets/haiwai-v1.2/p21_03_xref220.png) |
+| **Ký hiệu giảm tốc nhường đường (`slow_warning`)** (`减速让行标志`) | Khung/Ký hiệu | Tam giác ngược đặt trước nút giao — ![slow_warning](../assets/haiwai-v1.2/p22_01_xref223.png) |
+| **Gờ giảm tốc** (`减速带`) | Khung chữ nhật | Sọc vàng-đen hoặc đỏ-trắng, rộng `25–45 cm`, cao `3.5–6.5 cm` — ![Gờ giảm tốc](../assets/haiwai-v1.2/p22_02_xref224.png) |
+| **Biển/ký hiệu người đi bộ** (`行人标志`) | Khung chữ nhật | Hình người trắng — ![Người đi bộ](../assets/haiwai-v1.2/p23_01_xref228.png) |
+| **Biển/ký hiệu xe đạp** (`自行车标志`) | Khung chữ nhật | Khung hình xe đạp chỉ làn phi cơ giới — ![Xe đạp](../assets/haiwai-v1.2/p24_01_xref231.png) |
+
+### 2.3 Nhóm Đặc thù Thị trường Nước ngoài & Khác (7 loại)
+
+| Loại | Mô tả | Minh họa |
+| :--- | :--- | :--- |
+| **Mũi tên vòng xuyến chếch trái (nước ngoài)** (`海外左前环岛箭头`) | Mũi tên vòng xuyến hướng chếch trái | ![Vòng xuyến trái](../assets/haiwai-v1.2/p24_02_xref232.png) |
+| **Mũi tên vòng xuyến chếch phải (nước ngoài)** (`海外右前环岛箭头`) | Mũi tên vòng xuyến hướng chếch phải | ![Vòng xuyến phải](../assets/haiwai-v1.2/p24_03_xref233.png) |
+| **Đi thẳng nhường rẽ phải (nước ngoài)** (`海外直行让右转`) | Ký hiệu hàng tam giác nhường đường hướng phải | ![Nhường rẽ phải](../assets/haiwai-v1.2/p25_01_xref236.png) |
+| **Ký hiệu giảm tốc nhường đường (nước ngoài)** (`海外减速让行标志`) | Đặt trước nút giao gần chỗ kết thúc làn | ![Giảm tốc nước ngoài](../assets/haiwai-v1.2/p25_02_xref237.png) |
+| **Khu vực cấm dừng đỗ (nước ngoài)** (`海外禁停区`) | Đường zíc-zắc ven lề (vàng hoặc trắng), cách gán giống `禁停区` | ![Cấm dừng nước ngoài](../assets/haiwai-v1.2/p26_01_xref240.png) |
+| **Mặt nút giao đặc biệt (nước ngoài)** (`海外特殊路口面`) | Chỉ có đèn giao thông, thiếu ngựa vằn/vạch dừng, không phải ngã tư/ngã ba thường (giống cảnh nhập/tách) | ![Mặt nút giao đặc biệt](../assets/haiwai-v1.2/p26_02_xref241.png) |
+| **Khác** (`其他`) | Loại chưa định nghĩa / không thể nhận diện | — |
+
+---
+
+## 3. Quy tắc chi tiết điểm đầu, hướng & biên vẽ (Mục 3.1.8)
+
+1. **Mũi tên chỉ hướng:** Khung chữ nhật, hướng trùng hướng mũi tên.
+2. **Ký hiệu xe đạp & người đi bộ:** Khung chữ nhật — xe đạp theo hướng làn của hình vẽ; người đi bộ theo hướng quay mặt của hình người.
+3. **Gờ giảm tốc:** Khung chữ nhật — cắt ngang làn một chiều → hướng trùng hướng lưu thông của làn đó; cắt ngang đường hai chiều → hướng theo hướng quỹ đạo hoặc mặt đường quỹ đạo đi qua.
+4. **Vạch qua đường (ngựa vằn):** Đa giác, **ngược kim đồng hồ**, **2 điểm đầu tiên (cạnh đầu tiên)** phải **song song với hướng làn đường**.
+
+   ![Vạch ngựa vằn cạnh 0-1 song song hướng đường](../assets/haiwai-v1.2/p50_01_xref382.png)
+
+5. **Khu vực dẫn hướng (`导流区`):** Đa giác, **ngược kim đồng hồ**, điểm đầu là **góc trên bên trái theo hướng quỹ đạo**. Bao trọn hoàn toàn vệt sơn vạch biên; chỗ kết thúc chữ V/đường chéo không có vạch biên thì bám chéo sát theo phần đặc trưng.
+
+   ![Khu vực dẫn hướng](../assets/haiwai-v1.2/p50_03_xref384.png)
+
+6. **Khu vực cấm dừng đỗ (`禁停区`):** Đa giác, **ngược kim đồng hồ**, điểm đầu là **góc trên bên trái theo hướng quỹ đạo**.
+7. **Mặt nút giao (`路口面`):** Đa giác, **ngược kim đồng hồ**, điểm đầu là **góc trên bên trái theo hướng quỹ đạo**:
+   - **a.** Không giao cắt với khung phạm vi hợp lệ / `Roadedge` *(trừ dải cách ly cứng giữa 2 chiều)*.
+   - **b.** Cạnh đi vào nút giao song song và sát khít với `Stopline` *(không bao gồm `Stopline`)*.
+   - **c.** Có mảng lớn màu xám không point cloud → **vẽ vòng tránh ra ngoài**.
+   - **d.** Có dải cách ly cứng giữa 2 chiều → **kéo thẳng qua bằng 2 điểm**, không cần thêm điểm vòng tránh.
+   - **e.** Kiểm tra ánh xạ ảnh 2D đảm bảo không điểm cao độ bất thường.
+
+   ![Vòng tránh vùng xám](../assets/haiwai-v1.2/p52_02_xref393.png) ![Kéo thẳng qua dải phân cách cứng](../assets/haiwai-v1.2/p52_03_xref394.png)
+
+---
+
+## 4. Quy tắc `Roadmarker` trong các kịch bản đặc biệt
+
+- **Mặt nút giao (`Mục 3.13`, `3.10.4`, `3.12`, `4`):**
+  - Vạch dừng bậc thang (`V1.1`) → vẽ Mặt nút giao tại **vạch dừng gần nút giao nhất**.
+  - **Không thể rẽ trái/phải** (kể cả có đèn giao thông và 1 hoặc 2 vạch ngựa vằn không topo) → **không gán Mặt nút giao**.
+  - **Vòng xuyến (`Mục 3.5`, `3.13`, `4`):** Mặt nút giao **vào** vòng xuyến và **ra** khỏi vòng xuyến phải **vẽ tách riêng**; riêng **vòng xuyến nhỏ đặc biệt nước ngoài (`海外特殊小环岛`)** gán thành **`Mặt nút giao thường`**.
+  - **Đường cấp thấp (`3.10.4`):** Ngã ba xe Ego có rẽ và đủ point cloud → gán Mặt nút giao thường; chỗ mở/ngã rẽ nhỏ xe Ego đi thẳng và nhánh thiếu point cloud → **không gán Mặt nút giao**.
+  - **Lối vào khu dân cư/khuôn viên (`Mục 4`):** Chắc chắn là chữ T → gán **`Mặt nút giao chữ T`**; không phải chữ T → **không gán Mặt nút giao**.
+  - **Đường chính–phụ tách bằng khu dẫn hướng (`Mục 4`):** Phạm vi Mặt nút giao chữ T có thể lấy **khu vực dẫn hướng làm biên**.
+- **Khu vực dẫn hướng trong vòng xuyến (`3.5.4a`) & trạm thu phí (`3.6.5`):** Bắt buộc gán trung thực; `Lane` tuyệt đối không được vẽ đè lên khu vực dẫn hướng.
+- **Làn xe máy Brazil (`3.15`, `V1.1`):** **Không** gán các ký hiệu khác nằm bên trong làn xe máy này.
+
+---
+
+## 5. Mẹo thao tác trên web (SOP) & Đối chiếu `300-10 v3.2.1`
+
+- **Vẽ nhanh nhóm Mũi tên (`Rotated Rectangle` — phím `T`):**
+  1. Giữ **`Ctrl` + chuột phải** xoay bản đồ nền cho thẳng hướng đường.
+  2. Vẽ chuẩn 1 mũi tên → **copy & paste** sang các làn bên cạnh → bấm **`H`** để bám cao độ.
+  3. Dùng **`Q`** (xoay ngược kim đồng hồ) / **`W`** (xoay cùng kim đồng hồ) và **phím mũi tên lên/xuống** để tinh chỉnh độ khớp.
+- **4 lỗi hay gặp nhất ở Mặt nút giao (`SOP Mục 3.9.2`):**
+  1. Vẽ nhầm **cùng chiều kim đồng hồ** *(bắt buộc ngược kim đồng hồ)*.
+  2. **Điểm đầu và điểm cuối trùng nhau**.
+  3. Cạnh đi vào vẽ cách quá xa `Stopline` (không khít).
+  4. **Vẽ thừa Mặt nút giao** ở nơi không thể rẽ trái/rẽ phải (kể cả có đèn và ngựa vằn) — trường hợp này để `Lane` chạy xuyên thẳng qua ngựa vằn.
+
+  ![Lỗi vẽ nhầm cùng chiều kim đồng hồ](../assets/sop/sop_20_img_doxcnBjO8z.png) ![Lỗi mặt nút giao xa Stopline](../assets/sop/sop_22_img_Hsn6dSAAXo.png)
+
+- **Kiểm tra cao độ sau khi vẽ:** Luôn bật `2D Focus` (`Alt + 1`) rà lại để bảo đảm không có đỉnh nào bị vọt cao độ bất thường.
+- **Đối chiếu `300-10 v3.2.1`:** Bản `300-10` có `28` loại (`0..27, 99`, gồm thêm `24` *Khu phi cơ giới màu đỏ*); bản `V1.2` mở rộng lên `36` loại (thêm *Báo trước ngựa vằn*, *`slow_warning`*, *Gờ giảm tốc*, *Người đi bộ*, *Xe đạp*, *Giảm tốc nhường đường nước ngoài*, *Cấm dừng nước ngoài*, *Mặt nút giao đặc biệt nước ngoài*). Xem đối chiếu gọn tại [`07-bang-thuoc-tinh-nhanh.md`](07-bang-thuoc-tinh-nhanh.md#5-roadmarker--ký-hiệu-mặt-đường-rotated-rectangle--polygon-ngược-kim-đồng-hồ).

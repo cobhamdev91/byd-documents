@@ -1,0 +1,24 @@
+# Ignore all image files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.svg
+*.ico
+*.tiff
+*.tif
+*.avif
+*.heic
+*.PNG
+*.JPG
+*.JPEG
+*.GIF
+*.WEBP
+
+# Ignore large binary source documents (PDF / Word)
+*.pdf
+*.PDF
+*.docx
+*.DOCX
