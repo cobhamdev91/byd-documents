@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <pattern id="barrier-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#DC2626" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="0" y="0" width="960" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="960" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="960" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Đường cấp thấp (ngưỡng dài 60 m) &amp; Thi công chắn một phần làn</text>
+  <text x="24" y="46" font-size="12" fill="#475569">Quy chuẩn Nước ngoài V1.2 · Mục 3.10.1 (Đường cấp thấp) và Mục 3.11.2 (Chuyển làn vs cụt đầu khi thi công)</text>
+
+  <!-- ==================== SECTION A: LOW-GRADE ROAD 60m ==================== -->
+  <rect x="20" y="74" width="920" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <path d="M 20 84 Q 20 74 30 74 L 930 74 Q 940 74 940 84 L 940 104 L 20 104 Z" fill="#F1F5F9"/>
+  <line x1="20" y1="104" x2="940" y2="104" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="36" y="94" font-size="12.5" font-weight="700" fill="#0F172A">A. Đường cấp thấp thay đổi bề rộng (W &lt; 6 m ↔ W &gt; 6 m): ngưỡng chiều dài đoạn mở rộng 60 m</text>
+
+  <!-- Dimension lines top -->
+  <line x1="138" y1="116" x2="138" y2="184" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="364" y1="116" x2="364" y2="184" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="142" y1="126" x2="360" y2="126" stroke="#475569" stroke-width="1.1" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <rect x="210" y="114" width="82" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="251" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">d &lt; 60 m</text>
+
+  <line x1="470" y1="116" x2="470" y2="184" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="854" y1="116" x2="854" y2="184" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="474" y1="126" x2="850" y2="126" stroke="#475569" stroke-width="1.1" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <rect x="620" y="114" width="84" height="22" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="662" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">d &gt; 60 m</text>
+
+  <!-- Road surface A -->
+  <path d="M 44 184 L 138 184 L 182 152 L 320 152 L 364 184 L 470 184 L 514 152 L 810 152 L 854 184 L 916 184
+           L 916 232 L 854 232 L 810 264 L 514 264 L 470 232 L 364 232 L 320 264 L 182 264 L 138 232 L 44 232 Z" fill="#F1F5F9"/>
+  <!-- Roadedges A -->
+  <polyline points="44,184 138,184 182,152 320,152 364,184 470,184 514,152 810,152 854,184 916,184" fill="none" stroke="#DC2626" stroke-width="1.9"/>
+  <polyline points="44,232 138,232 182,264 320,264 364,232 470,232 514,264 810,264 854,232 916,232" fill="none" stroke="#DC2626" stroke-width="1.9"/>
+
+  <!-- Lanes A -->
+  <!-- Left through d<60m: keep 1 bidirectional lane -->
+  <line x1="52" y1="208" x2="466" y2="208" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <!-- Right d>60m: split 1 -> 2 one-way lanes (V1.2) then merge 2 -> 1 -->
+  <polyline points="470,208 514,182 810,182 854,208" fill="none" stroke="#16A34A" stroke-width="2"/>
+  <polyline points="854,208 810,234 514,234 470,208" fill="none" stroke="#16A34A" stroke-width="2"/>
+  <!-- Direction arrows inside d>60m (2 one-way opposite lanes in V1.2) -->
+  <line x1="620" y1="182" x2="680" y2="182" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="680" y1="234" x2="620" y2="234" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="854" y1="208" x2="908" y2="208" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Snap points -->
+  <circle cx="470" cy="208" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="854" cy="208" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+
+  <!-- Labels A -->
+  <text x="251" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#1D4ED8">Đoạn W &gt; 6m ngắn (&lt; 60m) → giữ nguyên 1 làn hai chiều</text>
+  <text x="662" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Đoạn W &gt; 6m dài (&gt; 60m) → tách topo 1 ↔ 2 làn một chiều (V1.2)</text>
+
+  <!-- ==================== SECTION B: CONSTRUCTION PARTIAL BLOCK ==================== -->
+  <rect x="20" y="306" width="920" height="240" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <path d="M 20 316 Q 20 306 30 306 L 930 306 Q 940 306 940 316 L 940 336 L 20 336 Z" fill="#FFF7ED"/>
+  <line x1="20" y1="336" x2="940" y2="336" stroke="#FDBA74" stroke-width="1"/>
+  <text x="36" y="326" font-size="12.5" font-weight="700" fill="#9A3412">B. Thi công chặn một phần làn (còn &lt; 2.5 m) — So sánh vạch ngăn Nét đứt vs Nét liền</text>
+
+  <!-- Left Sub-panel B1: Dashed separator -> Lane change -->
+  <rect x="34" y="348" width="438" height="184" rx="8" fill="#F8FAFC" stroke="#A7F3D0" stroke-width="1.1"/>
+  <text x="48" y="368" font-size="12" font-weight="700" fill="#047857">B1. Vạch ngăn NÉT ĐỨT (hoặc có biển chuyển làn) → Chuyển làn</text>
+
+  <rect x="48" y="382" width="410" height="114" fill="#F1F5F9"/>
+  <!-- Construction barrier top-right -->
+  <rect x="278" y="382" width="150" height="36" fill="url(#barrier-hatch)" stroke="#DC2626" stroke-width="1.4"/>
+  <rect x="308" y="391" width="90" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="353" y="404" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">Rào thi công</text>
+  <!-- Roadedge wraps barrier -->
+  <polyline points="48,382 268,382 278,418 428,418 438,382 458,382" fill="none" stroke="#DC2626" stroke-width="1.9"/>
+  <line x1="48" y1="496" x2="458" y2="496" stroke="#DC2626" stroke-width="1.9"/>
+  <!-- Dashed lane border -->
+  <line x1="48" y1="440" x2="458" y2="440" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="10 7"/>
+  <!-- Lanes B1: top lane merges into bottom lane before barrier -->
+  <line x1="58" y1="411" x2="176" y2="411" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="180" y1="411" x2="246" y2="465" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="58" y1="468" x2="448" y2="468" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <circle cx="180" cy="411" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="250" cy="468" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="253" y="518" text-anchor="middle" font-size="11" fill="#334155">Chuyển làn sang làn thông thoáng trước vị trí rào chắn</text>
+
+  <!-- Right Sub-panel B2: Solid separator, no sign -> Dead-end allowed -->
+  <rect x="488" y="348" width="438" height="184" rx="8" fill="#F8FAFC" stroke="#FCA5A5" stroke-width="1.1"/>
+  <text x="502" y="368" font-size="12" font-weight="700" fill="#B91C1C">B2. Vạch ngăn NÉT LIỀN &amp; không có biển chỉ dẫn → Cụt đầu</text>
+
+  <rect x="502" y="382" width="410" height="114" fill="#F1F5F9"/>
+  <rect x="732" y="382" width="150" height="36" fill="url(#barrier-hatch)" stroke="#DC2626" stroke-width="1.4"/>
+  <rect x="762" y="391" width="90" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="807" y="404" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">Rào thi công</text>
+  <polyline points="502,382 722,382 732,418 882,418 892,382 912,382" fill="none" stroke="#DC2626" stroke-width="1.9"/>
+  <line x1="502" y1="496" x2="912" y2="496" stroke="#DC2626" stroke-width="1.9"/>
+  <!-- SOLID lane border -->
+  <line x1="502" y1="440" x2="912" y2="440" stroke="#0F172A" stroke-width="1.9"/>
+  <!-- Lanes B2: top lane stops dead before barrier -->
+  <line x1="512" y1="411" x2="716" y2="411" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="722" y1="398" x2="722" y2="424" stroke="#DC2626" stroke-width="1.8"/>
+  <line x1="512" y1="468" x2="902" y2="468" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="707" y="518" text-anchor="middle" font-size="11" fill="#334155">Cho phép ngắt cụt đầu tại chỗ bị chắn, không nối sang làn kế bên</text>
+
+  <!-- Legend -->
+  <rect x="20" y="560" width="920" height="46" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="587" font-size="11.5" font-weight="700" fill="#0F172A">CHÚ GIẢI:</text>
+  <line x1="112" y1="583" x2="146" y2="583" stroke="#DC2626" stroke-width="1.9"/>
+  <text x="154" y="587" font-size="11.5" fill="#334155">Roadedge</text>
+  <line x1="234" y1="583" x2="268" y2="583" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="276" y="587" font-size="11.5" fill="#334155">Đường tâm làn (Lane)</text>
+  <line x1="422" y1="583" x2="456" y2="583" stroke="#0F172A" stroke-width="1.8"/>
+  <text x="464" y="587" font-size="11.5" fill="#334155">Border (liền/đứt)</text>
+  <rect x="588" y="575" width="24" height="16" fill="url(#barrier-hatch)" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="620" y="587" font-size="11.5" fill="#334155">Vật cản thi công cố định</text>
+  <circle cx="778" cy="583" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="790" y="587" font-size="11.5" fill="#334155">Điểm snap topo</text>
+</svg>
+

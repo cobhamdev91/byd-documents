@@ -41,7 +41,7 @@
 | `type` | **Vạch dẫn hướng xe phi cơ giới - nét đứt** (`非机动车引导线-虚线`) | — *(chỉ V1.2)* | Biên làn phi cơ giới qua nút giao dạng nét đứt |
 | `type` | **Vạch dẫn hướng xe phi cơ giới - nét liền** (`非机动车引导线-实线`) | — *(chỉ V1.2)* | Biên làn phi cơ giới qua nút giao dạng nét liền |
 | `type` | **Vạch giảm tốc zíc-zắc nước ngoài** (`海外折线减速线`) | — *(chỉ V1.2)* | Vẽ **đường thẳng** dọc ranh giới 2 bên trái/phải |
-| `type` | **Khác** (`其他`) | `99` | *(Lưu ý 300-10: phía tích hợp remap vạch kép `101–104`, vạch ba/bốn `105–106`)* |
+| `type` | **Khác** (`其他`) | `99` | *(300-10 remap tích hợp: `101` trái liền–phải đứt, `102` trái đứt–phải liền, `103` hai liền, `104` hai đứt `< 30 cm`; `105/106` vạch ba/bốn `< 25 cm` → nét liền)* |
 | `color` | Trắng / Vàng / Đỏ / Xanh dương / Xanh lá / Không nhận diện | `0` / `1` / `2` / `3` / `4` / `99` | Bị khu cấm dừng đè kín → gán theo màu khu cấm dừng |
 | `width` | **Nét mảnh** (`< 20 cm`) / **Nét dày** (`> 20 cm`) | `0` / `1` | Căn theo độ rộng vệt sơn thực tế |
 

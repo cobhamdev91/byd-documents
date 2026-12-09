@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="440" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="0" y="0" width="960" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="960" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="960" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Đoạn làn mở rộng dần — Ngưỡng bề rộng ≥ 6 m vs &lt; 6 m</text>
+  <text x="24" y="46" font-size="12" fill="#475569">Quy chuẩn Nước ngoài V1.2 · Mục 3.1.4 (8) — Điểm kết thúc đoạn biến đổi là nơi vạch biên bắt đầu song song hướng đường</text>
+
+  <!-- LEFT PANEL: >= 6m -->
+  <rect x="20" y="74" width="450" height="292" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="34" y="86" width="422" height="28" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="245" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">A. Sau mở rộng ≥ 6 m → Tách topo 1 → N (chia ~3 m/làn)</text>
+
+  <!-- Road surface left -->
+  <path d="M 38 190 L 140 190 C 180 190, 200 138, 250 138 L 452 138 L 452 312 L 38 312 Z" fill="#E2E8F0" fill-opacity="0.6"/>
+  <!-- Roadedge left -->
+  <path d="M 38 190 L 140 190 C 180 190, 200 138, 250 138 L 452 138" fill="none" stroke="#DC2626" stroke-width="1.9"/>
+  <line x1="38" y1="312" x2="452" y2="312" stroke="#DC2626" stroke-width="1.9"/>
+  <!-- Borders left -->
+  <path d="M 38 199 L 140 199 C 180 199, 200 147, 250 147 L 452 147" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="38" y1="252" x2="452" y2="252" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="10 7"/>
+  <line x1="38" y1="303" x2="452" y2="303" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- Guide line at end of transition -->
+  <line x1="250" y1="132" x2="250" y2="252" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 4"/>
+
+  <!-- Lanes left -->
+  <!-- Lower unchanged lane -->
+  <line x1="46" y1="278" x2="442" y2="278" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <!-- Upper lane splitting 1 -> 2 at x=140 -> x=250 -->
+  <line x1="46" y1="226" x2="136" y2="226" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="140" y1="226" x2="245" y2="174" stroke="#16A34A" stroke-width="1.9" marker-end="url(#arr-green)"/>
+  <line x1="140" y1="226" x2="245" y2="226" stroke="#16A34A" stroke-width="1.9" marker-end="url(#arr-green)"/>
+  <line x1="250" y1="174" x2="442" y2="174" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="250" y1="226" x2="442" y2="226" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <!-- Snap dots -->
+  <circle cx="140" cy="226" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="250" cy="174" r="3.6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="250" cy="226" r="3.6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.4"/>
+
+  <!-- Dimension >= 6m -->
+  <line x1="366" y1="150" x2="366" y2="249" stroke="#DC2626" stroke-width="1.1" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <rect x="374" y="187" width="60" height="24" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="404" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">≥ 6 m</text>
+
+  <!-- Note left -->
+  <rect x="34" y="326" width="422" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="245" y="344" text-anchor="middle" font-size="11.5" fill="#334155">Số làn N = ⌊W / 3⌋ (làm tròn xuống), tách topo tại điểm bắt đầu mở rộng</text>
+
+  <!-- RIGHT PANEL: < 6m -->
+  <rect x="490" y="74" width="450" height="292" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="504" y="86" width="422" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="715" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1D4ED8">B. Sau mở rộng &lt; 6 m → Không tách, giữ 1 tâm làn nối 1-1</text>
+
+  <!-- Road surface right (narrower expansion) -->
+  <path d="M 508 190 L 610 190 C 650 190, 670 158, 720 158 L 922 158 L 922 312 L 508 312 Z" fill="#E2E8F0" fill-opacity="0.6"/>
+  <!-- Roadedge right -->
+  <path d="M 508 190 L 610 190 C 650 190, 670 158, 720 158 L 922 158" fill="none" stroke="#DC2626" stroke-width="1.9"/>
+  <line x1="508" y1="312" x2="922" y2="312" stroke="#DC2626" stroke-width="1.9"/>
+  <!-- Borders right -->
+  <path d="M 508 199 L 610 199 C 650 199, 670 167, 720 167 L 922 167" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="508" y1="252" x2="922" y2="252" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="10 7"/>
+  <line x1="508" y1="303" x2="922" y2="303" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- Guide line -->
+  <line x1="720" y1="150" x2="720" y2="252" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 4"/>
+
+  <!-- Lanes right (Single continuous 1-1) -->
+  <line x1="516" y1="278" x2="912" y2="278" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <polyline points="516,226 610,226 720,210 912,210" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Dimension < 6m -->
+  <line x1="836" y1="170" x2="836" y2="249" stroke="#DC2626" stroke-width="1.1" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <rect x="844" y="197" width="60" height="24" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="874" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">&lt; 6 m</text>
+
+  <!-- Note right -->
+  <rect x="504" y="326" width="422" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="715" y="344" text-anchor="middle" font-size="11.5" fill="#334155">Bề rộng không đủ 2 làn chuẩn → chỉ vẽ 1 đường tâm làn giữa làn</text>
+
+  <!-- Legend -->
+  <rect x="20" y="380" width="920" height="46" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="407" font-size="11.5" font-weight="700" fill="#0F172A">CHÚ GIẢI:</text>
+  <line x1="112" y1="403" x2="146" y2="403" stroke="#DC2626" stroke-width="1.9"/>
+  <text x="154" y="407" font-size="11.5" fill="#334155">Roadedge</text>
+  <line x1="238" y1="403" x2="272" y2="403" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="280" y="407" font-size="11.5" fill="#334155">Border (liền/đứt)</text>
+  <line x1="402" y1="403" x2="436" y2="403" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="444" y="407" font-size="11.5" fill="#334155">Đường tâm làn (Lane)</text>
+  <circle cx="600" cy="403" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="612" y="407" font-size="11.5" fill="#334155">Điểm ngắt &amp; snap topo</text>
+  <line x1="766" y1="403" x2="800" y2="403" stroke="#DC2626" stroke-width="1.1" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <text x="808" y="407" font-size="11.5" fill="#334155">Bề rộng sau mở rộng</text>
+</svg>
+

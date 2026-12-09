@@ -238,7 +238,9 @@ Chú ý kỹ `Border` phân tách hai chiều xe chạy để phán đoán chín
     *Lý do:* `Roadedge` thường có độ cao (bó vỉa/lan can), trong khi yêu cầu là bám sát chân tiếp giáp mặt đất. Nếu vẽ thẳng ngay lên mép bó vỉa, điểm hình học dễ bám lên phần nhô cao gây gợn sóng cao độ.
   - **Khi chỉnh sửa lỗi cao độ:**
     - Lỗi cao độ tại **1 điểm đơn lẻ**: chỉnh thủ công điểm đó.
-    - Lỗi cao độ **hàng loạt (dạng tàu lượn siêu tốc / `roller-coaster`)**: dời ngang `Roadedge` vào lòng đường, bấm `H` bám lại cao độ, cao độ chuẩn rồi mới dời trả về đúng mép đường.
+    - Lỗi cao độ **hàng loạt (lỗi cao độ hệ thống)**: dời ngang `Roadedge` vào lòng đường, bấm `H` bám lại cao độ, cao độ chuẩn rồi mới dời trả về đúng mép đường.
+
+    *Lý do:* Tọa độ XY đã khớp nhưng vị trí khớp lại có chênh lệch cao độ; do lỗi bắt dính cao độ, đường có thể xuất hiện lỗi cao độ gợn sóng dạng tàu lượn siêu tốc (`roller-coaster`).
 
     ![Lỗi cao độ tàu lượn trên Roadedge](../../assets/sop/sop_15_img_doxcnPjs6x.png)
 

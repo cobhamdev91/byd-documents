@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="560" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="0" y="0" width="960" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="960" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="960" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Khu vực không vạch N → N (số làn không đổi) — Cùng loại vs Đổi loại</text>
+  <text x="24" y="46" font-size="12" fill="#475569">Quy chuẩn Nước ngoài V1.2 · Mục 3.1.4 (9) — Cùng thuộc tính vẽ liền 1 đường; đổi thuộc tính ngắt đoạn và ưu tiên làn đặc biệt</text>
+
+  <!-- CASE A: Same attribute -> continuous -->
+  <rect x="20" y="74" width="920" height="196" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.3"/>
+  <path d="M 20 84 Q 20 74 30 74 L 930 74 Q 940 74 940 84 L 940 104 L 20 104 Z" fill="#ECFDF5"/>
+  <line x1="20" y1="104" x2="940" y2="104" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="36" y="94" font-size="12.5" font-weight="700" fill="#047857">A. Thuộc tính trước và sau GIỐNG NHAU → KHÔNG ngắt đoạn, vẽ 1 đường liên tục</text>
+
+  <rect x="44" y="118" width="872" height="134" fill="#F1F5F9"/>
+  <!-- Lineless highlight zone A -->
+  <rect x="356" y="118" width="248" height="134" fill="#FEF3C7" fill-opacity="0.45"/>
+  <line x1="356" y1="118" x2="356" y2="252" stroke="#D97706" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <line x1="604" y1="118" x2="604" y2="252" stroke="#D97706" stroke-width="1.1" stroke-dasharray="4 4"/>
+
+  <!-- Roadedges A -->
+  <line x1="44" y1="118" x2="916" y2="118" stroke="#DC2626" stroke-width="1.9"/>
+  <line x1="44" y1="252" x2="916" y2="252" stroke="#DC2626" stroke-width="1.9"/>
+  <!-- Borders A (only before & after lineless area) -->
+  <line x1="44" y1="128" x2="356" y2="128" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="44" y1="185" x2="356" y2="185" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="11 7"/>
+  <line x1="44" y1="242" x2="356" y2="242" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="604" y1="128" x2="916" y2="128" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="604" y1="185" x2="916" y2="185" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="11 7"/>
+  <line x1="604" y1="242" x2="916" y2="242" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Continuous Lanes A -->
+  <line x1="56" y1="156" x2="904" y2="156" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="56" y1="214" x2="904" y2="214" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="394" y="172" width="172" height="24" rx="5" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.1"/>
+  <text x="480" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">Vùng không vạch (vẽ liền)</text>
+
+  <!-- CASE B: Different attribute -> split & prioritize special lane -->
+  <rect x="20" y="284" width="920" height="206" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.3"/>
+  <path d="M 20 294 Q 20 284 30 284 L 930 284 Q 940 284 940 294 L 940 314 L 20 314 Z" fill="#E0F2FE"/>
+  <line x1="20" y1="314" x2="940" y2="314" stroke="#BAE6FD" stroke-width="1"/>
+  <text x="36" y="304" font-size="12.5" font-weight="700" fill="#0369A1">B. Thuộc tính THAY ĐỔI (Làn đặc biệt ↔ Làn thường) → Ngắt đoạn, vùng không vạch ưu tiên gán Làn đặc biệt</text>
+
+  <rect x="44" y="328" width="872" height="146" fill="#F1F5F9"/>
+  <rect x="356" y="328" width="248" height="146" fill="#FEF3C7" fill-opacity="0.45"/>
+  <line x1="356" y1="328" x2="356" y2="474" stroke="#D97706" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <line x1="604" y1="328" x2="604" y2="474" stroke="#D97706" stroke-width="1.1" stroke-dasharray="4 4"/>
+
+  <!-- Roadedges B -->
+  <line x1="44" y1="328" x2="916" y2="328" stroke="#DC2626" stroke-width="1.9"/>
+  <line x1="44" y1="474" x2="916" y2="474" stroke="#DC2626" stroke-width="1.9"/>
+  <!-- Borders B -->
+  <line x1="44" y1="338" x2="356" y2="338" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="44" y1="398" x2="356" y2="398" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="11 7"/>
+  <line x1="44" y1="464" x2="356" y2="464" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="604" y1="338" x2="916" y2="338" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="604" y1="398" x2="916" y2="398" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="11 7"/>
+  <line x1="604" y1="464" x2="916" y2="464" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Upper lane B (regular continuous) -->
+  <line x1="56" y1="368" x2="904" y2="368" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Lower lane B: Special lane extends through lineless area (blue), splits & snaps at x=604 to regular lane (green) -->
+  <line x1="56" y1="432" x2="598" y2="432" stroke="#0284C7" stroke-width="2.1" marker-end="url(#arr-blue)"/>
+  <line x1="604" y1="432" x2="904" y2="432" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+  <circle cx="604" cy="432" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+
+  <!-- Badges B -->
+  <rect x="66" y="406" width="248" height="20" rx="4" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="190" y="420" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369A1">Làn đặc biệt (xe buýt / thủy triều / biến đổi)</text>
+
+  <rect x="366" y="442" width="228" height="22" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
+  <text x="480" y="457" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1">Vùng không vạch → ưu tiên Làn đặc biệt</text>
+
+  <rect x="692" y="406" width="110" height="20" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+  <text x="747" y="420" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Làn thường</text>
+
+  <!-- Legend -->
+  <rect x="20" y="502" width="920" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="528" font-size="11.5" font-weight="700" fill="#0F172A">CHÚ GIẢI:</text>
+  <line x1="112" y1="524" x2="146" y2="524" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="154" y="528" font-size="11.5" fill="#334155">Làn thường</text>
+  <line x1="246" y1="524" x2="280" y2="524" stroke="#0284C7" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="288" y="528" font-size="11.5" fill="#334155">Làn đặc biệt (buýt/thủy triều/biến đổi)</text>
+  <rect x="534" y="516" width="22" height="16" fill="#FEF3C7" stroke="#D97706" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="564" y="528" font-size="11.5" fill="#334155">Vùng không vạch</text>
+  <circle cx="696" cy="524" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="708" y="528" font-size="11.5" fill="#334155">Điểm ngắt &amp; snap đổi loại</text>
+</svg>
+

@@ -87,22 +87,7 @@
 
 ## 4. Quy trình tác nghiệp chuẩn (11 bước)
 
-```mermaid
-flowchart TD
-    S(["Bắt đầu"]) --> A1["1. Xem lướt toàn task - Xác nhận tính hợp lệ (>= 150m)"]
-    A1 --> A2["2. Xác định phạm vi gán nhãn"]
-    A2 --> A3["3. Lọc tiền gán nhãn - Giữ phần tốt, xóa phần rối"]
-    A3 --> A4["4. Thiết lập mặc định - TẮT F3, BẬT R"]
-
-    A4 --> B1["5. Vẽ Border (L / J / H)"]
-    B1 --> B2["6. Vẽ Roadedge (mẹo lấy cao độ trong lòng đường + H)"]
-    B2 --> B3["7. Vẽ Lane (dùng K trước khi ngắt nhỏ Border)"]
-    B3 --> B4["8. Rà soát cả chiều - Ngắt đoạn Border tại điểm đổi thuộc tính (Y)"]
-    B4 --> B5["9. Lặp lại bước 5-8 cho các chiều còn lại"]
-
-    B5 --> C1["10. Vẽ RoadMarker -> Stopline -> Mặt nút giao -> Goodpolygon"]
-    C1 --> C2["11. Rà toàn bản đồ & xử lý hết Warning -> Nộp"]
-```
+![Quy trình tác nghiệp gán nhãn chuẩn 11 bước trên nền tảng Web](../assets/diagrams-vi/sop-workflow-11-steps.png)
 
 ---
 

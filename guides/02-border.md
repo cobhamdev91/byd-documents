@@ -29,7 +29,7 @@
 | `type` | **Vạch cũ / vạch bỏ qua** (`旧线（忽略线）`) | Dấu vết vạch cũ, vết cào xước, vạch cũ khi thi công cải tạo làn | ![Vạch cũ](../assets/haiwai-v1.2/p09_01_xref140.png) |
 | `type` | **Vạch dẫn hướng xe phi cơ giới - nét đứt** (`非机动车引导线-虚线`) | Biên làn xe phi cơ giới đi ngang nút giao dạng nét đứt | ![Phi cơ giới nét đứt](../assets/haiwai-v1.2/p09_02_xref141.png) |
 | `type` | **Vạch dẫn hướng xe phi cơ giới - nét liền** (`非机动车引导线-实线`) | Biên làn xe phi cơ giới đi ngang nút giao dạng nét liền | ![Phi cơ giới nét liền](../assets/haiwai-v1.2/p09_03_xref142.png) |
-| `type` | **Vạch giảm tốc zíc-zắc nước ngoài (`zig-zag markings`)** (`海外折线减速线`) | Gán **đường thẳng** dọc ranh giới `border` hai bên trái/phải | ![Zig-zag thực tế](../assets/haiwai-v1.2/p09_04_xref143.png)<br>![Sơ đồ zig-zag](../assets/haiwai-v1.2/p10_01_xref146.png) |
+| `type` | **Vạch giảm tốc zíc-zắc nước ngoài (`zig-zag markings`)** (`海外折线减速线`) | Gán **đường thẳng** dọc ranh giới `border` hai bên trái/phải | ![Zig-zag thực tế](../assets/haiwai-v1.2/p09_04_xref143.png)<br>![Sơ đồ vẽ thẳng vạch zig-zag](../assets/diagrams-vi/border-zigzag-markings.png) |
 | `type` | **Khác** (`其他`) | Không xếp được vào các loại trên | — |
 | `color` | Trắng / Vàng / Đỏ / Xanh dương / Xanh lá / Không thể nhận diện | Nếu bị khu cấm dừng đè kín hoàn toàn không nhận biết được màu gốc → gán theo màu của khu cấm dừng | ![Màu khi bị cấm dừng đè](../assets/haiwai-v1.2/p10_02_xref147.png) |
 | `Độ rộng` (`宽度`) | **Nét mảnh** (`< 20 cm`) / **Nét dày** (`> 20 cm`) | Theo độ rộng vệt sơn thực tế | — |
@@ -40,19 +40,16 @@
 
 1. **Ngắt đoạn khi đổi thuộc tính:** Khi thay đổi **hướng, loại, màu sắc hoặc độ rộng** → bắt buộc **ngắt đoạn** tại vị trí thay đổi và **bắt dính (snap)** hai đầu mút.
 2. **Ngắt đoạn đồng bộ vạch kép:** Khi 1 trong 2 vạch của cặp vạch kép đổi thuộc tính cần ngắt đoạn → vạch còn lại cũng phải **ngắt tại cùng mặt cắt ngang**.
-
-   ![Ngắt đồng bộ vạch kép](../assets/haiwai-v1.2/p36_01_xref298.png)
-
 3. **Nối vạch đơn ↔ vạch kép:** Đầu mút vạch đơn nối với **vạch có góc lệch nhỏ hơn** trong cặp vạch kép; đầu mút vạch còn lại để hở; bắt buộc **ngắt đoạn** tại điểm chuyển đơn ↔ kép.
 
-   ![Nối đơn sang kép đúng/sai](../assets/haiwai-v1.2/p38_01_xref314.png)
+   ![Ngắt đồng bộ vạch kép và nối vạch đơn sang kép](../assets/diagrams-vi/border-double-sync-and-single-merge.png)
 
 4. **Giao cắt `1 ↔ nhiều` (tách/nhập làn):**
    - **Thực tế nối liền (không khe hở):** Ngắt tại chỗ giao và snap thành **3 đường chung 1 điểm** (ví dụ mũi nhọn dải dẫn hướng).
    - **Thực tế có khe hở / miệng mở:** Không ngắt đoạn, vẽ riêng từng đường theo đúng vị trí thực tế.
 5. **Kịch bản 4 vạch có cung chữ U (quay đầu):** Hai vạch trắng ngoài cùng dừng tại tiếp điểm bắt đầu cung tròn (**không vẽ đoạn cung**); cặp vạch vàng kép bên trong **ngắt đoạn tại cùng mặt cắt ngang** với đầu mút vạch trắng.
 
-   ![Sơ đồ 4 vạch chữ U](../assets/haiwai-v1.2/p40_02_xref328.png)
+   ![Giao cắt 1 nhiều và kịch bản 4 vạch chữ U](../assets/diagrams-vi/border-split-gap-and-4line-uturn.png)
 
 6. **Quy tắc xử lý che khuất / bị đè:**
 
@@ -84,7 +81,7 @@
 - **2 vạch ngựa vằn không topo (`Mục 3.12`):** Vạch làn giữa 2 vạch ngựa vằn gán theo tình trạng có/không thực tế.
 - **Làn xe máy Brazil (`Mục 3.15`, `V1.1`):** Vẽ riêng **1 đường theo tâm vạch xanh dương** và **1 đường theo tâm vạch trắng**, gán đúng màu thực tế; **ngắt đoạn** tại vị trí chuyển đơn ↔ kép ở đầu và cuối làn xe máy.
 
-  ![Làn xe máy Brazil vẽ tách vạch xanh và trắng](../assets/haiwai-v1.2/p79_01_xref511.png)
+  ![Làn xe máy Brazil tách riêng Border xanh dương và trắng](../assets/diagrams-vi/border-brazil-moto-lane.png)
 
 - **Các ví dụ đặc biệt (`Mục 4`):**
   - Có tấm phản quang thấp gắn trên vạch làn → **chỉ gán `Border`**.
@@ -101,4 +98,4 @@
 
 - **Chú ý ngắt đoạn theo SOP (`Mục 3.4.2`):** Ngắt tại điểm đổi thuộc tính, đổi đơn↔kép, và **tại đỉnh cua chữ U**; **không cần ngắt** khi nét liền chuyển sang biên đảo dẫn hướng (vẫn giữ `Nét liền`).
 - **Tránh lỗi snap & ngược chiều:** Mặc định **TẮT `F3`** (chỉ bật khi snap 2 đầu mút đổi loại `Border`) và **BẬT `R`**. Khi copy `Border` sang chiều ngược lại, nhớ bấm **`Shift + R`** và sửa lại thuộc tính `direction` (`Một chiều` / `Hai chiều`).
-- **Đối chiếu `300-10 v3.2.1`:** Bản `300-10` dùng mã `type = 0..5, 99` (và phía tích hợp tự remap vạch kép `101–104`, vạch ba/bốn `105–106`); chưa có 3 loại `Border` mới của V1.2 (`Vạch dẫn hướng phi cơ giới đứt/liền`, `Vạch giảm tốc zíc-zắc nước ngoài`).
+- **Đối chiếu `300-10 v3.2.1`:** Bản `300-10` dùng mã `type = 0..5, 99`; phía tích hợp tự remap vạch kép (`< 30 cm`: `101` = trái liền phải đứt, `102` = trái đứt phải liền, `103` = hai vạch liền, `104` = hai vạch đứt) và vạch ba/bốn (`< 25 cm`: `105`, `106` → ánh xạ thành nét liền). Bản `300-10` chưa có 3 loại `Border` mới của V1.2 (`Vạch dẫn hướng phi cơ giới đứt/liền`, `Vạch giảm tốc zíc-zắc nước ngoài`).

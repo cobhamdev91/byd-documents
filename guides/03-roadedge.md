@@ -52,6 +52,8 @@
 10. **Mép đường tại mọi ngã rẽ** (ngã tư, ngã ba, tách/nhập, chỗ mở quay đầu; đường trục, nhánh, lối vào khu dân cư/bãi xe/trạm xăng — không phụ thuộc có vạch dừng/ngựa vằn hay không):
     - Hướng điểm trùng với mép đường lân cận.
     - Nếu nằm giữa **2 mép đường lân cận ngược chiều nhau** → **ngắt đôi** ở chính giữa hoặc tại góc kẹp lớn nhất, **khe hở ngắt không vượt quá `40 cm`**.
+
+    ![So sánh Roadedge snap nối liền cùng chiều vs khe hở <= 40cm tại ngã rẽ ngược chiều](../assets/diagrams-vi/roadedge-snap-vs-40cm-gap.png)
 11. **Thứ tự điểm tại đảo giao thông / bục điều tiết:** Luôn khớp theo **hướng xe chạy** của dòng xe đi qua.
 
     ![Hướng thứ tự điểm Roadedge](../assets/haiwai-v1.2/p46_01_xref362.png)

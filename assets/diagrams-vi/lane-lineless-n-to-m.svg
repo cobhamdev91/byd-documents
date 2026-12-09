@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="440" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="0" y="0" width="960" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="960" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="960" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Khu vực không vạch N → M (N, M ≥ 2) — Nối đủ mọi cặp khả dĩ</text>
+  <text x="24" y="46" font-size="12" fill="#475569">Quy chuẩn Nước ngoài V1.2 · Mục 3.1.4 (10) — Ví dụ 2 → 3 làn: phía gán nhãn vẽ đủ 2 × 3 = 6 đường nối, gán Làn khu vực không vạch</text>
+
+  <!-- Road surface 2 -> 3 -->
+  <path d="M 48 134 L 350 134 L 590 92 L 912 92 L 912 346 L 590 346 L 350 304 L 48 304 Z" fill="#F1F5F9"/>
+
+  <!-- Lineless Area Highlight -->
+  <rect x="350" y="92" width="240" height="262" fill="#FEF3C7" fill-opacity="0.45" stroke="#D97706" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <rect x="372" y="66" width="196" height="22" rx="11" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="470" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">Vùng không vạch (gán type = 7)</text>
+
+  <!-- Roadedges -->
+  <polyline points="48,134 350,134 590,92 912,92" fill="none" stroke="#DC2626" stroke-width="1.9"/>
+  <polyline points="48,304 350,304 590,346 912,346" fill="none" stroke="#DC2626" stroke-width="1.9"/>
+
+  <!-- Left Borders (2 lanes: y=144..219 and 219..294) -->
+  <line x1="48" y1="144" x2="346" y2="144" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="48" y1="219" x2="346" y2="219" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="11 7"/>
+  <line x1="48" y1="294" x2="346" y2="294" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Right Borders (3 lanes: 102..180, 180..258, 258..336) -->
+  <line x1="594" y1="102" x2="912" y2="102" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="594" y1="180" x2="912" y2="180" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="11 7"/>
+  <line x1="594" y1="258" x2="912" y2="258" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="11 7"/>
+  <line x1="594" y1="336" x2="912" y2="336" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Left 2 Lanes (y=181, y=257) -->
+  <line x1="58" y1="181" x2="344" y2="181" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+  <line x1="58" y1="257" x2="344" y2="257" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+
+  <!-- 6 All-Pairs Cross Connectors (Blue dashed/solid thin lines) from (350, 181/257) to (590, 141/219/297) -->
+  <line x1="350" y1="181" x2="584" y2="142" stroke="#0284C7" stroke-width="1.7" stroke-dasharray="7 4" marker-end="url(#arr-blue)"/>
+  <line x1="350" y1="181" x2="584" y2="218" stroke="#0284C7" stroke-width="1.7" stroke-dasharray="7 4" marker-end="url(#arr-blue)"/>
+  <line x1="350" y1="181" x2="584" y2="294" stroke="#0284C7" stroke-width="1.7" stroke-dasharray="7 4" marker-end="url(#arr-blue)"/>
+  <line x1="350" y1="257" x2="584" y2="144" stroke="#0284C7" stroke-width="1.7" stroke-dasharray="7 4" marker-end="url(#arr-blue)"/>
+  <line x1="350" y1="257" x2="584" y2="220" stroke="#0284C7" stroke-width="1.7" stroke-dasharray="7 4" marker-end="url(#arr-blue)"/>
+  <line x1="350" y1="257" x2="584" y2="296" stroke="#0284C7" stroke-width="1.7" stroke-dasharray="7 4" marker-end="url(#arr-blue)"/>
+
+  <!-- Right 3 Lanes (y=141, y=219, y=297) -->
+  <line x1="590" y1="141" x2="898" y2="141" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+  <line x1="590" y1="219" x2="898" y2="219" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+  <line x1="590" y1="297" x2="898" y2="297" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+
+  <!-- Snap Points at boundaries -->
+  <circle cx="350" cy="181" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="350" cy="257" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="590" cy="141" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="590" cy="219" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="590" cy="297" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+
+  <!-- Labels -->
+  <rect x="110" y="92" width="136" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="178" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Trước: N = 2 làn</text>
+  <rect x="698" y="66" width="136" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="766" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Sau: M = 3 làn</text>
+
+  <text x="178" y="330" text-anchor="middle" font-size="11" fill="#475569">Phía gán nhãn giữ trạng thái ngắt đoạn;</text>
+  <text x="178" y="346" text-anchor="middle" font-size="11" fill="#475569">phía tích hợp sẽ tự tỉa nhánh tối ưu sau</text>
+
+  <!-- Legend -->
+  <rect x="20" y="378" width="920" height="46" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="405" font-size="11.5" font-weight="700" fill="#0F172A">CHÚ GIẢI:</text>
+  <line x1="112" y1="401" x2="146" y2="401" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="154" y="405" font-size="11.5" fill="#334155">Lane trước / sau</text>
+  <line x1="274" y1="401" x2="308" y2="401" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/>
+  <text x="316" y="405" font-size="11.5" fill="#334155">Đoạn nối (Làn khu vực không vạch)</text>
+  <line x1="546" y1="401" x2="580" y2="401" stroke="#DC2626" stroke-width="1.9"/>
+  <text x="588" y="405" font-size="11.5" fill="#334155">Roadedge</text>
+  <circle cx="678" cy="401" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="690" y="405" font-size="11.5" fill="#334155">Điểm ngắt &amp; snap 2 mép vùng</text>
+</svg>

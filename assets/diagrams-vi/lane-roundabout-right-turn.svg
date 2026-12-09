@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 496" width="960" height="496" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="0" y="0" width="960" height="496" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="960" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="960" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Nhánh rẽ phải tại Vòng xuyến — Quy tắc khoảng cách &lt; 4 m vs &gt; 4 m</text>
+  <text x="24" y="46" font-size="12" fill="#475569">Quy chuẩn Nước ngoài V1.2 · Mục 3.5 (4b) — Đo khoảng cách giữa vạch vòng xuyến ngoài cùng bên phải và vạch nhánh rẽ phải</text>
+
+  <!-- ==================== LEFT PANEL: < 4m ==================== -->
+  <rect x="20" y="74" width="450" height="346" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="36" y="86" width="418" height="32" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="245" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">Trường hợp 1: Khoảng cách &lt; 4 m (Gộp 1 tâm làn giữa)</text>
+
+  <!-- Roundabout Island Hint (Left) -->
+  <path d="M 38 182 A 84 84 0 0 1 38 310" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
+  <text x="64" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Đảo</text>
+  <text x="64" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">xuyến</text>
+
+  <!-- Road surface between the 2 borders (Narrow waist < 4m: from x=212 to x=258 = 46px) -->
+  <path d="M 118 358 C 194 316, 212 282, 212 246 C 212 210, 194 176, 118 134 L 352 134 C 276 176, 258 210, 258 246 C 258 282, 276 316, 352 358 Z" fill="#E2E8F0" fill-opacity="0.65"/>
+
+  <!-- Left Panel Borders (Exact 2 curves forming the < 4m waist) -->
+  <!-- Roundabout outermost right border (Left curve) -->
+  <path d="M 118 358 C 194 316, 212 282, 212 246 C 212 210, 194 176, 118 134" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="10 6"/>
+  <!-- Right-turn outer border (Right curve) -->
+  <path d="M 352 358 C 276 316, 258 282, 258 246 C 258 210, 276 176, 352 134" fill="none" stroke="#1E293B" stroke-width="1.6"/>
+
+  <!-- Left Panel Lanes: INSIDE the corridor, merging into 1 shared middle lane (x=235) then splitting out -->
+  <!-- Bottom-left (from roundabout) & bottom-right (approach) merge at snap (235, 282) -->
+  <path d="M 164 358 C 204 332, 224 308, 235 282" fill="none" stroke="#16A34A" stroke-width="2"/>
+  <path d="M 306 358 C 266 332, 246 308, 235 282" fill="none" stroke="#0284C7" stroke-width="2"/>
+  <!-- Single shared middle lane in the < 4m waist (y=282 -> y=210) -->
+  <line x1="235" y1="282" x2="235" y2="213" stroke="#16A34A" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <!-- Split out from snap (235, 210) to top-left (roundabout) & top-right (right-turn exit) -->
+  <path d="M 235 210 C 224 184, 204 160, 164 134" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 235 210 C 246 184, 266 160, 306 134" fill="none" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Snap Points Left -->
+  <circle cx="235" cy="282" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="235" cy="210" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+
+  <!-- Dimension < 4m -->
+  <line x1="215" y1="246" x2="255" y2="246" stroke="#DC2626" stroke-width="1.1" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+  <line x1="258" y1="246" x2="286" y2="246" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <rect x="286" y="234" width="66" height="24" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="319" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">&lt; 4 m</text>
+
+  <!-- Border Labels Left -->
+  <text x="148" y="242" text-anchor="middle" font-size="10.5" fill="#475569">Vạch vòng xuyến</text>
+  <text x="148" y="256" text-anchor="middle" font-size="10.5" fill="#475569">ngoài cùng</text>
+  <text x="396" y="242" text-anchor="middle" font-size="10.5" fill="#475569">Vạch nhánh</text>
+  <text x="396" y="256" text-anchor="middle" font-size="10.5" fill="#475569">rẽ phải</text>
+
+  <!-- Bottom note left -->
+  <rect x="36" y="374" width="418" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="245" y="395" text-anchor="middle" font-size="11.5" fill="#334155">Vẽ <tspan font-weight="700" fill="#166534">1 đường Lane chính giữa</tspan>, nối topo với vòng xuyến và nhánh rẽ phải</text>
+
+  <!-- ==================== RIGHT PANEL: > 4m ==================== -->
+  <rect x="490" y="74" width="450" height="346" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="506" y="86" width="418" height="32" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="715" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Trường hợp 2: Khoảng cách &gt; 4 m (Tách 2 tâm làn liên tục)</text>
+
+  <!-- Roundabout Island Hint (Right) -->
+  <path d="M 508 182 A 84 84 0 0 1 508 310" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
+  <text x="534" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Đảo</text>
+  <text x="534" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">xuyến</text>
+
+  <!-- Wide road corridor (> 4m: from x=654 to x=786 = 132px — room for 2 separate lanes inside!) -->
+  <path d="M 588 358 C 642 316, 654 282, 654 246 C 654 210, 642 176, 588 134 L 852 134 C 798 176, 786 210, 786 246 C 786 282, 798 316, 852 358 Z" fill="#E2E8F0" fill-opacity="0.65"/>
+
+  <!-- Right Panel Borders (Wide gap > 4m) -->
+  <!-- Roundabout outermost right border -->
+  <path d="M 588 358 C 642 316, 654 282, 654 246 C 654 210, 642 176, 588 134" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="10 6"/>
+  <!-- Right-turn outer border -->
+  <path d="M 852 358 C 798 316, 786 282, 786 246 C 786 210, 798 176, 852 134" fill="none" stroke="#1E293B" stroke-width="1.6"/>
+
+  <!-- Right Panel Lanes: Two separate continuous curves INSIDE the > 4m corridor -->
+  <!-- Roundabout lane (Green, hugging left curve inside) -->
+  <path d="M 624 358 C 674 316, 686 282, 686 246 C 686 210, 674 176, 624 134" fill="none" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arrow-green)"/>
+  <!-- Right-turn lane (Blue, hugging right curve inside) -->
+  <path d="M 816 358 C 766 316, 754 282, 754 246 C 754 210, 766 176, 816 134" fill="none" stroke="#0284C7" stroke-width="2.1" marker-end="url(#arrow-blue)"/>
+
+  <!-- Dimension > 4m spanning between the 2 borders (658 -> 782) -->
+  <line x1="658" y1="246" x2="782" y2="246" stroke="#DC2626" stroke-width="1.1" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+  <rect x="690" y="212" width="60" height="24" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="720" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">&gt; 4 m</text>
+
+  <!-- Inline labels right -->
+  <text x="614" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Làn</text>
+  <text x="614" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">vòng xuyến</text>
+  <text x="832" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369A1">Nhánh</text>
+  <text x="832" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369A1">rẽ phải</text>
+
+  <!-- Bottom note right -->
+  <rect x="506" y="374" width="418" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="715" y="395" text-anchor="middle" font-size="11.5" fill="#334155">Vẽ <tspan font-weight="700" fill="#047857">2 đường Lane tách riêng liên tục</tspan>, không ngắt đoạn, không nối nhau</text>
+
+  <!-- Legend Bar -->
+  <rect x="20" y="434" width="920" height="46" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="461" font-size="11.5" font-weight="700" fill="#0F172A">CHÚ GIẢI:</text>
+
+  <line x1="112" y1="457" x2="148" y2="457" stroke="#1E293B" stroke-width="1.6"/>
+  <text x="156" y="461" font-size="11.5" fill="#334155">Vạch làn (Border)</text>
+
+  <line x1="274" y1="457" x2="310" y2="457" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arrow-green)"/>
+  <text x="318" y="461" font-size="11.5" fill="#334155">Lane vòng xuyến</text>
+
+  <line x1="438" y1="457" x2="474" y2="457" stroke="#0284C7" stroke-width="2.1" marker-end="url(#arrow-blue)"/>
+  <text x="482" y="461" font-size="11.5" fill="#334155">Lane nhánh rẽ phải</text>
+
+  <circle cx="622" cy="457" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="634" y="461" font-size="11.5" fill="#334155">Điểm ngắt &amp; snap topo</text>
+
+  <line x1="782" y1="457" x2="816" y2="457" stroke="#DC2626" stroke-width="1.1" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+  <text x="824" y="461" font-size="11.5" fill="#334155">Khoảng cách đo</text>
+</svg>

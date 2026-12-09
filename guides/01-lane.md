@@ -52,23 +52,23 @@
    - **Cấm nối:** Tâm làn khẩn cấp với bất kỳ loại làn nào khác; tâm làn cơ giới với tâm làn phi cơ giới.
    - **Cho phép nối:** Cùng loại với nhau; làn loại khác với làn thường (trừ trường hợp cấm trên).
 
-   ![Topo 1 biến N và làn khẩn cấp](../assets/haiwai-v1.2/p30_01_xref268.png)
+   ![Kết nối topo 1 biến N và quy tắc cấm nối làn khẩn cấp](../assets/diagrams-vi/lane-topo-1-to-n-emergency.png)
 
 7. **Làn mở rộng / thu hẹp dần:** Điểm kết thúc đoạn biến đổi là nơi vạch biên bắt đầu song song hướng đường:
    - Sau biến đổi **`≥ 6 m`**: chia đều gần `3 m`/làn ($N = \lfloor W/3 \rfloor$).
    - Sau biến đổi **`< 6 m`**: không tách, nối `1-1`.
 
-   ![Mở rộng >= 6m và < 6m](../assets/haiwai-v1.2/p30_02_xref271.png)
+   ![Mở rộng bề rộng làn >= 6m và < 6m](../assets/diagrams-vi/lane-width-expand-6m.png)
 
 8. **Khu vực không vạch `N → N` (số làn không đổi) (`V1.1`):**
    - Thuộc tính trước/sau **giống nhau** → **không ngắt đoạn**, vẽ 1 đường liên tục. *(Lưu ý: Ảnh cũ tại Mục 4 trang 82 có vẽ ngắt đoạn gán `Làn khu vực không vạch`, cần ưu tiên quy tắc mới V1.1 này hoặc xác nhận QA.)*
    - Thuộc tính **thay đổi** → ngắt đoạn; vùng không vạch **ưu tiên gán loại làn cơ giới đặc biệt** (xe buýt / thủy triều / biến đổi).
 
-   ![N sang N đổi thuộc tính](../assets/haiwai-v1.2/p31_02_xref277.png)
+   ![Khu vực không vạch N sang N cùng loại vs đổi loại](../assets/diagrams-vi/lane-lineless-n-to-n.png)
 
 9. **Khu vực không vạch `N → M` ($N, M \ge 2$) (`V1.1`):** Nối tất cả các cặp khả dĩ; đoạn nối giao cắt trong vùng không vạch gán **`Làn khu vực không vạch`**.
 
-   ![Kịch bản N biến M](../assets/haiwai-v1.2/p32_01_xref281.png)
+   ![Kịch bản khu vực không vạch N biến M nối đủ cặp](../assets/diagrams-vi/lane-lineless-n-to-m.png)
 
 10. **Thông số hình học khi tách `1 → 2` / nhập `2 → 1`:** Cách vạch làn bên cạnh **`> 1.3 m`**, chiều dài đoạn tách/nhập **`< 90 m`**.
 11. **Nhiều làn nhập vào:** Có vạch phân tách giữa các làn → nhập từng điểm riêng; không có vạch phân tách → gộp thành `1` đường rồi mới nhập vào làn chính.
@@ -84,10 +84,14 @@
 - Kết nối topo với tâm làn khác; đối diện nhiều làn cũng chỉ vẽ **1 làn quay đầu**.
 - **`(V1.2)`** Cấm xung đột luật giao thông: **cấm quay đầu** qua vạch liền đơn / vạch liền kép; vạch kép liền–đứt chỉ được quay đầu từ phía **nét đứt**.
 
+![Làn quay đầu chuyên biệt và quy tắc cấm xung đột luật giao thông](../assets/diagrams-vi/lane-uturn-rules.png)
+
 ### 4.2 Vịnh dừng xe (`Mục 3.3`, `V1.2`)
 - **`(V1.2)`** Tâm làn biểu diễn vịnh xe buýt gán loại **`Làn dành riêng cho xe buýt + Vịnh xe buýt`**.
 - **Vịnh dừng khẩn cấp:** Không vẽ tâm làn.
 - **Vịnh dừng nằm ngoài làn phi cơ giới:** Vạch ngăn là **nét đứt** → vẽ nối thông vào vịnh, ngắt làn phi cơ giới trước/sau chỗ chuyển làn; vạch ngăn là **nét liền** → không vẽ tâm làn vào vịnh. Nếu song song mở thẳng không tách nhập → không tạo topo.
+
+![Vịnh dừng xe buýt nằm ngoài làn xe phi cơ giới: nét đứt vs nét liền](../assets/diagrams-vi/lane-bus-bay-nonmotor.png)
 
 ### 4.3 Đường có chỗ đỗ xe & Làn siêu rộng không vạch nước ngoài (`Mục 3.4`, `3.7`, `V1.2`)
 - **Đường không vạch siêu rộng (`Mục 3.7`):**
@@ -100,7 +104,9 @@
   - Tổng rộng (gồm chỗ đỗ) **`≥ 6 m`**: đoạn có chỗ đỗ vẽ giữa phần không tính chỗ đỗ; tại nơi **chỗ đỗ kết thúc** tạo kết nối topo **`1 tách nhiều`** chia đều `3 m`/làn cho đoạn rộng phía sau.
 
   ![Vị trí Lane có chỗ đỗ xe < 6m](../assets/haiwai-v1.2/p64_02_xref449.png)
-  ![Sơ đồ tách 1 sang nhiều khi hết chỗ đỗ >= 6m](../assets/haiwai-v1.2/p65_01_xref453.png)
+  *Chú thích ảnh thực tế: Đường tâm làn (mũi tên xanh lá) đặt chính giữa khoảng từ ranh giới chỗ đỗ xe tới vạch làn đường bên trái (không tính phần khu đỗ xe).*
+
+  ![Sơ đồ tách topo 1 sang nhiều khi hết chỗ đỗ W >= 6m](../assets/diagrams-vi/lane-parking-split-ge6m.png)
 
 - **Đường thường có chỗ đỗ (`Mục 3.4` & `Mục 4`):**
   - Bề rộng phần làn lưu thông `W ≥ 3 m` và khe hở giữa ô đỗ `H < 10 m`: tách thành 2 làn; `W < 3 m`: giữ `1` làn thường.
@@ -112,6 +118,8 @@
 - **Ra/vào vòng xuyến:** Đủ 2 bên vạch → gán bình thường; chỉ có 1 bên vạch → áp dụng quy tắc làn siêu rộng + số làn trước/sau ngựa vằn, ngắt theo vạch làn ngắn hơn, **không nối/không topo**.
 - **Không đè lên khu vực dẫn hướng.**
 - **Nhánh rẽ phải vòng xuyến:** Khoảng cách tới vạch vòng xuyến ngoài cùng **`< 4 m`** → vẽ `1` tâm làn ở giữa nối cả hai; **`> 4 m`** → vẽ tách riêng liên tục, không ngắt.
+
+![Nhánh rẽ phải vòng xuyến: khoảng cách < 4m vs > 4m](../assets/diagrams-vi/lane-roundabout-right-turn.png)
 
 ### 4.5 Trạm thu phí (`Mục 3.6`)
 - Đoạn vào/ra không vạch → suy đoán bù tâm làn, gán **`Làn khu vực không vạch trước trạm thu phí`**, nối thành **instance dài liên tục** với tâm làn trong trạm.
@@ -130,7 +138,9 @@
 - **Thi công (`3.11.2`, `V1.1`):**
   - Một phần làn bị chặn: vạch ngăn làn bên cạnh là **nét đứt** (hoặc nét liền nhưng có biển báo chuyển làn rõ) → chuyển làn sang làn đi được; vạch ngăn là **nét liền** và không có biển chỉ dẫn → cho phép **cụt đầu**.
   - Toàn tuyến bị rào kín (hoặc cọc tiêu/rào nước bít đường) → **ngắt cụt** ngang cạnh ngắn vạch làn/mép đường, không chuyển sang đường khác.
-- **Vạch ngựa vằn không topo (`3.12`):** `1` hoặc `2` vạch ngựa vằn không rẽ trái/phải (và nhánh rẽ phải riêng) → `Lane` **xuyên qua liên tục, không ngắt**.
+- **Vạch ngựa vằn không topo (`3.12`):** `1` hoặc `2` vạch ngựa vằn không rẽ trái/phải (và nhánh rẽ phải riêng) → `Lane` **xuyên qua liên tục, không ngắt** và không gán Mặt nút giao. **Ngoại lệ `> 7 m`:** nếu khoảng cách giữa `2` vạch ngựa vằn **`> 7 m`** và ở giữa có vạch làn thực tế → xử lý như `2` kịch bản `1` vạch qua đường độc lập. *(Đối chiếu `300-10`: bản cũ gán 2 vạch ngựa vằn + phần giữa thành Mặt nút giao và ngắt đoạn `Lane`.)*
+
+![Đường cấp thấp ngưỡng 60m và Thi công chắn một phần làn](../assets/diagrams-vi/lane-lowgrade-and-construction.png)
 - **Vạch dừng kép + khu chờ xe phi cơ giới trước ngã 4 (`Q&A`):** `Lane` **dừng tại `Stopline` xe cơ giới**, không vẽ qua khu chờ xe phi cơ giới hay vào trong ngã 4.
 - **Làn tàu điện (`3.14`):** Chỉ gán `Làn tàu điện nước ngoài` khi có cách ly vật lý; dùng chung làn cơ giới hoặc trong khu cấm dừng → gán **`Làn thường`**.
 - **Làn xe máy Brazil (`3.15`, `V1.1`):** **Không** vẽ `Lane` bên trong.

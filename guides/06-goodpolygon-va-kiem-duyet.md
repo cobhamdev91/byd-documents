@@ -11,7 +11,7 @@ Trước khi bắt tay vào vẽ, **bắt buộc** kiểm tra xem task có rơi 
 
 | STT | Tiêu chí không hợp lệ | Cách kiểm tra nhanh trên web |
 | :---: | :--- | :--- |
-| 1 | **Phạm vi tác nghiệp liên tục `< 150 m`** *(phổ biến nhất ở dữ liệu nước ngoài)* | Bấm phím **`M`** (Measure Distance) đo chiều dài phần bản đồ nền đám mây điểm tác nghiệp được dọc theo quỹ đạo. Cho phép sai số vài mét; với cua gắt, rẽ trái/phải, quay đầu thì **đo dọc theo cung tròn**. |
+| 1 | **Phạm vi tác nghiệp liên tục `< 150 m`** *(phổ biến nhất ở dữ liệu nước ngoài; lưu ý bản cũ `300-10` là `< 180 m`)* | Bấm phím **`M`** (Measure Distance) đo chiều dài phần bản đồ nền đám mây điểm tác nghiệp được dọc theo quỹ đạo. Cho phép sai số vài mét; với cua gắt, rẽ trái/phải, quay đầu thì **đo dọc theo cung tròn**. |
 | 2 | **Bản đồ nền chồng tầng thẳng đứng** | Bản đồ nền xuất hiện các tuyến đường cắt/chồng nhiều tầng lên nhau (cầu vượt/hầm chồng tầng).<br>![Bản đồ nền chồng tầng](../assets/sop/sop_08_img_doxcnYKdPs.png) |
 | 3 | **Quỹ đạo chủ yếu trong bãi đỗ xe** | Xe thu thập đi vào bãi đỗ xe nổi trên mặt đất hoặc hầm đỗ xe ngầm. |
 | 4 | **Lệch ánh xạ (`映射偏离`)** | Đối tượng khớp với ảnh BEV nhưng khi bật `2D Focus` / `Alt + 1` chiếu sang ảnh 2D bị lệch vị trí rõ rệt. |
@@ -62,6 +62,8 @@ Mỗi tác vụ có **tối đa MỘT `Goodpolygon`** duy nhất. Dữ liệu n�
 | **Hai cạnh song song hướng đường — với `Roadedge`** | Đặt **ra ngoài `Roadedge` khoảng `1/2` bề rộng làn**. |
 | **Hai cạnh song song hướng đường — với `RoadMarker`** | Đặt **sát cạnh ngay bên ngoài**, tuyệt đối **không cắt qua** `RoadMarker`. |
 
+![Quy tắc khoảng cách và chiều vẽ Goodpolygon ngược chiều kim đồng hồ](../assets/diagrams-vi/goodpolygon-margins.png)
+
 ---
 
 ## 4. Bước 4: Checklist kiểm duyệt (`Warning Tool`) & Trước khi nộp
@@ -84,4 +86,6 @@ Trước khi nhấn nộp (submit), rà soát đủ 6 bước sau:
    - Tại ngã rẽ có 2 `Roadedge` ngược chiều nhau → đã ngắt đôi ở giữa với khe hở **`≤ 40 cm`**.
 5. **Kiểm tra `Goodpolygon`:** Tối đa 1 khung, ngược kim đồng hồ, không cắt `RoadMarker`.
 6. **Xác nhận không bỏ sót đối tượng tiền gán nhãn lỗi** còn sót bên trong `Goodpolygon`.
+
+> **Tiêu chuẩn KPI độ chính xác nghiệm thu (tham chiếu `300-10 v3.2.1` Phụ lục `4.1`):** Phần tử trọng yếu đạt **`≥ 99.5%`**, phần tử không trọng yếu đạt **`≥ 98%`**, tỷ lệ đạt chuẩn bàn giao tổng thể của nhà cung cấp đạt **`≥ 98%`**.
 

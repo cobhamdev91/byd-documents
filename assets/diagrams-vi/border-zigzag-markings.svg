@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="480" height="280" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+  <rect x="0" y="0" width="480" height="44" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="34" width="480" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="44" x2="480" y2="44" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="21" font-size="13.5" font-weight="700" fill="#0F172A">Cách vẽ Vạch giảm tốc zíc-zắc nước ngoài</text>
+  <text x="16" y="37" font-size="11" fill="#475569">Gán đường thẳng dọc biên hai bên trái / phải của dải zíc-zắc</text>
+
+  <!-- Road background -->
+  <rect x="44" y="58" width="392" height="156" rx="4" fill="#F1F5F9"/>
+
+  <!-- Left zig-zag strip (painted on road, slate) -->
+  <polyline points="104,204 144,204 108,176 144,148 108,120 144,92 108,68 144,68" fill="none" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Straight Border lines flanking left zig-zag -->
+  <line x1="98" y1="206" x2="98" y2="66" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="152" y1="206" x2="152" y2="66" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- Right zig-zag strip -->
+  <polyline points="336,204 376,204 340,176 376,148 340,120 376,92 340,68 376,68" fill="none" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Straight Border lines flanking right zig-zag -->
+  <line x1="330" y1="206" x2="330" y2="66" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="384" y1="206" x2="384" y2="66" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- Center note -->
+  <rect x="174" y="114" width="132" height="44" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.1"/>
+  <text x="240" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">Vẽ đường thẳng</text>
+  <text x="240" y="149" text-anchor="middle" font-size="10.5" fill="#475569">Không vẽ bẻ góc zíc-zắc</text>
+
+  <!-- Legend -->
+  <rect x="16" y="226" width="448" height="40" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <polyline points="32,250 42,242 52,250 62,242" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="72" y="250" font-size="11" fill="#334155">Vệt sơn zíc-zắc thực tế</text>
+  <line x1="226" y1="246" x2="258" y2="246" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <text x="266" y="250" font-size="11" fill="#334155">Border thẳng gán theo biên</text>
+</svg>
+

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="400" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="0" y="0" width="960" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="960" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="960" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Kết nối Topo 1 → N và Quy tắc CẤM nối Làn khẩn cấp</text>
+  <text x="24" y="46" font-size="12" fill="#475569">Quy chuẩn Nước ngoài V1.2 · Mục 3.1.4 (7) — Tách làn cơ giới snap chung 1 điểm; làn khẩn cấp tuyệt đối không nối topo</text>
+
+  <!-- Road surface widening -->
+  <path d="M 48 134 L 340 134 L 580 94 L 912 94 L 912 310 L 580 310 L 340 246 L 48 246 Z" fill="#F1F5F9"/>
+
+  <!-- Roadedge (Red) -->
+  <polyline points="48,134 340,134 580,94 912,94" fill="none" stroke="#DC2626" stroke-width="2"/>
+  <polyline points="48,246 340,246 580,310 912,310" fill="none" stroke="#DC2626" stroke-width="2"/>
+
+  <!-- Outer Borders (Solid) -->
+  <line x1="48" y1="146" x2="340" y2="146" stroke="#1E293B" stroke-width="1.6"/>
+  <line x1="48" y1="234" x2="340" y2="234" stroke="#1E293B" stroke-width="1.6"/>
+  <line x1="580" y1="106" x2="912" y2="106" stroke="#1E293B" stroke-width="1.6"/>
+  <line x1="580" y1="298" x2="912" y2="298" stroke="#1E293B" stroke-width="1.6"/>
+
+  <!-- Inner Borders on Right -->
+  <!-- Dashed divider between 2 regular lanes -->
+  <line x1="580" y1="170" x2="912" y2="170" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="12 8"/>
+  <!-- Solid divider before emergency lane -->
+  <line x1="580" y1="234" x2="912" y2="234" stroke="#1E293B" stroke-width="1.8"/>
+
+  <!-- Emergency lane subtle tint -->
+  <rect x="580" y="235" width="332" height="62" fill="#FFF7ED" fill-opacity="0.7"/>
+
+  <!-- Lanes (Green) -->
+  <!-- Single lane on left -->
+  <line x1="58" y1="190" x2="334" y2="190" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+  <!-- Split 1 -> 2 to regular lanes -->
+  <line x1="340" y1="190" x2="574" y2="138" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="340" y1="190" x2="574" y2="202" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <!-- Parallel regular lanes on right -->
+  <line x1="580" y1="138" x2="898" y2="138" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+  <line x1="580" y1="202" x2="898" y2="202" stroke="#16A34A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+
+  <!-- Emergency lane (Orange, disconnected!) -->
+  <line x1="588" y1="266" x2="898" y2="266" stroke="#EA580C" stroke-width="2.1" marker-end="url(#arr-orange)"/>
+
+  <!-- Forbidden connection illustration (Red dashed X) -->
+  <line x1="348" y1="195" x2="578" y2="263" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <circle cx="464" cy="229" r="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="464" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626">✕</text>
+
+  <!-- Snap Dots (Only on allowed regular lane topo!) -->
+  <circle cx="340" cy="190" r="4.2" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="580" cy="138" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="580" cy="202" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+
+  <!-- Callouts -->
+  <rect x="276" y="76" width="166" height="24" rx="5" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="359" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#C2410C">Ngắt &amp; snap topo (góc &lt; 45°)</text>
+  <line x1="348" y1="100" x2="340" y2="184" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3 2"/>
+
+  <rect x="668" y="253" width="160" height="24" rx="5" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.1"/>
+  <text x="748" y="269" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C2410C">Làn khẩn cấp (độc lập)</text>
+
+  <rect x="260" y="286" width="240" height="26" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.1"/>
+  <text x="380" y="303" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">CẤM nối topo vào làn khẩn cấp</text>
+
+  <!-- Legend -->
+  <rect x="20" y="336" width="920" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="364" font-size="11.5" font-weight="700" fill="#0F172A">CHÚ GIẢI:</text>
+  <line x1="112" y1="360" x2="146" y2="360" stroke="#DC2626" stroke-width="2"/>
+  <text x="154" y="364" font-size="11.5" fill="#334155">Roadedge</text>
+  <line x1="234" y1="360" x2="268" y2="360" stroke="#1E293B" stroke-width="1.6"/>
+  <text x="276" y="364" font-size="11.5" fill="#334155">Border (liền/đứt)</text>
+  <line x1="398" y1="360" x2="432" y2="360" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="440" y="364" font-size="11.5" fill="#334155">Lane cơ giới</text>
+  <line x1="538" y1="360" x2="572" y2="360" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="580" y="364" font-size="11.5" fill="#334155">Làn khẩn cấp (cấm nối)</text>
+  <circle cx="748" cy="360" r="3.8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="760" y="364" font-size="11.5" fill="#334155">Điểm ngắt &amp; snap topo</text>
+</svg>

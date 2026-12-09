@@ -31,12 +31,9 @@
 
 1. **Vẽ 1 đường duy nhất** cho mỗi vạch dừng thực tế.
 2. **Vạch dừng dạng bậc thang:** Các làn nằm ở vị trí dọc (mặt ngang) lệch nhau → vẽ **mỗi nhóm một vạch dừng riêng**.
-
-   ![Vạch dừng dạng bậc thang](../assets/haiwai-v1.2/p46_02_xref363.png)
-
 3. **Vạch dừng dạng ngang & dạng nghiêng:** Nhiều làn thẳng hàng vẽ chung **1 vạch dừng** (đoạn thẳng gồm 2 điểm đầu–cuối).
 
-   ![Vạch dừng dạng ngang và nghiêng](../assets/haiwai-v1.2/p46_03_xref364.png)
+   ![Cách vẽ Stopline dạng ngang, nghiêng và bậc thang](../assets/diagrams-vi/stopline-horizontal-slant-step.png)
 
 4. **Vạch dừng làn thủy triều:**
    - Làn thủy triều gần nút giao có vạch nét đứt hoặc tổ hợp *"nét liền + nét đứt"* vuông góc chiều xe chạy → phải gán là **`Stopline`**.
@@ -59,6 +56,8 @@
 - **Vạch dừng bậc thang & Mặt nút giao (`3.13 (1)`, `V1.1`):** Vẽ Mặt nút giao tại **vạch dừng gần nút giao nhất**.
 - **Điểm dừng của `Lane` (`3.1.4 (11)`, `Q&A`):** `Lane` chiều đi vào nút giao **dừng lại ngay tại `Stopline` xe cơ giới**, không vẽ vượt qua `Stopline` vào khu chờ xe phi cơ giới hay bên trong ngã 4.
 - **Khu chờ ô tô (`3.8`):** Riêng đường tâm làn của khu chờ rẽ trái/đi thẳng cho ô tô đi xuyên qua vạch ngựa vằn và **ngắt đoạn kết thúc tại `Stopline` của chính khu chờ đó**.
+
+![Quan hệ Stopline, Lane, Khu chờ phi cơ giới và Mặt nút giao trong kịch bản vạch dừng kép](../assets/diagrams-vi/stopline-double-and-junction.png)
 
 ---
 
