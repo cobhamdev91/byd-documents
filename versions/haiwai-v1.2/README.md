@@ -10,7 +10,7 @@
 | :--- | :---: | :--- | :--- |
 | **Quy chuẩn đầy đủ V1.2** | `2026-11-30` | Toàn văn 83 trang PDF gốc: Đánh giá hợp lệ (`Mục 1`), 5 nhóm đối tượng (`Mục 2`), Quy tắc & Kịch bản `3.1–3.15` (`Mục 3`), Ví dụ đặc biệt (`Mục 4`) | [`full-spec.md`](full-spec.md) |
 | **SOP Tác nghiệp Nền tảng Web** | `2026-12-02` | Giao diện web, 15 công cụ toolbar, phím tắt, `Warning/Settings Tool`, quy trình 11 bước, mẹo vẽ từng đối tượng và `Goodpolygon` *(đã cắt tách sạch 5 ảnh BEV từ bảng gốc Feishu)* | [`sop-nen-tang.md`](sop-nen-tang.md) |
-| **Hỏi – Đáp thực hành (Q&A)** | — | 6 tình huống thực tế trên BEV: hốc vỉa hè `Roadedge`, `Lane`/`Border` cạnh khu đỗ xe, topo tách nhánh, `Lane` sau `Stopline`, quy tắc `snap` vs hở `≤ 40 cm` | [`qa.md`](qa.md) |
+| **Hỏi – Đáp thực hành (Q&A)** | — | 16 tình huống thực tế trên BEV: hốc vỉa hè `Roadedge`, khu đỗ xe, giao lộ, làn xe đạp & dải caro, `F3` vs `U`, topo tách/nhập, `snap` vs hở `≤ 40 cm` | [`qa.md`](qa.md) |
 | **Tài liệu gốc PDF & Ảnh Feishu raw** | `2026-11-30` | Bản PDF gốc tiếng Trung và 3 ảnh bảng/whiteboard Feishu gốc dùng để đối chiếu | [`海外标注规范V1.2.pdf`](../../sources/海外标注规范V1.2.pdf) · [`sources/feishu-raw/`](../../sources/feishu-raw/) |
 
 ---

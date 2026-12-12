@@ -17,7 +17,7 @@ Kho tài liệu Markdown chuẩn hóa cho dự án gán nhãn dữ liệu nhận
 | **`Stopline` — Vạch dừng** | [`04-stopline.md`](guides/04-stopline.md) | 4 loại (`Vạch dừng nước ngoài`), ngang/nghiêng/bậc thang, làn thủy triều, vạch dừng kép |
 | **`RoadMarker` — Ký hiệu mặt đường** | [`05-roadmarker.md`](guides/05-roadmarker.md) | 36 loại ký hiệu, hướng khung/ngược kim đồng hồ, 4 loại Mặt nút giao & lỗi hay gặp |
 | **`Slot / StopBlock` — Chỗ đỗ xe** *(bản `300-10`)* | [`06-slot-cho-do-xe.md`](versions/300-10-v3.2.1/06-slot-cho-do-xe.md) | 4 điểm cùng chiều kim đồng hồ (cạnh `0-1` lối vào), `entrance_confusion`, `occupy`, thanh chặn bánh |
-| **Hỏi – Đáp tình huống thực tế (Q&A)** | [`versions/haiwai-v1.2/qa.md`](versions/haiwai-v1.2/qa.md) | 6 tình huống BEV thực tế (hốc vỉa hè, khu đỗ xe, topo tách nhánh, `snap` vs hở `≤ 40 cm`) |
+| **Hỏi – Đáp tình huống thực tế (Q&A)** | [`versions/haiwai-v1.2/qa.md`](versions/haiwai-v1.2/qa.md) | 16 tình huống BEV thực tế (hốc vỉa hè, khu đỗ xe, giao lộ, làn xe đạp tách riêng & dải caro, `F3` vs `U`, `snap` vs `≤ 40 cm`) |
 | **Thuật ngữ dễ nhầm** | [`guides/thuat-ngu/README.md`](guides/thuat-ngu/README.md) | Giải thích trực quan: [Làn thủy triều](guides/thuat-ngu/lan-thuy-trieu.md), [Quan hệ topo](guides/thuat-ngu/quan-he-topo.md), [`entrance_confusion`](guides/thuat-ngu/entrance-confusion.md) |
 
 ---

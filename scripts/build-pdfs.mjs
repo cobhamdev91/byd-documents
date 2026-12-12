@@ -45,7 +45,7 @@ const PUBLICATIONS = [
       { id: 'ch-08', relPath: 'guides/thuat-ngu/lan-thuy-trieu.md', label: 'Thuật ngữ 1 · Làn thủy triều (潮汐车道)', titlePrefix: 'Thuật ngữ 1 · ' },
       { id: 'ch-09', relPath: 'guides/thuat-ngu/quan-he-topo.md', label: 'Thuật ngữ 2 · Quan hệ topo (拓扑关系)', titlePrefix: 'Thuật ngữ 2 · ' },
       { id: 'ch-10', relPath: 'guides/thuat-ngu/entrance-confusion.md', label: 'Thuật ngữ 3 · Nhầm lẫn cạnh lối vào (300-10)', titlePrefix: 'Thuật ngữ 3 · ' },
-      { id: 'ch-11', relPath: 'versions/haiwai-v1.2/qa.md', label: 'Phụ lục Q&A · 6 Tình huống Thực hành V1.2', titlePrefix: 'Phụ lục Q&A · ', stripSections: ['Mục lục tra cứu nhanh'] },
+      { id: 'ch-11', relPath: 'versions/haiwai-v1.2/qa.md', label: 'Phụ lục Q&A · 16 Tình huống Thực hành V1.2', titlePrefix: 'Phụ lục Q&A · ', stripSections: ['Mục lục tra cứu nhanh'] },
     ],
   },
   {
