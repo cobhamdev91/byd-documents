@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Stopline — Vạch dừng (V1.2 & đối chiếu 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Stopline — Vạch dừng (V1.4 & đối chiếu 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/04-stopline.md`, `versions/haiwai-v1.2/full-spec.md` (Mục `2.4`, `3.1.7`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.9.1`).
+Tài liệu trực quan có ảnh BEV: `guides/04-stopline.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.4`, `3.1.7`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.9.1`).
 
 ## Thuộc tính Vạch dừng Stopline (V1.2 và mã 300-10 v3.2.1)
 
@@ -25,10 +25,13 @@ Vạch dừng (`Stopline`) là đoạn thẳng `Polyline` gồm **2 điểm đ�
   - **KHÔNG** gán `Stopline` cho vạch dừng xe phi cơ giới và vạch dừng xe cỡ lớn.
   - **KHÔNG** gán `Border` giữa hai vạch dừng.
   - Vùng giữa hai vạch dừng gán thành `RoadMarker` loại **`Khu chờ xe phi cơ giới`** (`非机动车等待区` / `Non-motorized vehicle waiting area`).
+- **Phân biệt Vạch giảm tốc nhường đường và Vạch dừng trên vạch nét đứt (`3.1.7 (6)`, `V1.3`):**
+  - Vị trí dừng là **nét đứt** và gần đó có **tam giác ngược giảm tốc nhường đường** → gán **`Vạch giảm tốc nhường đường`** (`减速让行线`), **kể cả khi nút giao có đèn giao thông hoặc biển báo khác**.
+  - Vị trí dừng là **nét đứt** và gần đó có **biển báo mang ý nghĩa dừng** (như biển `STOP`) → gán **`Vạch dừng`** (`停止线`), **kể cả khi nút giao không có đèn giao thông**.
 
 ## Quan hệ giữa Stopline với Đường tâm làn Lane và Mặt nút giao
 
-- **Ranh giới Mặt nút giao (`3.1.8 (7b)`, `3.13`):** Cạnh đi vào của Mặt nút giao (`路口面` / `Intersection Approach`) phải song song và sát khít ngay sau `Stopline` xe cơ giới, **KHÔNG bao gồm `Stopline`**.
-- **Vạch dừng bậc thang kết hợp Mặt nút giao (`3.13 (1)`, `V1.1`):** Lấy **vạch dừng gần nút giao nhất** làm cạnh đi vào của Mặt nút giao.
-- **Điểm dừng của `Lane` (`3.1.4 (11)`, `Q&A #5`):** `Lane` đi vào nút giao **dừng lại ngay tại `Stopline` xe cơ giới**, không vẽ vượt qua `Stopline` vào khu chờ xe phi cơ giới hay vào trong ngã tư.
+- **Ranh giới Mặt nút giao (`3.1.8 (6.2)`, `3.13`, `V1.4`):** Cạnh đi vào của Mặt nút giao (`路口面` / `Intersection Approach`) phải song song và sát khít ngay sau `Stopline` xe cơ giới, **KHÔNG bao gồm `Stopline`**.
+- **Vạch dừng bậc thang kết hợp Mặt nút giao (`3.13 (1)`):** Lấy **vạch dừng gần nút giao nhất** làm cạnh đi vào của Mặt nút giao.
+- **Điểm dừng và kéo tề biên của `Lane` (`3.1.4 (11)`, `V1.4` & `Q&A #5`):** `Lane` đi vào nút giao **dừng lại ngay tại `Stopline` xe cơ giới**, không vẽ vượt qua `Stopline` vào khu chờ xe phi cơ giới hay vào trong ngã tư; `Lane` đi ra kéo dài **tề biên** với cạnh thoát của `Mặt nút giao`.
 - **Ngoại lệ khu chờ ô tô (`3.8`):** Chỉ riêng đường tâm làn của khu chờ ô tô (khu chờ rẽ trái / đi thẳng) đi xuyên qua vạch ngựa vằn và ngắt đoạn kết thúc tại `Stopline` của chính khu chờ ô tô đó.

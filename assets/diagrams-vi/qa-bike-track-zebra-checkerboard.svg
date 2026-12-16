@@ -209,8 +209,8 @@
   <!-- Rule 2 -->
   <rect x="572" y="192" width="352" height="66" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
   <text x="584" y="212" font-size="12" font-weight="700" fill="#0369A1">2. Khu chờ xe phi cơ giới (sas vélo) &amp; Ký hiệu xe đạp</text>
-  <text x="584" y="230" font-size="11" fill="#334155">• Gán đa giác giữa Stopline ô tô &amp; Zebra (không Border/Lane).</text>
-  <text x="584" y="247" font-size="11" fill="#334155">• 2 hình bên làn xe đạp: khung chữ nhật Biển/ký hiệu xe đạp.</text>
+  <text x="584" y="230" font-size="11" fill="#334155">• Đa giác giữa Stopline &amp; Zebra (không vẽ xe đạp/Border/Lane).</text>
+  <text x="584" y="247" font-size="11" fill="#334155">• Làn xe đạp tách riêng: vẽ Biển xe đạp; bỏ mũi tên hướng đi.</text>
 
   <!-- Rule 3 -->
   <rect x="572" y="266" width="352" height="66" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>

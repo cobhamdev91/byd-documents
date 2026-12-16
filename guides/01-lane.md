@@ -1,6 +1,6 @@
-# 01. Sổ tay gán nhãn `Lane` — Đường tâm làn (V1.2)
+# 01. Sổ tay gán nhãn `Lane` — Đường tâm làn (V1.4)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Lane` từ [`haiwai-v1.2/full-spec.md`](../versions/haiwai-v1.2/full-spec.md) (`Mục 2.1`, `3.1.4`, `3.2–3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Lane` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.1`, `3.1.4`, `3.2–3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Thuật ngữ topo](thuat-ngu/quan-he-topo.md) | [Làn thủy triều](thuat-ngu/lan-thuy-trieu.md)
 
 ---
@@ -72,9 +72,16 @@
 
 10. **Thông số hình học khi tách `1 → 2` / nhập `2 → 1`:** Cách vạch làn bên cạnh **`> 1.3 m`**, chiều dài đoạn tách/nhập **`< 90 m`**.
 11. **Nhiều làn nhập vào:** Có vạch phân tách giữa các làn → nhập từng điểm riêng; không có vạch phân tách → gộp thành `1` đường rồi mới nhập vào làn chính.
-12. **Vào/ra nút giao & vạch dẫn hướng:**
-    - Không có vạch làn trước/sau nút giao vẫn phải kéo `Lane` tới sát vị trí nút giao (`Stopline` / cạnh Mặt nút giao).
+12. **Tiếp giáp với nút giao & vạch dẫn hướng (`Mục 3.1.4 (11–12, 16)`, `Mục 3.13` — `V1.4`):**
+    - Đường tâm làn phải được vẽ tới vị trí nút giao (kể cả khi trước/sau nút giao không có vạch làn) để bảo đảm kết nối nút giao hoàn chỉnh (`3.1.4 (11.1)`).
+    - **Đi vào nút giao (`3.1.4 (11.2)`):** Vẽ tới **`Stopline`**, **không được vượt quá `Stopline`** *(ngoại trừ `Làn khu chờ`)*.
+    - **Đi ra khỏi nút giao (`3.1.4 (11.3)`):** Kéo dài **tề biên (căn thẳng hàng)** với mép của **`Mặt nút giao`**.
+    - **Bên trong `Mặt nút giao` (`3.13` `V1.4`):**
+      - *Mặt nút giao chữ T (`丁字路口面`):* Khi vạch biên trái và phải của làn bên trong đầy đủ → vẽ `Lane` **bình thường, không cần ngắt đoạn**.
+      - *Mặt nút giao thường (`常规路口面`):* Ngoại trừ **`Làn khu chờ`** (`待行区车道`), **KHÔNG vẽ bất kỳ `Lane` nào khác**.
     - **Không** gán `Lane` bên trong vạch dẫn hướng nút giao và vạch dẫn hướng xe phi cơ giới đi ngang.
+
+    ![Tiếp giáp Lane với Mặt nút giao, phạm vi 3 cạnh và nút giao chữ T vs thường (V1.4)](../assets/diagrams-vi/v14-intersection-lane-scope.png)
 
 ---
 
@@ -113,7 +120,7 @@
   - Dãy ô đỗ ven lề bản thân rộng `< 3 m` hoặc đường có bồn hoa ngăn cứng chỉ còn 1 làn chạy → **bỏ qua chỗ đỗ**, không gộp thành làn siêu rộng.
 
 ### 4.4 Vòng xuyến (`Mục 3.5`, `V1.2`)
-- **Trong vòng xuyến:** Có ít nhất **1 bên** vạch làn → gán tâm làn; nếu vạch làn mòn → gán tâm làn khi phần còn nhìn thấy **`> 40%`** chu vi (hoặc có ký hiệu/đảo dẫn hướng xác nhận). Không có vạch làn → không gán.
+- **Trong vòng xuyến (`3.5 (1.1, 2.1)`):** Có ít nhất **1 bên** vạch làn → gán tâm làn; nếu vạch làn mòn → gán tâm làn khi phần còn nhìn thấy **`> 40%`** chu vi (hoặc có ký hiệu/đảo dẫn hướng xác nhận). **Lưu ý `V1.4`:** Chỉ vẽ tâm làn bên trong vòng xuyến khi thực tế **có vạch sơn mặt đường** và các làn được phân tách đạt bề rộng làn thông thường (**khoảng `2.5–3 m`**); nếu không có vạch sơn phân tách làn thì không cần vẽ `Lane`.
 - **Khép kín & ưu tiên:** Tâm làn trong vòng xuyến **không nối khớp (`不挂接`)** với tâm làn ngoài vòng xuyến; nối thành vòng tròn khép kín *(trừ khi bị vạch đi thẳng cắt qua)*; **ưu tiên tâm làn trong vòng xuyến** khi xung đột với làn ra/vào.
 - **Ra/vào vòng xuyến:** Đủ 2 bên vạch → gán bình thường; chỉ có 1 bên vạch → áp dụng quy tắc làn siêu rộng + số làn trước/sau ngựa vằn, ngắt theo vạch làn ngắn hơn, **không nối/không topo**.
 - **Không đè lên khu vực dẫn hướng.**

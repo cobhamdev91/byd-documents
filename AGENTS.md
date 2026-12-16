@@ -14,10 +14,12 @@ WorkflowHub project docs live in the repository under contexts/ and are synced i
 Categories currently present in contexts/: general, plan, specs
 <!-- workflowhub:doc-conventions:end -->
 
+
 <!-- workflowhub:mcp-context:start -->
 ## WorkflowHub MCP Context Bootstrap
 
-- If the `workflowhub` MCP server is available in this session, call `context_brief` with `project_id="byd-aicom"` before reading files or making changes to load the project's brief, modules, linked repositories, memories, and codebase graph.
+- If the `workflowhub` MCP server is available in this session, call `context_brief` with `project_id="bevlane"` and read `onboarding` (identity, overview, active `work_state`, `key_documents`, `next_reads`, `data_coverage`) plus modules, linked repositories, memories, and codebase graph before reading files or making changes.
 - Also use `memory_search`, `kg_query`, and `project_relations_list` when researching architecture decisions or cross-repository contracts.
 - Fallback: if the `workflowhub` MCP server is not connected in your environment, skip the MCP calls above and read local files in `contexts/` and the repository directly.
 <!-- workflowhub:mcp-context:end -->
+

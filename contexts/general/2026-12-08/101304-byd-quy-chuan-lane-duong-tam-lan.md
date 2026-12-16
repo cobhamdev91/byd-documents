@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Lane — Đường tâm làn (V1.2 & đối chiếu 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Lane — Đường tâm làn (V1.4 & đối chiếu 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/01-lane.md`, `guides/thuat-ngu/lan-thuy-trieu.md`, `guides/thuat-ngu/quan-he-topo.md`, `versions/haiwai-v1.2/full-spec.md`.
+Tài liệu trực quan có ảnh BEV: `guides/01-lane.md`, `guides/thuat-ngu/lan-thuy-trieu.md`, `guides/thuat-ngu/quan-he-topo.md`, `versions/haiwai-v1.4/full-spec.md`, `assets/diagrams-vi/v14-intersection-lane-scope.svg`.
 
 ## Thuộc tính Đường tâm làn Lane (V1.2 và mã 300-10 v3.2.1)
 
@@ -33,7 +33,11 @@ Tài liệu trực quan có ảnh BEV: `guides/01-lane.md`, `guides/thuat-ngu/la
 - **Thông số hình học khi tách `1 → 2` / nhập `2 → 1`:** Tâm làn tách/nhập cách vạch làn bên cạnh **`> 1.3 m`**; chiều dài đoạn tách/nhập **`< 90 m`**. Nhiều làn nhập vào: có vạch phân tách giữa các làn → nhập từng điểm riêng; không có vạch phân tách → gộp thành 1 đường rồi mới nhập vào làn chính.
 - **Khu vực không vạch `N → N` (số làn không đổi, `V1.1`):** Thuộc tính trước và sau giống nhau → **không ngắt đoạn**, vẽ 1 đường liên tục. Thuộc tính thay đổi → ngắt đoạn và ưu tiên gán loại làn cơ giới đặc biệt (xe buýt / thủy triều / biến đổi; ảnh: `assets/haiwai-v1.2/p31_02_xref277.png`).
 - **Khu vực không vạch `N → M` ($N, M \ge 2$, `V1.1`):** Phía gán nhãn nối **tất cả các cặp khả dĩ** (ví dụ `2 × 3 = 6` đường), ngắt đoạn ở hai mép vùng không vạch và gán `Làn khu vực không vạch` (`type = 7`) cho các đoạn nối chéo ở giữa (ảnh: `assets/haiwai-v1.2/p32_01_xref281.png`, `assets/300-10/diag_2_1_1_11a_n_to_m_label.png`). *(Phía tích hợp dữ liệu tự tỉa nhánh không tối ưu, bỏ `type = 7` và gộp long instance sau — ảnh: `assets/300-10/diag_2_1_1_11b_n_to_m_integ.png`.)*
-- **Vào/ra nút giao và vạch dẫn hướng:** Không có vạch làn trước/sau nút giao vẫn phải kéo `Lane` tới sát `Stopline` / cạnh Mặt nút giao. **Không** gán `Lane` bên trong vạch dẫn hướng nút giao (`guide line`, kể cả nút giao nước ngoài) và vạch dẫn hướng xe phi cơ giới đi ngang.
+- **Tiếp giáp nút giao, bên trong Mặt nút giao và vạch dẫn hướng (`3.1.4 (11–12, 16)`, `3.13` — `V1.4`):**
+  - Kéo `Lane` tới vị trí nút giao để bảo đảm kết nối hoàn chỉnh (kể cả khi trước/sau thiếu vạch làn): chiều **đi vào** dừng tại **`Stopline`** và không vượt quá `Stopline` (ngoại trừ `Làn khu chờ`); chiều **đi ra** kéo dài **tề biên (căn thẳng hàng)** với mép của **`Mặt nút giao`**.
+  - Bên trong **`Mặt nút giao chữ T`** (`丁字路口面`, `3.13`): khi vạch biên trái và phải của làn đầy đủ → vẽ `Lane` bình thường, không cần ngắt đoạn.
+  - Bên trong **`Mặt nút giao thường`** (`常规路口面`, `3.13`): ngoại trừ **`Làn khu chờ`**, **KHÔNG vẽ bất kỳ `Lane` nào khác**.
+  - **Không** gán `Lane` bên trong vạch dẫn hướng nút giao (`guide line`, kể cả nút giao nước ngoài) và vạch dẫn hướng xe phi cơ giới đi ngang.
 
 ## Quy tắc Lane cho Làn quay đầu chuyên biệt và Vịnh dừng xe (Mục 3.2, 3.3)
 
@@ -59,7 +63,7 @@ Tài liệu trực quan có ảnh BEV: `guides/01-lane.md`, `guides/thuat-ngu/la
 
 ## Quy tắc Lane cho Vòng xuyến (Mục 3.5 V1.2 và đối chiếu 300-10)
 
-- **Làn bên trong vòng xuyến (`V1.2`):** Có ít nhất `1` bên vạch làn → gán tâm làn; vạch bị mòn → gán khi phần còn thấy **`> 40%`** chu vi (hoặc có ký hiệu/đảo dẫn hướng xác nhận); không có vạch → không gán.
+- **Làn bên trong vòng xuyến (`V1.2 / V1.4`):** Có ít nhất `1` bên vạch làn → gán tâm làn; vạch bị mòn → gán khi phần còn thấy **`> 40%`** chu vi (hoặc có ký hiệu/đảo dẫn hướng xác nhận). **Lưu ý `V1.4` (`3.5 (1.1)`):** Chỉ tạo đường tâm làn bên trong vòng xuyến khi thực tế **có vạch sơn mặt đường** và các làn được phân tách đạt bề rộng thông thường (**khoảng `2.5–3 m`**); nếu không có vạch sơn phân tách làn thì không cần vẽ `Lane`.
 - **Không nối khớp và ưu tiên khép kín:** Tâm làn trong vòng xuyến **không nối khớp (`不挂接`)** với tâm làn ra/vào ngoài vòng xuyến; nối khép kín thành vòng tròn (trừ khi bị vạch đi thẳng cắt qua); ưu tiên tâm làn trong vòng xuyến khi xung đột với làn ra/vào; không vẽ đè lên khu vực dẫn hướng (`Channelization Surface`).
 - **Ra/vào vòng xuyến (`V1.2` vs `300-10`):**
   - Trong **`V1.2` (`3.5.2c`)**: Đủ 2 bên vạch → gán bình thường theo chiều dài vạch hai bên; chỉ 1 bên vạch → áp dụng quy tắc làn siêu rộng + số làn trước/sau ngựa vằn, ngắt theo vạch làn ngắn hơn, không nối khớp và không tạo topo.

@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn RoadMarker — Ký hiệu mặt đường và Mặt nút giao (V1.2 & 300-10 v3.2.1)
+# Quy chuẩn gán nhãn RoadMarker — Ký hiệu mặt đường và Mặt nút giao (V1.4 & 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/05-roadmarker.md`, `versions/haiwai-v1.2/full-spec.md` (Mục `2.5`, `3.1.8`, `3.13`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.8`, `3.9.2`).
+Tài liệu trực quan có ảnh BEV: `guides/05-roadmarker.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.5`, `3.1.8`, `3.13`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.8`, `3.9.2`), `assets/diagrams-vi/v14-intersection-lane-scope.svg`.
 
 ## Nhóm RoadMarker dạng Khung chữ nhật xoay (Mũi tên, Ký hiệu cấm, Cảnh báo)
 
@@ -32,25 +32,27 @@ Dùng công cụ **Đa giác (`Polygon`, phím `T`)** vẽ **ngược chiều ki
 
 ## Quy tắc điểm bắt đầu, hướng khung và chiều vẽ RoadMarker
 
-- **Mũi tên chỉ hướng:** Khung chữ nhật (`Rotated Rectangle`), hướng khung trùng hướng mũi tên.
-- **Ký hiệu xe đạp & người đi bộ:** Khung chữ nhật — xe đạp theo hướng làn; người đi bộ theo hướng quay mặt của hình người.
+- **Mũi tên chỉ hướng (`3.1.8 (1)`, `V1.4` & QA `2026-12-14`):** Khung chữ nhật (`Rotated Rectangle`), hướng khung trùng hướng mũi tên. **CHỈ gán nhãn mũi tên chỉ hướng xe cơ giới**; mọi ký hiệu hướng đi / mũi tên chỉ hướng nằm bên trong làn xe phi cơ giới **không cần vẽ**.
+- **Ký hiệu xe đạp & người đi bộ:** Khung chữ nhật — xe đạp theo hướng làn; người đi bộ theo hướng quay mặt của hình người. *(Cập nhật `2026-12-14`: **không vẽ** khung `Biển/ký hiệu xe đạp` nằm bên trong `Khu chờ xe phi cơ giới`.)*
 - **Gờ giảm tốc:** Khung chữ nhật — cắt ngang làn một chiều theo hướng làn đó; cắt ngang đường hai chiều theo hướng quỹ đạo đi qua.
 - **Vạch qua đường (ngựa vằn — `Zebra crossing` — ảnh: `assets/haiwai-v1.2/p50_01_xref382.png`, `assets/sop/sop_16_img_Q8qwdAFiOo.png`):** Đa giác, vẽ **ngược chiều kim đồng hồ**, **điểm `0` và điểm `1` (cạnh đầu tiên) bắt buộc song song với các vạch sọc / chiều lưu thông của làn đường**. Tuân thủ "thấy gì vẽ nấy", không suy diễn phần thiếu.
-- **Vùng đảo dẫn hướng (`Channelization Surface` — ảnh: `assets/haiwai-v1.2/p50_03_xref384.png`, `assets/sop/sop_17_img_M1rkdj4Blo.png`):** Đa giác, **ngược chiều kim đồng hồ**, **điểm `0` ở góc trên bên trái theo hướng quỹ đạo đi qua**; vẽ bám mép ngoài để bao trọn hoàn toàn vệt sơn vạch biên; chỗ kết thúc chữ V không có vạch biên thì bám chéo sát đặc trưng.
-- **Khu vực cấm dừng đỗ (`No-Parking Zone` — ảnh: `assets/sop/sop_18_img_SWCIdIdFao.png`):** Đa giác, **ngược chiều kim đồng hồ**, **điểm `0` ở góc trên bên trái theo hướng quỹ đạo đi qua**.
+- **Vùng đảo dẫn hướng (`Channelization Surface`, `3.1.8 (4)`, `V1.4` — ảnh: `assets/haiwai-v1.2/p50_03_xref384.png`, `assets/sop/sop_17_img_M1rkdj4Blo.png`):** Đa giác, **ngược chiều kim đồng hồ**, **điểm `0` đổi sang góc trên bên trái theo hướng lưu thông thực tế của đường**; vẽ bám mép ngoài để bao trọn hoàn toàn vệt sơn vạch biên; chỗ kết thúc chữ V không có vạch biên thì bám chéo sát đặc trưng.
+- **Khu vực cấm dừng đỗ (`No-Parking Zone`, `3.1.8 (5)`, `V1.4` — ảnh: `assets/sop/sop_18_img_SWCIdIdFao.png`):** Đa giác, **ngược chiều kim đồng hồ**, **điểm `0` đổi sang góc trên bên trái theo hướng lưu thông thực tế của đường**.
 
 ## Quy tắc vẽ Mặt nút giao và các trường hợp không gán Mặt nút giao
 
-- **Mặt nút giao (`Intersection Approach` — ảnh đúng: `assets/haiwai-v1.2/p52_02_xref393.png`, `assets/haiwai-v1.2/p52_03_xref394.png`, `assets/sop/sop_19_img_R2bEdRhsuo.png`):** Đa giác, **ngược chiều kim đồng hồ**, **điểm `0` ở góc trên bên trái theo hướng quỹ đạo đi qua**, **điểm đầu và điểm cuối không được trùng nhau**:
+- **Mặt nút giao (`Intersection Approach`, `3.1.8 (6)` / `V1.4` — ảnh đúng: `assets/haiwai-v1.2/p52_03_xref394.png`, `assets/sop/sop_19_img_R2bEdRhsuo.png`):** Đa giác, **ngược chiều kim đồng hồ**, **điểm `0` vẫn lấy góc trên bên trái theo hướng quỹ đạo đi vào nút giao**, **điểm đầu và điểm cuối không được trùng nhau**:
   - Bao gồm các vạch qua đường (`zebra crossing`) và khu chờ xe phi cơ giới, nhưng **KHÔNG bao gồm `Stopline`**.
-  - Cạnh đi vào song song và sát khít ngay sau `Stopline` (với vạch dừng bậc thang, vẽ tại **vạch dừng gần nút giao nhất**).
+  - **Phạm vi 3 nhóm cạnh (`V1.4`):** (1) Cạnh **đi vào**: áp sát dọc `Stopline` (không gồm `Stopline`; bậc thang lấy `Stopline` gần nút giao nhất); (2) Cạnh **đi ra**: lấy **vạch làn đường (`Border`) xuất hiện đầu tiên theo hướng đi ra** làm ranh giới, căn tề biên; (3) Cạnh **chuyển tiếp trung gian**: có `Roadedge` thì áp sát `Roadedge` nhưng không giao cắt; không có `Roadedge` thì tránh mảng xám thiếu point cloud và **kéo đường thẳng nối** (không cần cố đồ theo đường viền vùng xám).
   - Không giao cắt với `Goodpolygon` hay `Roadedge` (trừ dải cách ly cứng giữa 2 chiều — kéo thẳng qua bằng 2 điểm).
-  - Có mảng lớn màu xám không có point cloud → vẽ vòng tránh ra ngoài.
   - Kiểm tra ánh xạ 2D đảm bảo không có điểm cao độ bất thường.
   - **4 lỗi sai SOP thường gặp cần tránh** (`assets/sop/sop_20_img_doxcnBjO8z.png`..`sop_23_img_Fc37dgQyao.png`): vẽ cùng chiều kim đồng hồ, trùng điểm đầu–cuối, vẽ cách quá xa `Stopline`, vẽ thừa Mặt nút giao tại cảnh không rẽ trái/phải.
-- **Các kịch bản phân loại và ngoại lệ Mặt nút giao (`Mục 3.5`, `3.10.4`, `3.12`, `3.13`, `4`):**
-  - **Không thể rẽ trái/rẽ phải (`V1.2 Mục 3.12, 3.13`):** Kể cả có đèn giao thông và `1` hoặc `2` vạch ngựa vằn không topo → **KHÔNG gán Mặt nút giao** và không ngắt `Lane` (nếu `2` vạch ngựa vằn cách nhau `> 7 m` có vạch làn giữa → xử lý như 2 cảnh 1 vạch độc lập). *(Đối chiếu `300-10 2.1.1 (12)`: cảnh `2` vạch ngựa vằn không topo bản cũ gán cả 2 vạch + vùng giữa thành Mặt nút giao và ngắt `Lane`.)*
-  - **Vòng xuyến:** Mặt nút giao **vào** vòng xuyến và **ra** vòng xuyến phải **vẽ tách riêng** (`Mặt nút giao vòng xuyến`). Riêng **vòng xuyến nhỏ đặc biệt nước ngoài (`海外特殊小环岛`)** gán thành `Mặt nút giao thường`.
+- **Các kịch bản phân loại, nội bộ Mặt nút giao và ngoại lệ (`Mục 3.5`, `3.10.4`, `3.12`, `3.13`, `4` — `V1.3 / V1.4`):**
+  - **Không thể rẽ trái/rẽ phải (`Mục 3.12, 3.13`):** Kể cả có đèn giao thông và `1` hoặc `2` vạch ngựa vằn không topo → **KHÔNG gán Mặt nút giao** và không ngắt `Lane` (nếu `2` vạch ngựa vằn cách nhau `> 7 m` có vạch làn giữa → xử lý như 2 cảnh 1 vạch độc lập). *(Đối chiếu `300-10 2.1.1 (12)`: cảnh `2` vạch ngựa vằn không topo bản cũ gán cả 2 vạch + vùng giữa thành Mặt nút giao và ngắt `Lane`.)*
+  - **Vòng xuyến (`3.5 (1.3–1.4)`, `3.13 (3–4)`, `V1.3/V1.4`):** Mặt nút giao **vào** vòng xuyến và **ra** vòng xuyến bắt buộc **vẽ tách riêng**, không được dùng chung 1 mặt nút giao. Riêng **vòng xuyến nhỏ đặc biệt nước ngoài (`海外特殊小环岛`, `V1.3`)** (trông giống vòng xuyến nhưng xe không chạy vòng quanh đảo giữa) → gán thành **`Mặt nút giao thường`**: nếu ở giữa là ký hiệu đảo an toàn thì vẽ vạch trái đứt phải liền + nét liền đúng thực tế (ngắt tại điểm đổi nét); nếu ở giữa có cách ly vật lý thì vẽ `Roadedge` bình thường và vùng nút giao vẫn gán `Mặt nút giao thường`.
+  - **Bên trong Mặt nút giao chữ T vs Mặt nút giao thường (`3.13`, `V1.4`):**
+    - *Mặt nút giao chữ T:* `Border` liên tục thực tế → không ngắt (`Nét liền`/`Nét đứt` đúng thực tế); `Lane` đủ 2 biên trái/phải → vẽ bình thường, không ngắt.
+    - *Mặt nút giao thường:* `Border` chỉ gán theo 4 loại (`Vạch dẫn hướng nút giao`, `Vạch khu chờ tại nút giao`, `Vạch dẫn hướng phi cơ giới - đứt / - liền`); **`Lane` KHÔNG vẽ đường nào khác ngoại trừ `Làn khu chờ`**.
   - **Đường cấp thấp (`3.10.4`):** Ngã ba xe Ego có rẽ và đủ point cloud → gán `Mặt nút giao thường`; chỗ mở/ngã rẽ nhỏ xe Ego đi thẳng và nhánh thiếu point cloud → **không gán Mặt nút giao**.
   - **Lối vào khu dân cư/khuôn viên:** Chắc chắn là chữ T → gán `Mặt nút giao chữ T`; không phải chữ T → không gán. Đường chính–phụ tách bằng khu dẫn hướng → phạm vi Mặt nút giao chữ T có thể lấy khu dẫn hướng làm biên.
   - **Làn xe máy Brazil (`3.15`):** **Không** gán các ký hiệu `RoadMarker` nằm bên trong làn xe máy Brazil.

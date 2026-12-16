@@ -1,6 +1,6 @@
 # 06. Phạm vi hợp lệ, `Goodpolygon` & Kiểm duyệt (QC)
 
-> **Nguồn:** Tổng hợp từ [`haiwai-v1.2/full-spec.md`](../versions/haiwai-v1.2/full-spec.md) (`Mục 1`, `3.1.1`, `3.1.2`) và [`haiwai-v1.2/sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 2.3.1`, `3.1`, `3.2`, `3.10`).
+> **Nguồn:** Tổng hợp từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 1`, `3.1.1`, `3.1.2`, `3.1.3`), [`haiwai-v1.2/sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 2.3.1`, `3.1`, `3.2`, `3.10`).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt & Thao tác Web](00-phim-tat-va-thao-tac-web.md)
 
 ---
@@ -45,6 +45,17 @@ Chỉ gán nhãn đối tượng nằm **đồng thời** trong cả 2 vùng sau
   - Từng đoạn rõ ràng liên tục **`≥ 50 m`** → **gán nhãn** đoạn đó và dùng `Goodpolygon` bao gồm phần đã gán.
   - Từng đoạn rõ ràng liên tục **`< 50 m`** → **không gán** đoạn đó.
   - Nếu **tất cả** các đoạn rõ đều `< 50 m` → bỏ toàn bộ làn đối diện và loại trừ bằng `Goodpolygon`.
+
+### 2.3 Chọn vị trí bắt đầu gán nhãn & Bảng lõi 6 lớp đối tượng (`Mục 3.1.3`, `V1.3`)
+
+- **Chọn vị trí bắt đầu / kết thúc (`3.1.3 (1)`):** Vì đám mây điểm tại đầu bắt đầu và đầu kết thúc quỹ đạo thường không đầy đủ, được phép **bỏ qua phần rìa thiếu dữ liệu** và chọn vị trí bắt đầu gán nhãn có yếu tố đầy đủ, bằng phẳng nhất. Khi đó hai cạnh đầu–cuối của `Goodpolygon` về cơ bản **vuông góc với hướng lưu thông của đường**.
+- **6 lớp đối tượng lõi (`3.1.3 (2)` — khôi phục từ Feishu Sheet V1.4):**
+  - `Border` (`Polyline`): hướng vẽ, chính xác, snap, cao độ, ngắt đoạn; thuộc tính `direction`, `type`, `color`, `width`.
+  - `Roadedge` (`Polyline`): hướng vẽ, chính xác, snap, cao độ, ngắt đoạn; thuộc tính `type`.
+  - `Lane` (`Polyline`): hướng vẽ, vị trí, snap, cao độ, ngắt đoạn; thuộc tính `direction`, `type`.
+  - `Stopline` (`Polyline`): vị trí, chính xác; thuộc tính `type`.
+  - `RoadMarker (Polygon)`: ngược kim đồng hồ, chính xác; gồm 7 loại mặt + `Khác`.
+  - `RoadMarker (Rotated Rectangle)`: ngược kim đồng hồ, hướng khung, chính xác; gồm nhóm mũi tên & ký hiệu mặt đất.
 
 ---
 

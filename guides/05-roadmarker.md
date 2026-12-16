@@ -1,6 +1,6 @@
-# 05. Sổ tay gán nhãn `Roadmarker` — Ký hiệu mặt đường (V1.2)
+# 05. Sổ tay gán nhãn `Roadmarker` — Ký hiệu mặt đường (V1.4)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadmarker` từ [`haiwai-v1.2/full-spec.md`](../versions/haiwai-v1.2/full-spec.md) (`Mục 2.5`, `3.1.8`, `3.5`, `3.6`, `3.10.4`, `3.12`, `3.13`, `3.15`, `4`) và [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 3.8`, `3.9.2`).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadmarker` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.5`, `3.1.8`, `3.5`, `3.6`, `3.10.4`, `3.12`, `3.13`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 3.8`, `3.9.2`) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -19,6 +19,8 @@
 
 ### 2.1 Nhóm Mũi tên chỉ hướng & Ký hiệu cấm (17 loại — Khung chữ nhật)
 
+> **Quy chuẩn V1.4 (`Mục 3.1.8 (1)`) & QA (`2026-12-14`):** **CHỈ gán nhãn mũi tên chỉ hướng cho xe cơ giới**; mọi ký hiệu hướng đi (**mũi tên chỉ hướng**) nằm **bên trong làn xe phi cơ giới** **KHÔNG cần vẽ**.
+
 | Nhóm | Danh sách loại | Ghi chú |
 | :--- | :--- | :--- |
 | **Mũi tên đơn (6)** | `直行箭头` (Đi thẳng), `左弯或向左合流` (Rẽ cong/nhập trái), `右弯或向右合流` (Rẽ cong/nhập phải), `左转箭头` (Rẽ trái), `右转箭头` (Rẽ phải), `掉头箭头` (Quay đầu) | Hướng khung trùng hướng mũi tên |
@@ -33,14 +35,14 @@
 | **Vùng đảo dẫn hướng** (`导流面` / `导流区`) | Đa giác | Vùng vạch xương cá / chữ V dẫn hướng — ![Đảo dẫn hướng](../assets/haiwai-v1.2/p19_01_xref206.png) |
 | **Vạch qua đường (ngựa vằn)** (`斑马线`) | Đa giác | ![Ngựa vằn](../assets/haiwai-v1.2/p19_02_xref207.png) |
 | **Khu vực cấm dừng đỗ** (`禁停区`) | Đa giác | Thường là vạch lưới mắt võng vàng — ![Cấm dừng](../assets/haiwai-v1.2/p20_03_xref214.png) |
-| **Khu chờ xe phi cơ giới** (`非机动车等待区`) | Đa giác | Vùng giữa vạch dừng ô tô và vạch dừng xe phi cơ giới — ![Khu chờ phi cơ giới](../assets/haiwai-v1.2/p20_04_xref215.png) |
+| **Khu chờ xe phi cơ giới** (`非机动车等待区`) | Đa giác | Vùng giữa vạch dừng ô tô và vạch dừng xe phi cơ giới *(**không** vẽ khung `Biển/ký hiệu xe đạp` bên trong)* — ![Khu chờ phi cơ giới](../assets/haiwai-v1.2/p20_04_xref215.png) |
 | **Mặt nút giao chữ T** (`丁字路口面`) | Đa giác | `Link` không cắt nhau (đường phụ chỉ nhập thuận dòng vào đường chính) — ![Chữ T](../assets/haiwai-v1.2/p21_01_xref218.png) |
 | **Mặt nút giao vòng xuyến** (`环岛路口面`) | Đa giác | Lối vào và lối ra vòng xuyến vẽ tách riêng — ![Vòng xuyến](../assets/haiwai-v1.2/p21_02_xref219.png) |
 | **Ký hiệu báo trước vạch qua đường** (`人行横道预告图案`) | Khung/Ký hiệu | Hình thoi trắng báo trước vạch ngựa vằn — ![Hình thoi](../assets/haiwai-v1.2/p21_03_xref220.png) |
 | **Ký hiệu giảm tốc nhường đường (`slow_warning`)** (`减速让行标志`) | Khung/Ký hiệu | Tam giác ngược đặt trước nút giao — ![slow_warning](../assets/haiwai-v1.2/p22_01_xref223.png) |
 | **Gờ giảm tốc** (`减速带`) | Khung chữ nhật | Sọc vàng-đen hoặc đỏ-trắng, rộng `25–45 cm`, cao `3.5–6.5 cm` — ![Gờ giảm tốc](../assets/haiwai-v1.2/p22_02_xref224.png) |
 | **Biển/ký hiệu người đi bộ** (`行人标志`) | Khung chữ nhật | Hình người trắng — ![Người đi bộ](../assets/haiwai-v1.2/p23_01_xref228.png) |
-| **Biển/ký hiệu xe đạp** (`自行车标志`) | Khung chữ nhật | Khung hình xe đạp chỉ làn phi cơ giới — ![Xe đạp](../assets/haiwai-v1.2/p24_01_xref231.png) |
+| **Biển/ký hiệu xe đạp** (`自行车标志`) | Khung chữ nhật | Khung hình xe đạp chỉ làn phi cơ giới *(không vẽ bên trong `Khu chờ xe phi cơ giới`)* — ![Xe đạp](../assets/haiwai-v1.2/p24_01_xref231.png) |
 
 ### 2.3 Nhóm Đặc thù Thị trường Nước ngoài & Khác (7 loại)
 
@@ -58,35 +60,43 @@
 
 ## 3. Quy tắc chi tiết điểm đầu, hướng & biên vẽ (Mục 3.1.8)
 
-1. **Mũi tên chỉ hướng:** Khung chữ nhật, hướng trùng hướng mũi tên.
-2. **Ký hiệu xe đạp & người đi bộ:** Khung chữ nhật — xe đạp theo hướng làn của hình vẽ; người đi bộ theo hướng quay mặt của hình người.
+1. **Mũi tên chỉ hướng (`3.1.8 (1)`, `V1.4`):** Khung chữ nhật, hướng trùng hướng mũi tên. **Lưu ý:** chỉ gán mũi tên chỉ hướng **xe cơ giới**; **KHÔNG cần vẽ** mũi tên chỉ hướng cho **xe phi cơ giới**.
+2. **Ký hiệu xe đạp & người đi bộ:** Khung chữ nhật — xe đạp theo hướng làn của hình vẽ; người đi bộ theo hướng quay mặt của hình người. *(Cập nhật `2026-12-14`: **KHÔNG vẽ** khung `Biển/ký hiệu xe đạp` nằm bên trong **`Khu chờ xe phi cơ giới`**; chỉ vẽ đối với hình xe đạp trên làn phi cơ giới ngoài vùng chờ.)*
 3. **Gờ giảm tốc:** Khung chữ nhật — cắt ngang làn một chiều → hướng trùng hướng lưu thông của làn đó; cắt ngang đường hai chiều → hướng theo hướng quỹ đạo hoặc mặt đường quỹ đạo đi qua.
 4. **Vạch qua đường (ngựa vằn):** Đa giác, **ngược kim đồng hồ**, **2 điểm đầu tiên (cạnh đầu tiên)** phải **song song với hướng làn đường**.
 
    ![Vạch ngựa vằn cạnh 0-1 song song hướng đường](../assets/haiwai-v1.2/p50_01_xref382.png)
 
-5. **Khu vực dẫn hướng (`导流区`):** Đa giác, **ngược kim đồng hồ**, điểm đầu là **góc trên bên trái theo hướng quỹ đạo**. Bao trọn hoàn toàn vệt sơn vạch biên; chỗ kết thúc chữ V/đường chéo không có vạch biên thì bám chéo sát theo phần đặc trưng.
+5. **Khu vực dẫn hướng (`导流区`, `3.1.8 (4)`, `V1.4`):** Đa giác, **ngược kim đồng hồ**, điểm đầu (đỉnh `0`) đổi sang **góc trên bên trái tương đối theo hướng lưu thông thực tế của đường** *(không còn lấy theo hướng quỹ đạo)*. Bao trọn hoàn toàn vệt sơn vạch biên; chỗ kết thúc chữ V/đường chéo không có vạch biên thì bám chéo sát theo phần đặc trưng.
 
    ![Khu vực dẫn hướng](../assets/haiwai-v1.2/p50_03_xref384.png)
 
-6. **Khu vực cấm dừng đỗ (`禁停区`):** Đa giác, **ngược kim đồng hồ**, điểm đầu là **góc trên bên trái theo hướng quỹ đạo**.
-7. **Mặt nút giao (`路口面`):** Đa giác, **ngược kim đồng hồ**, điểm đầu là **góc trên bên trái theo hướng quỹ đạo**:
-   - **a.** Không giao cắt với khung phạm vi hợp lệ / `Roadedge` *(trừ dải cách ly cứng giữa 2 chiều)*.
-   - **b.** Cạnh đi vào nút giao song song và sát khít với `Stopline` *(không bao gồm `Stopline`)*.
-   - **c.** Có mảng lớn màu xám không point cloud → **vẽ vòng tránh ra ngoài**.
-   - **d.** Có dải cách ly cứng giữa 2 chiều → **kéo thẳng qua bằng 2 điểm**, không cần thêm điểm vòng tránh.
-   - **e.** Kiểm tra ánh xạ ảnh 2D đảm bảo không điểm cao độ bất thường.
+6. **Khu vực cấm dừng đỗ (`禁停区`, `3.1.8 (5)`, `V1.4`):** Đa giác, **ngược kim đồng hồ**, điểm đầu (đỉnh `0`) đổi sang **góc trên bên trái tương đối theo hướng lưu thông thực tế của đường** *(không còn lấy theo hướng quỹ đạo)*.
+7. **Mặt nút giao (`路口面`, `3.1.8 (6)` / `V1.4`):** Đa giác, **ngược kim đồng hồ**, điểm đầu (đỉnh `0`) **vẫn giữ** là **góc trên bên trái theo hướng quỹ đạo đi vào nút giao**:
+   - **a.** Không giao cắt với `Goodpolygon` / `Roadedge` *(trừ dải cách ly cứng giữa 2 chiều)*.
+   - **b. Xác định phạm vi 3 nhóm cạnh (`V1.4`):**
+     - **Vị trí đi vào nút giao:** Có `Stopline` → vẽ áp sát dọc theo `Stopline`, **không** bao gồm `Stopline`.
+     - **Vị trí đi ra khỏi nút giao:** Lấy **vạch làn đường (`Border`) xuất hiện đầu tiên theo hướng đi ra** làm ranh giới, căn **tề biên (thẳng hàng)** với vạch làn đó *(tương ứng với `Lane` đi ra kéo tề biên theo `3.1.4 (11.3)`)*.
+     - **Cạnh chuyển tiếp trung gian:** Có `Roadedge` → vẽ áp sát dọc theo `Roadedge` nhưng **không được giao cắt** với `Roadedge`; Không có `Roadedge` → vẽ vòng tránh mảng màu xám không có point cloud, biên có thể **kéo đường thẳng nối** mà không cần cố đồ theo đường viền lồi lõm của vùng xám.
+   - **c.** Có dải cách ly cứng giữa 2 chiều → **kéo thẳng qua bằng 2 điểm**, không cần thêm điểm vòng tránh.
+   - **d.** Kiểm tra ánh xạ ảnh 2D đảm bảo không điểm cao độ bất thường.
 
-   ![Vòng tránh vùng xám](../assets/haiwai-v1.2/p52_02_xref393.png) ![Kéo thẳng qua dải phân cách cứng](../assets/haiwai-v1.2/p52_03_xref394.png)
+   ![Kéo thẳng qua dải phân cách cứng](../assets/haiwai-v1.2/p52_03_xref394.png)
+   ![Sơ đồ V1.4 phạm vi 3 cạnh Mặt nút giao, đỉnh đầu 0 và nút giao chữ T vs thường](../assets/diagrams-vi/v14-intersection-lane-scope.png)
 
 ---
 
 ## 4. Quy tắc `Roadmarker` trong các kịch bản đặc biệt
 
-- **Mặt nút giao (`Mục 3.13`, `3.10.4`, `3.12`, `4`):**
+- **Mặt nút giao (`Mục 3.5`, `3.13`, `3.10.4`, `3.12`, `4` — `V1.3 / V1.4`):**
   - Vạch dừng bậc thang (`V1.1`) → vẽ Mặt nút giao tại **vạch dừng gần nút giao nhất**.
   - **Không thể rẽ trái/phải** (kể cả có đèn giao thông và 1 hoặc 2 vạch ngựa vằn không topo) → **không gán Mặt nút giao**.
-  - **Vòng xuyến (`Mục 3.5`, `3.13`, `4`):** Mặt nút giao **vào** vòng xuyến và **ra** khỏi vòng xuyến phải **vẽ tách riêng**; riêng **vòng xuyến nhỏ đặc biệt nước ngoài (`海外特殊小环岛`)** gán thành **`Mặt nút giao thường`**.
+  - **Vòng xuyến (`Mục 3.5 (1.3–1.4)`, `3.13 (3–4)`, `4`):**
+    - Mặt nút giao **vào** vòng xuyến và **ra** khỏi vòng xuyến bắt buộc **vẽ tách riêng**, **không dùng chung 1 mặt** (`V1.4`).
+    - **Vòng xuyến nhỏ đặc biệt nước ngoài (`海外特殊小环岛`, `V1.3`)** *(chỉ trông giống vòng xuyến, xe không chạy vòng quanh đảo trung tâm)* → gán **`Mặt nút giao thường`**: (1) nếu ở giữa là ký hiệu đảo an toàn thì vẽ vạch trái đứt phải liền + nét liền đúng thực tế (ngắt tại điểm đổi kiểu nét); (2) nếu ở giữa có cách ly vật lý thì vẽ `Roadedge` bình thường, vùng nút giao vẫn gán `Mặt nút giao thường`.
+  - **Quy tắc `Border` & `Lane` bên trong Mặt nút giao (`Mục 3.13`, `V1.4`):**
+    - **`Mặt nút giao chữ T`:** `Border` liên tục thực tế → **không ngắt đoạn** (gán `Nét liền`/`Nét đứt` đúng thực tế); `Lane` có đủ 2 biên trái/phải → vẽ **bình thường, không ngắt đoạn**.
+    - **`Mặt nút giao thường`:** `Border` chỉ gán theo 4 loại (`Vạch dẫn hướng nút giao`, `Vạch khu chờ tại nút giao`, `Vạch dẫn hướng phi cơ giới - đứt / - liền`); **`Lane` KHÔNG vẽ thêm bất kỳ đường nào ngoại trừ `Làn khu chờ`**.
   - **Đường cấp thấp (`3.10.4`):** Ngã ba xe Ego có rẽ và đủ point cloud → gán Mặt nút giao thường; chỗ mở/ngã rẽ nhỏ xe Ego đi thẳng và nhánh thiếu point cloud → **không gán Mặt nút giao**.
   - **Lối vào khu dân cư/khuôn viên (`Mục 4`):** Chắc chắn là chữ T → gán **`Mặt nút giao chữ T`**; không phải chữ T → **không gán Mặt nút giao**.
   - **Đường chính–phụ tách bằng khu dẫn hướng (`Mục 4`):** Phạm vi Mặt nút giao chữ T có thể lấy **khu vực dẫn hướng làm biên**.

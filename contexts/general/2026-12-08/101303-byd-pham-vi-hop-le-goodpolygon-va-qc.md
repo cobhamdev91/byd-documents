@@ -1,6 +1,6 @@
-# Đánh giá tính hợp lệ dữ liệu, Phạm vi gán nhãn, Goodpolygon và Kiểm duyệt Warning (V1.2 & SOP)
+# Đánh giá tính hợp lệ dữ liệu, Phạm vi gán nhãn, Goodpolygon và Kiểm duyệt Warning (V1.4 & SOP)
 
-Nguồn gốc: `versions/haiwai-v1.2/full-spec.md` (Mục `1`, `3.1.1`, `3.1.2`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `2.3.1`, `3.1`, `3.10`), `versions/300-10-v3.2.1/full-spec.md` (Mục `4.1`, `5`), và `guides/06-goodpolygon-va-kiem-duyet.md`.
+Nguồn gốc: `versions/haiwai-v1.4/full-spec.md` (Mục `1`, `3.1.1`, `3.1.2`, `3.1.3`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `2.3.1`, `3.1`, `3.10`), `versions/300-10-v3.2.1/full-spec.md` (Mục `4.1`, `5`), và `guides/06-goodpolygon-va-kiem-duyet.md`.
 
 ## Tiêu chí đánh dấu Task không hợp lệ trước khi gán nhãn
 
@@ -40,6 +40,7 @@ Mỗi tác vụ có **tối đa MỘT `Goodpolygon`** duy nhất, vẽ bằng c�
 - **Hai cạnh song song hướng đường đối với `Border` và `Lane`:** Đặt **ra ngoài `Border` khoảng `1/4` bề rộng làn**.
 - **Hai cạnh song song hướng đường đối với `Roadedge`:** Đặt **ra ngoài `Roadedge` khoảng `1/2` bề rộng làn**.
 - **Hai cạnh song song hướng đường đối với `RoadMarker`:** Đặt **sát cạnh ngay bên ngoài**, tuyệt đối không cắt qua `RoadMarker`.
+- **Chọn vị trí bắt đầu gán nhãn (`Mục 3.1.3 (1)`, `V1.3`):** Điểm đầu và điểm cuối quỹ đạo thường có point cloud không đầy đủ, nên được phép bỏ qua một phần vùng đường thiếu dữ liệu ở rìa để bắt đầu gán nhãn tại vị trí bằng phẳng, yếu tố đầy đủ hơn. Hai cạnh đầu–cuối của `Goodpolygon` khi đó về cơ bản **vuông góc với hướng lưu thông của đường**.
 
 ## Quy trình kiểm duyệt Warning Tool và tiêu chuẩn chất lượng QC
 

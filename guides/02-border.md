@@ -1,6 +1,6 @@
-# 02. Sổ tay gán nhãn `Border` — Vạch làn đường (V1.2)
+# 02. Sổ tay gán nhãn `Border` — Vạch làn đường (V1.4)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Border` từ [`haiwai-v1.2/full-spec.md`](../versions/haiwai-v1.2/full-spec.md) (`Mục 2.2`, `3.1.5`, `3.4`, `3.5`, `3.7`, `3.10.3`, `3.11.1`, `3.12`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Border` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.2`, `3.1.5`, `3.4`, `3.5`, `3.7`, `3.10.3`, `3.11.1`, `3.12`, `3.13`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -78,6 +78,9 @@
   - Vạch mới & cũ chồng lấn nhau → bỏ qua vạch cũ, gán theo loại vạch mới.
   - Không chồng lấn, nhạt màu hơn hoặc xung đột quỹ đạo / đoạn trước–sau → gán **`Vạch cũ / vạch bỏ qua`**.
   - Khi độ rõ ngang nhau ở công trường: thường **vạch vàng là mới, vạch trắng là cũ** *(hỗ trợ phán đoán)* → gán vạch trắng là `Vạch cũ / vạch bỏ qua`.
+- **Bên trong Mặt nút giao (`Mục 3.13`, `V1.4`):**
+  - **Mặt nút giao chữ T (`丁字路口面`):** Vạch làn bên trong nếu thực tế liên tục thì **không cần ngắt đoạn**, gán thuộc tính là **`Nét liền`** hoặc **`Nét đứt`** đúng theo thực tế.
+  - **Mặt nút giao thường (`常规路口面`):** Vạch làn bên trong gán bình thường theo loại thực tế, gồm 4 loại: **`Vạch dẫn hướng nút giao`** (`路口引导线`), **`Vạch khu chờ tại nút giao`** (`路口待行区线`), **`Vạch dẫn hướng xe phi cơ giới - nét đứt`** (`非机动车引导线-虚线`), hoặc **`Vạch dẫn hướng xe phi cơ giới - nét liền`** (`非机动车引导线-实线`).
 - **2 vạch ngựa vằn không topo (`Mục 3.12`):** Vạch làn giữa 2 vạch ngựa vằn gán theo tình trạng có/không thực tế.
 - **Làn xe máy Brazil (`Mục 3.15`, `V1.1`):** Vẽ riêng **1 đường theo tâm vạch xanh dương** và **1 đường theo tâm vạch trắng**, gán đúng màu thực tế; **ngắt đoạn** tại vị trí chuyển đơn ↔ kép ở đầu và cuối làn xe máy.
 

@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Roadedge — Mép đường (V1.2, SOP & 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Roadedge — Mép đường (V1.4, SOP & 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/03-roadedge.md`, `versions/haiwai-v1.2/full-spec.md` (Mục `2.3`, `3.1.6`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.5`).
+Tài liệu trực quan có ảnh BEV: `guides/03-roadedge.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.3`, `3.1.6`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.5`).
 
 ## Thuộc tính Mép đường Roadedge (V1.2 và 300-10 v3.2.1)
 
@@ -16,10 +16,10 @@ Mép đường (`Roadedge`) là ranh giới vật lý xác định vùng lưu th
 
 - **Vị trí lấy mép đường (`3.1.6 (7)`):** Có hộ lan/lan can nhô cao → lấy **cạnh dưới (chân) của hộ lan**. Không có hộ lan nhô cao → chọn ranh giới đường có ngữ nghĩa rõ ràng và nối thành đường cong hoàn chỉnh.
 - **Tính độc lập (`3.1.6 (9)`):** Miễn `Roadedge` nhìn thấy được hoặc đủ điều kiện suy đoán bù là phải gán nhãn, bất kể gần đó có `Border` hay không. Nếu có vạch sơn sát bó vỉa → gán **cả `Border` và `Roadedge`**.
-- **Đổi thuộc tính trên cùng 1 dải mép đường cùng chiều:** Khi đổi giữa `Flat_curb` ↔ `Height-varying curb` trên cùng 1 chiều → ngắt đoạn và **snap nối liền** tại điểm chuyển loại.
+- **Đổi thuộc tính & tính liên tục trên cùng 1 dải mép đường cùng chiều:** Khi đổi giữa `Flat_curb` ↔ `Height-varying curb` trên cùng 1 chiều → ngắt đoạn và **snap nối liền** tại điểm chuyển loại. **Cập nhật `V1.3` (`3.1.6 (12)`):** Nếu mép có cao độ và mép phẳng **xen kẽ nhau trong cự ly ngắn** → **không cần ngắt đoạn**, vẽ liền 1 đường và gán loại **`Height-varying curb`** (`Mép đường có thay đổi cao độ`).
 - **Biên ngã rẽ nằm giữa 2 mép đường ngược chiều nhau (`3.1.6 (10)`):** Áp dụng cho mọi ngã rẽ (ngã tư, ngã ba, tách/nhập, chỗ mở quay đầu, lối vào khu dân cư/bãi xe/trạm xăng — bất kể có vạch dừng/ngựa vằn hay không). Nếu biên ngã rẽ nằm giữa **2 mép đường lân cận ngược chiều nhau** → bắt buộc **ngắt đôi** tại chính giữa hoặc góc kẹp lớn nhất, **khe hở ngắt không vượt quá `40 cm`**. *(Đây là trường hợp duy nhất trong toàn bộ quy chuẩn có quy định khe hở `≤ 40 cm`.)*
 - **Suy đoán bù mép đường (`路沿脑补`, `3.1.6 (8)`):**
-  - **Được phép:** Point cloud BEV thưa hoặc bị che một phần nhưng qua ảnh camera 2D xác định được hình dạng và vị trí tương đối.
+  - **Được phép:** Point cloud BEV thưa hoặc bị che một phần nhưng qua ảnh camera 2D xác định được hình dạng và vị trí tương đối. **`(V1.3)` Trên đường thẳng phẳng bị che khuất từng phần, có thể kéo thẳng trực tiếp qua đoạn bị che, bảo đảm vị trí và cao độ các điểm hình dạng chính xác.**
   - **Không suy đoán bù:** Point cloud mất hoàn toàn cả đoạn, hoặc ảnh camera thấy hình thái phức tạp (khúc gấp, khe hở) khiến sai số lớn.
 - **Đảo giao thông & bục điều tiết (`3.1.6 (11)`):** Thứ tự điểm luôn khớp theo **hướng xe chạy** của dòng xe đi qua (ảnh: `assets/haiwai-v1.2/p46_01_xref362.png`).
 

@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Border — Vạch làn đường (V1.2 & đối chiếu 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Border — Vạch làn đường (V1.4 & đối chiếu 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/02-border.md`, `versions/haiwai-v1.2/full-spec.md` (Mục `2.2`, `3.1.5` — PDF gốc từng gõ nhầm `Boder`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.4`).
+Tài liệu trực quan có ảnh BEV: `guides/02-border.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.2`, `3.1.5`, `3.13`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.4`).
 
 ## Thuộc tính Vạch làn đường Border và bảng remap vạch kép 101–106
 
@@ -51,6 +51,7 @@ Vạch làn đường (`Border`) là vạch kẻ tồn tại thực tế trên m
 
 - **Đường không vạch & chỗ đỗ xe (`Mục 3.4`, `3.7`, `Q&A`):** Chỉ vẽ `Border` khi trên mặt đường **có vạch kẻ thực tế**; tuyệt đối **không suy đoán bù `Border` ảo**. Tại đường thường có chỗ đỗ (`3.4`): nếu phần lưu thông `W ≥ 3 m` vẽ `Border` theo vạch thực tế tại ranh giới chỗ đỗ; nếu `W < 3 m` **không** vẽ vạch nét đứt biên chỗ đỗ.
 - **Vòng xuyến (`Mục 3.5`):** Vẽ theo vạch thực tế; vạch làn trong vòng xuyến chỉ ngắt đoạn khi bị mòn hoàn toàn **`> 15 m`**; dưới `15 m` vẫn vẽ liền 1 đường.
+- **Bên trong Mặt nút giao (`Mục 3.13`, `V1.4`):** Trong **`Mặt nút giao chữ T`**, vạch làn thực tế liên tục thì **không cần ngắt đoạn** (`Nét liền` / `Nét đứt` theo thực tế). Trong **`Mặt nút giao thường`**, vạch làn gán theo loại thực tế thuộc 4 loại: `Vạch dẫn hướng nút giao`, `Vạch khu chờ tại nút giao`, `Vạch dẫn hướng xe phi cơ giới - nét đứt` hoặc `- nét liền`.
 - **Vạch dừng kép (`Mục 3.1.7 (5)`):** **Không** gán `Border` nằm giữa vạch dừng xe cơ giới và vạch dừng xe phi cơ giới.
 - **Thi công — phân biệt vạch mới và vạch cũ (`Mục 3.11.1`):** Vạch mới và cũ chồng lấn → bỏ qua vạch cũ, gán theo loại vạch mới. Không chồng lấn, nhạt màu hơn hoặc xung đột quỹ đạo / đoạn trước–sau → gán `Vạch cũ / vạch bỏ qua`. Khi độ rõ ngang nhau tại công trường: thường **vạch vàng là mới, vạch trắng là cũ** (gán vạch trắng là `Vạch cũ / vạch bỏ qua`).
 - **Làn xe máy Brazil (`Mục 3.15`, `V1.1` — ảnh: `assets/haiwai-v1.2/p79_01_xref511.png`):** Vẽ riêng `1` đường theo tâm **vạch xanh dương** và `1` đường theo tâm **vạch trắng**, gán đúng màu thực tế; **ngắt đoạn** tại vị trí chuyển đơn ↔ kép ở đầu và cuối làn xe máy.

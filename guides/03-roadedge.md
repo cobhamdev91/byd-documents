@@ -1,6 +1,6 @@
-# 03. Sổ tay gán nhãn `Roadedge` — Mép đường (V1.2)
+# 03. Sổ tay gán nhãn `Roadedge` — Mép đường (V1.4)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadedge` từ [`haiwai-v1.2/full-spec.md`](../versions/haiwai-v1.2/full-spec.md) (`Mục 2.3`, `3.1.6`, `3.2`, `3.6`, `3.10.2`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadedge` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.3`, `3.1.6`, `3.2`, `3.6`, `3.10.2`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -25,7 +25,7 @@
 
 ---
 
-## 3. 11 Quy tắc gán nhãn `Roadedge` (Mục 3.1.6)
+## 3. 12 Quy tắc gán nhãn `Roadedge` (Mục 3.1.6)
 
 1. **Thời tiết tuyết phủ:** Gán mép đường dọc theo **viền ngoài đống tuyết**.
 2. **Bồn hoa & chỗ mở dải phân cách:** Bám theo **đường cong chữ U** để gán hoàn chỉnh mép đường.
@@ -46,7 +46,7 @@
    - Có hộ lan/lan can cao hơn mặt đất → lấy **cạnh dưới của hộ lan**.
    - Không có hộ lan nhô cao → chọn **ranh giới đường có ngữ nghĩa rõ ràng và có thể nối thành đường cong hoàn chỉnh**.
 8. **Suy đoán bù mép đường (`路沿脑补`):**
-   - **Được phép:** Point cloud trên BEV thưa hoặc che khuất một phần nhưng qua ảnh camera xác định được hình dạng và vị trí tương đối.
+   - **Được phép:** Point cloud trên BEV thưa hoặc che khuất một phần nhưng qua ảnh camera xác định được hình dạng và vị trí tương đối. **`(V1.3)` Trên đường thẳng phẳng, nếu `Roadedge` bị che khuất từng đoạn, có thể kéo thẳng trực tiếp qua đoạn bị che, chỉ cần bảo đảm vị trí và cao độ các điểm hình dạng chính xác.**
    - **Không suy đoán bù:** Point cloud mất hoàn toàn cả đoạn, hoặc ảnh camera thấy hình thái phức tạp (khúc gấp, khe hở) khiến sai số lớn.
 9. **Tính độc lập:** Miễn `Roadedge` nhìn thấy được hoặc đủ điều kiện suy đoán bù là phải gán nhãn, bất kể gần đó có `Border` hay không.
 10. **Mép đường tại mọi ngã rẽ** (ngã tư, ngã ba, tách/nhập, chỗ mở quay đầu; đường trục, nhánh, lối vào khu dân cư/bãi xe/trạm xăng — không phụ thuộc có vạch dừng/ngựa vằn hay không):
@@ -57,6 +57,8 @@
 11. **Thứ tự điểm tại đảo giao thông / bục điều tiết:** Luôn khớp theo **hướng xe chạy** của dòng xe đi qua.
 
     ![Hướng thứ tự điểm Roadedge](../assets/haiwai-v1.2/p46_01_xref362.png)
+
+12. **`(V1.3)` Tính liên tục của loại mép đường:** Nếu trên một đoạn rìa đường, mép có cao độ (`Height-varying curb`) và mép không có cao độ (`Flat_curb`) **xuất hiện xen kẽ nhau trong cự ly ngắn** → **không cần ngắt đoạn**, vẽ liền một đường và gán loại **`Mép đường có thay đổi cao độ`** (`Height-varying curb`).
 
 ---
 

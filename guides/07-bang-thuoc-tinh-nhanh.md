@@ -1,13 +1,13 @@
 # 07. Bảng tra cứu thuộc tính nhanh (1 trang)
 
-> **Mục đích:** Tra nhanh toàn bộ tên thuộc tính và miền giá trị của tất cả đối tượng trên cùng một trang, kèm đối chiếu giữa **`Nước ngoài V1.2`** (hiện hành) và mã số của **`300-10 v3.2.1`**.
+> **Mục đích:** Tra nhanh toàn bộ tên thuộc tính và miền giá trị của tất cả đối tượng trên cùng một trang, kèm đối chiếu giữa **`Nước ngoài V1.4`** (hiện hành) và mã số của **`300-10 v3.2.1`**.
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md)
 
 ---
 
 ## 1. `Lane` — Đường tâm làn (`Polyline`, khớp hướng xe chạy)
 
-| Thuộc tính | Giá trị (`Nước ngoài V1.2`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
+| Thuộc tính | Giá trị (`Nước ngoài V1.4`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
 | :--- | :--- | :---: | :--- |
 | `direction` | `Một chiều` (`单向`) / `Hai chiều` (`双向`) | `0` / `1` | Một chiều = `0`, Hai chiều = `1` |
 | `type` | **Làn thường** (`普通车道`) | `0` | Mặc định cho làn cơ giới |
@@ -29,7 +29,7 @@
 
 ## 2. `Border` — Vạch làn đường (`Polyline`, khớp hướng xe chạy)
 
-| Thuộc tính | Giá trị (`Nước ngoài V1.2`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
+| Thuộc tính | Giá trị (`Nước ngoài V1.4`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
 | :--- | :--- | :---: | :--- |
 | `direction` | `Một chiều` (`单向`) / `Hai chiều` (`双向`) | `0` / `1` | Vạch đơn chia 2 chiều hoặc vạch kép cách `< 50 cm` chia 2 chiều → `Hai chiều` |
 | `type` | **Nét đứt** (`虚线`) | `0` | Cho phép chuyển làn / vượt vạch |
@@ -49,20 +49,20 @@
 
 ## 3. `Roadedge` — Mép đường (`Polyline`, khớp hướng làn cùng phía)
 
-| Thuộc tính | Giá trị (`Nước ngoài V1.2`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
+| Thuộc tính | Giá trị (`Nước ngoài V1.4`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
 | :--- | :--- | :---: | :--- |
 | `type` | **Mép đường phẳng** (`平路沿` / `Flat_curb`) | `0` | Không lệch cao độ đột ngột, đổi vật liệu **không nên đè qua** (nhựa ↔ đất/cỏ). Nhựa ↔ xi măng đi qua được → **không** gán |
-| `type` | **Mép đường có thay đổi cao độ** (`高度变化路沿` / `Height-varying curb`) | `1` | Bó vỉa cao, hàng rào, hộ lan, tường bê tông, cọc phân làn, rào chắn nước, bục điều tiết |
+| `type` | **Mép đường có thay đổi cao độ** (`高度变化路沿` / `Height-varying curb`) | `1` | Bó vỉa cao, hàng rào, hộ lan, tường bê tông, cọc phân làn, rào chắn nước, bục điều tiết; **lẫn cao/phẳng cự ly ngắn → không ngắt đoạn, gộp chung loại này (`V1.3`)** |
 | `type` | **Khác** (`其他`) | `99` | Không xếp được vào 2 loại trên |
 
 ---
 
 ## 4. `Stopline` — Vạch dừng (`Polyline` 2 điểm)
 
-| Thuộc tính | Giá trị (`Nước ngoài V1.2`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
+| Thuộc tính | Giá trị (`Nước ngoài V1.4`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
 | :--- | :--- | :---: | :--- |
-| `type` | **Vạch giảm tốc nhường đường** (`减速让行线`) | `0` | 2 vạch nét đứt song song màu trắng + tam giác ngược |
-| `type` | **Vạch dừng** (`停止线`) | `1` | Vạch liền trắng tiêu chuẩn (đơn hoặc kép kèm chữ *"停"*) |
+| `type` | **Vạch giảm tốc nhường đường** (`减速让行线`) | `0` | 2 vạch nét đứt trắng + tam giác ngược gần đó (`V1.3`: vẫn gán kể cả khi nút giao có đèn/biển khác) |
+| `type` | **Vạch dừng** (`停止线`) | `1` | Vạch liền trắng tiêu chuẩn, hoặc **nét đứt có biển mang ý nghĩa dừng** như `STOP` kể cả không có đèn (`V1.3`) |
 | `type` | **Vạch dừng nước ngoài** (`海外停止线`) | — *(chỉ V1.2)* | Gán tại **vạch nét đứt gần xe Ego nhất** |
 | `type` | *(Đã chuyển sang `RoadMarker` ở V1.2)* | `2` (`slow_warning`) | Chỉ ở `300-10 v3.2.1`: vẽ 1 đường tại cạnh đáy tam giác |
 | `type` | **Khác** (`其他`) | `99` | Không thuộc các loại trên |
@@ -80,6 +80,8 @@
 | **Ký hiệu cảnh báo & tiện ích (V1.2)** | Khung chữ nhật | Báo trước ngựa vằn (hình thoi) · Cảnh báo giảm tốc nhường đường (`slow_warning`) · Gờ giảm tốc (`25–45 cm`) · Ký hiệu người đi bộ · Ký hiệu xe đạp |
 | **Đặc thù nước ngoài khác** | Khung / Đa giác | `25` Mũi tên vòng xuyến chếch trái · `26` Mũi tên vòng xuyến chếch phải · Ký hiệu giảm tốc nhường đường nước ngoài · Khu cấm dừng nước ngoài (zíc-zắc ven lề) |
 | **Khác** | — | `99` Khác (`其他`) |
+
+> *Cập nhật `2026-12-14` & `V1.4`:* **Không** vẽ khung `Biển/ký hiệu xe đạp` bên trong `Khu chờ xe phi cơ giới`; **chỉ gán mũi tên chỉ hướng xe cơ giới** (bỏ mũi tên trong làn xe phi cơ giới — `3.1.8 (1)`); đỉnh `0` của `Đảo dẫn hướng` & `Khu cấm dừng đỗ` lấy theo **hướng lưu thông thực tế của đường**, còn `Mặt nút giao` giữ theo **hướng quỹ đạo đi vào nút giao** (`3.1.8 (4, 5, 7)`).
 
 ---
 
