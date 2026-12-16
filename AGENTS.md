@@ -23,3 +23,12 @@ Categories currently present in contexts/: general, plan, specs
 - Fallback: if the `workflowhub` MCP server is not connected in your environment, skip the MCP calls above and read local files in `contexts/` and the repository directly.
 <!-- workflowhub:mcp-context:end -->
 
+## Quy ước cập nhật phiên bản tài liệu BYD (Delta-first từ V1.5 trở đi)
+
+1. **Không chép lại toàn văn (`full-spec.md`) phần không đổi** khi nhận phiên bản cập nhật mới (ví dụ `V1.5`, `V1.6`...); giữ `versions/haiwai-v1.4/full-spec.md` làm **bản nền (`baseline`) hiện hành** *(chỉ tạo lại bản toàn văn khi có phiên bản đại tu cấu trúc lớn như `V2.0`)*.
+2. **Tạo tài liệu Delta riêng cho mỗi phiên bản mới:** tạo `versions/haiwai-vX.Y/changes.md` (kèm `README.md` ngắn dẫn chiếu về bản nền), chỉ gồm 3 phần rõ ràng:
+   - **Mục bổ sung mới:** viết đầy đủ nội dung, quy tắc và sơ đồ minh họa cho các mục mới thêm.
+   - **Mục sửa đổi / thay thế luật:** lập bảng đối chiếu rõ **Bản trước → Bản mới** (nêu rõ số Mục, điểm thay đổi và lý do/lưu ý thực hành).
+   - **Mục bãi bỏ / giữ nguyên:** liệt kê mục bị gỡ bỏ (nếu có) và xác nhận toàn bộ các mục khác giữ nguyên theo bản nền.
+3. **Đồng bộ đúng phần thay đổi vào lớp tra cứu hiện hành:** chỉ sửa đúng đoạn/mục bị ảnh hưởng trong `guides/00..07`, `contexts/general/2026-12-08/` (giữ Single Source of Truth luôn phản ánh phiên bản mới nhất), `README.md`, `scripts/build-pdfs.mjs`, và chạy lại `node scripts/export-ai-kb.mjs` để cập nhật gói AI chat trong `dist/`.
+

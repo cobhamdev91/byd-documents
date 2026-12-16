@@ -19,8 +19,4 @@
 *.WEBP
 
 # Ignore large binary source documents (PDF / Word) and generated PDF output
-*.pdf
-*.PDF
-*.docx
-*.DOCX
-dist/
+#

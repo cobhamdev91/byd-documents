@@ -58,4 +58,4 @@ byd-documents/
 
 > **Đồng bộ WorkflowHub (RAG / Knowledge Graph):** Bộ tri thức tinh gọn không trùng lặp (10 file chuyên đề theo chuẩn `AGENTS.md`) nằm tại `contexts/general/2026-12-08/` để WorkflowHub tự động sync, index tìm kiếm (`hybrid_search`) và trích xuất Knowledge Graph mà không bị nhiễu bởi dữ liệu lặp.
 
-> **Mở rộng khi có phiên bản mới (ví dụ `V1.5` / `V2.0`):** Tạo thư mục mới trong `versions/<ten-phien-ban>/`, thêm ảnh vào `assets/<ten-phien-ban>/`, lưu PDF/nguồn gốc vào `sources/`, và cập nhật phần thay đổi vào sổ tay tương ứng trong `guides/` + bản chuyên đề trong `contexts/general/` cùng bảng ở Mục 2 của trang này.
+> **Mở rộng khi có phiên bản mới (Delta-first từ `V1.5` trở đi):** Tạo `versions/haiwai-vX.Y/changes.md` + `README.md` — **chỉ viết mục bổ sung mới và bảng đối chiếu mục sửa/thay thế** (không chép lại phần không đổi của bản nền `V1.4`), sau đó chỉ cập nhật đúng đoạn thay đổi vào `guides/`, `contexts/general/` cùng bảng ở Mục 2 và chạy `node scripts/export-ai-kb.mjs`.
