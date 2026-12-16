@@ -65,6 +65,36 @@
 7. **Vạch làn sát mép đường (`3.1.5 (17)`):** Khi có vạch sơn trắng/vàng sát bó vỉa → **gán cả `Border` và `Roadedge`**.
 8. **Làn xe phi cơ giới đi ngang nút giao (`3.1.5 (18)`):** Gán là `Vạch dẫn hướng xe phi cơ giới - nét đứt` hoặc `- nét liền`.
 
+### 3.1 Tổng hợp trực quan: 9 ca BẮT BUỘC cắt & 5 ca KHÔNG cắt `Border`
+
+> **Nguyên tắc phân biệt 2 bên làn vs vạch kép:** Hai `Border` song song ở hai bên của một làn xe *(cách nhau ~2.5–3.5 m)* **độc lập nhau — KHÔNG cần cắt cho bằng đầu–cuối theo nhau**. Chỉ cắt đồng bộ ngang hàng trong **2 trường hợp**: (a) **cặp vạch kép (`< 50 cm`)** khi 1 trong 2 vạch đổi thuộc tính, và (b) **cụm 4 vạch chữ U** (cặp vàng kép cắt tại cùng mặt cắt ngang với đầu mút 2 vạch trắng).
+
+#### 9 trường hợp BẮT BUỘC cắt `Border` (Phím `Y`)
+
+| STT | Trường hợp | Cách cắt & xử lý đầu mút | Căn cứ |
+| :---: | :--- | :--- | :--- |
+| `1` | Đổi thuộc tính (`direction`, `type`, `color`, `width`) | Cắt tại điểm đổi & snap `F3` *(vạch bên kia làn giữ liền)* | `3.1.5 (4)` |
+| `2` | Vạch kép `< 50 cm` có 1 vạch đổi thuộc tính | Cắt **cả 2 vạch** tại cùng mặt cắt ngang & snap `F3` | `3.1.5 (6)` |
+| `3` | Chuyển vạch đơn ↔ vạch kép | Cắt tại điểm chuyển; snap vào nhánh góc lệch nhỏ, nhánh kia **hở** | `3.1.5 (8)` |
+| `4` | Đầu & cuối làn xe máy Brazil *(đơn ↔ kép xanh–trắng)* | Cắt tại chỗ chuyển đơn ↔ kép ở 2 đầu làn xe máy | `3.15 (1)` |
+| `5` | Giao cắt `1 ↔ nhiều` thực tế nối liền *(mũi đảo dẫn hướng)* | Cắt tại chỗ giao & snap `F3` thành **3 đường chung 1 điểm** | `3.1.5 (9a)` |
+| `6` | Cụm 4 vạch có 2 vạch trắng ngoài nối cung chữ U | Trắng dừng ở tiếp điểm *(bỏ cung)*; vàng kép cắt ngang hàng trắng | `3.1.5 (10)` |
+| `7` | `Border` uốn cua chữ U (`U-shaped bend`) | Cắt đôi tại **đỉnh vòng cua chữ U** | `SOP 3.4.2 (3)` |
+| `8` | Vạch làn trong vòng xuyến bị mòn hoàn toàn **`> 15 m`** | Cắt bỏ đoạn mòn vượt quá `15 m` | `3.5 (3)` |
+| `9` | Vòng xuyến nhỏ đặc biệt nước ngoài (`V1.3`) | Cắt tại điểm đổi kiểu nét trái đứt phải liền ↔ nét liền | `3.5 (1.4)` |
+
+![9 trường hợp bắt buộc cắt Border (phím Y)](../assets/diagrams-vi/border-split-9-must-cut.png)
+
+#### 5 trường hợp KHÔNG cắt `Border`
+
+1. **Nét liền chuyển sang vạch biên đảo dẫn hướng:** Giữ liền 1 dây `Nét liền` (`SOP 3.4.2 (4)`).
+2. **Giao cắt `1 ↔ nhiều` thực tế có khe hở / miệng mở:** Vẽ rời theo đúng vệt sơn, không cắt và không snap (`3.1.5 (9b)`).
+3. **Bên trong `Mặt nút giao chữ T` (`V1.4`):** Vạch làn thực tế liên tục → không cần cắt đoạn, gán thẳng `Nét liền` / `Nét đứt` (`3.13`).
+4. **Vạch làn trong vòng xuyến bị mòn `≤ 15 m`:** Không cắt, kéo liền 1 đường thống nhất (`3.5 (3)`).
+5. **`Lane` nhập topo đi chéo qua `Border` nét đứt:** Không cắt `Border`; chỉ cắt `Lane` chính tại điểm nhập với `Y` + `F3` (`Q&A #15`).
+
+![5 trường hợp không cắt Border và phân biệt hai bên làn vs vạch kép](../assets/diagrams-vi/border-split-5-no-cut.png)
+
 ---
 
 ## 4. Quy tắc `Border` theo các kịch bản đặc biệt

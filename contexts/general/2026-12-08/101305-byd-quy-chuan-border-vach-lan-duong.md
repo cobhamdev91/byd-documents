@@ -29,11 +29,14 @@ Vạch làn đường (`Border`) là vạch kẻ tồn tại thực tế trên m
 
 ## Quy tắc ngắt đoạn, nối đơn sang kép và giao cắt của Border
 
-- **Ngắt đoạn khi đổi thuộc tính:** Khi thay đổi bất kỳ thuộc tính nào (`direction`, `type`, `color`, `width`) → bắt buộc ngắt đoạn (`Y`) và **bắt dính (`snap`)** hai đầu mút chung 1 điểm (ảnh: `assets/sop/sop_13_img_doxcnlzj2w.png`).
-- **Ngắt đoạn đồng bộ vạch kép:** Khi 1 trong 2 vạch của cặp vạch kép đổi thuộc tính cần ngắt đoạn → vạch còn lại cũng phải **ngắt tại cùng mặt cắt ngang** (ảnh: `assets/haiwai-v1.2/p36_01_xref298.png`).
+*(Sơ đồ minh họa tổng hợp 9 ca bắt buộc cắt & 5 ca không cắt: `assets/diagrams-vi/border-split-9-must-cut.svg`, `assets/diagrams-vi/border-split-5-no-cut.svg`.)*
+
+- **Ngắt đoạn khi đổi thuộc tính & tính độc lập 2 bên làn:** Khi thay đổi bất kỳ thuộc tính nào (`direction`, `type`, `color`, `width`) → bắt buộc ngắt đoạn (`Y`) và **bắt dính (`snap`)** hai đầu mút chung 1 điểm (ảnh: `assets/sop/sop_13_img_doxcnlzj2w.png`). Lưu ý hai `Border` song song ở hai bên của một làn xe (`~2.5–3.5 m`) **độc lập nhau, KHÔNG cần cắt cho bằng đầu–cuối theo nhau**.
+- **Ngắt đoạn đồng bộ vạch kép (`< 50 cm`):** Khi 1 trong 2 vạch của cặp vạch kép chạy sát nhau (`< 50 cm`) đổi thuộc tính cần ngắt đoạn → vạch còn lại cũng phải **ngắt tại cùng mặt cắt ngang** (ảnh: `assets/haiwai-v1.2/p36_01_xref298.png`).
 - **Nối vạch đơn sang vạch kép:** Bắt buộc ngắt đoạn tại điểm chuyển đơn ↔ kép; đầu mút vạch đơn **snap vào vạch có góc lệch nhỏ hơn** trong cặp vạch kép; đầu mút vạch còn lại của cặp vạch kép **để hở (`悬空`)** (ảnh: `assets/haiwai-v1.2/p38_01_xref314.png`).
 - **Giao cắt `1 ↔ nhiều` (tách/nhập làn):** Nếu thực tế vạch sơn nối liền không có khe hở (như mũi nhọn dải dẫn hướng) → ngắt tại chỗ giao và **snap thành 3 đường chung 1 điểm**. Nếu thực tế có khe hở / miệng mở → không ngắt đoạn, vẽ riêng từng đường đúng thực tế.
-- **Cua chữ U (`U-shaped bend`) và kịch bản 4 vạch chữ U:** Theo SOP `3.4.2`, ngắt đoạn tại đỉnh vòng cua chữ U. Với kịch bản 4 vạch quay đầu chữ U (`3.1.5 (10)` — ảnh: `assets/haiwai-v1.2/p40_02_xref328.png`), hai vạch trắng ngoài cùng dừng tại tiếp điểm bắt đầu cung tròn (không vẽ đoạn cung); cặp vạch vàng kép bên trong ngắt đoạn tại cùng mặt cắt ngang với đầu mút vạch trắng.
+- **Cua chữ U (`U-shaped bend`), đảo dẫn hướng và kịch bản 4 vạch chữ U:** Theo SOP `3.4.2`, ngắt đoạn tại đỉnh vòng cua chữ U; **không cần ngắt** khi nét liền chuyển sang vạch biên đảo dẫn hướng (giữ 1 dây `Nét liền`). Với kịch bản 4 vạch quay đầu chữ U (`3.1.5 (10)` — ảnh: `assets/haiwai-v1.2/p40_02_xref328.png`), hai vạch trắng ngoài cùng dừng tại tiếp điểm bắt đầu cung tròn (không vẽ đoạn cung); cặp vạch vàng kép bên trong ngắt đoạn tại cùng mặt cắt ngang với đầu mút vạch trắng.
+- **Không cắt `Border` khi `Lane` nhập topo cắt ngang (`Q&A #15`):** Chỉ cắt `Lane` chính tại điểm nhập (`Y` + `F3`), giữ nguyên `Border` nét đứt.
 
 ## Quy tắc xử lý Border bị che khuất, vật cản và khu vực cấm dừng
 
