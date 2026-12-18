@@ -26,8 +26,8 @@ const DIAGRAM_DIR = path.join(ROOT, 'assets', 'diagrams-vi');
 const HAIWAI_IMG_DIR = path.join(ROOT, 'assets', 'haiwai-v1.2');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const BUILD_DATE = '2026-12-16';
-const SPEC_VERSION = 'V1.4 (2026-12-15)';
+const BUILD_DATE = '2026-12-18';
+const SPEC_VERSION = 'V1.5 (2026-12-17)';
 
 // ==================== CURATED VISUAL ATLAS CATALOG ====================
 
@@ -69,12 +69,14 @@ const SVG_SECTIONS = [
   },
   {
     id: 'sec-d',
-    title: 'Phần D · Roadedge, Stopline & Quy chuẩn mới V1.4 (4 sơ đồ)',
+    title: 'Phần D · Roadedge, Stopline & Quy chuẩn mới V1.4–V1.5 (6 sơ đồ)',
     items: [
       { file: 'roadedge-snap-vs-40cm-gap.svg', title: 'Roadedge: Snap nối liền khi cùng chiều vs Ngắt đôi khe hở ≤ 40 cm khi ngược chiều', ref: 'V1.4 Mục 3.1.6 (10, 11) · Q&A #6, #14' },
       { file: 'stopline-horizontal-slant-step.svg', title: 'Vạch dừng (Stopline) dạng ngang, nghiêng chéo & bậc thang nhiều làn', ref: 'V1.4 Mục 3.1.7 (1–3)' },
       { file: 'stopline-double-and-junction.svg', title: 'Vạch dừng kép, Khu chờ xe phi cơ giới, Mặt nút giao & Điểm dừng Lane', ref: 'V1.4 Mục 3.1.7 (5) · Q&A #5, #11, #12' },
       { file: 'v14-intersection-lane-scope.svg', title: 'Quy chuẩn V1.4: Tiếp giáp Lane–Mặt nút giao, Phạm vi 3 cạnh, Chữ T vs Thường & Đỉnh 0', ref: 'V1.4 Mục 3.1.4 (11), 3.1.8 (1, 4, 5, 7.2), 3.13' },
+      { file: 'v15-lane-wireless-and-ultrawide.svg', title: 'Quy chuẩn V1.5: 1→N / N→1 không vạch & Làn siêu rộng đổi ngưỡng < 6m sang Làn thường', ref: 'V1.5 Mục 3.1.4 (10), 3.7 (2026-12-16)' },
+      { file: 'v15-special-cases-markers-junctions.svg', title: 'Case bổ sung V1.5: Khu cấm dừng tròn, Đảo viền kép, Ngã ba 1 chiều & Vòng xuyến siêu lớn', ref: 'Case bổ sung V1.5 (2026-12-17)' },
     ],
   },
   {
@@ -310,15 +312,15 @@ function buildMarkdownKb(docs) {
   const aiHeader = `# Bộ Tri Thức Chuẩn Hóa Gán Nhãn Đường BEV / 4D BYD (Phiên bản ${SPEC_VERSION})
 
 > **Hướng dẫn sử dụng cho Trợ lý AI (ChatGPT / Gemini / NotebookLM):**
-> 1. **Quy chuẩn ưu tiên hiện hành:** Luôn lấy **Quy chuẩn Thị trường Nước ngoài \`V1.4\` (\`2026-12-15\`) + SOP Nền tảng Web (\`2026-12-02\`) + 21 tình huống Q&A thực hành (\`cập nhật 2026-12-14 / V1.4\`)** làm chuẩn trả lời chính.
-> 2. **Phạm vi dùng \`300-10 v3.2.1\`:** Chỉ dùng để đối chiếu **mã số thuộc tính (\`0..99\`, remap \`101–106\`)**, **KPI nghiệm thu (Phụ lục \`4.1\`)**, và **Chỗ đỗ xe / Thanh chặn bánh (\`Slot / StopBlock\`)** mà bản \`V1.4\` không có. Mọi quy tắc đường (như ngưỡng chiều dài \`≥ 150 m\`, đường cấp thấp \`> 6 m\`, 2 vạch ngựa vằn không topo...) đều ưu tiên \`V1.4\`.
-> 3. **Khi trả lời người gán nhãn:** Trích dẫn rõ số **Mục** (ví dụ \`Mục 3.1.4 (11)\`, \`3.1.5 (6)\`, \`3.1.8 (7)\`, \`3.13\`), **Q&A #...**, nêu rõ phím tắt thao tác (\`F3\`, \`R\`, \`Y\`, \`U\`, \`K\`, \`J\`, \`H\`, \`Shift+R\`), và đối chiếu sang file hình đi kèm **\`BYD-Atlas-So-do-va-Anh-BEV-V1.4.pdf\`** (23 sơ đồ vector SVG + 12 ảnh BEV/2D Q&A thực tế).
+> 1. **Quy chuẩn ưu tiên hiện hành:** Luôn lấy **Quy chuẩn Thị trường Nước ngoài \`V1.5\` (\`2026-12-16\` + Case bổ sung \`12-17\`, Delta trên nền \`V1.4\`) + SOP Nền tảng Web (\`2026-12-09\`) + 21 tình huống Q&A thực hành** làm chuẩn trả lời chính.
+> 2. **Phạm vi dùng \`300-10 v3.2.1\`:** Chỉ dùng để đối chiếu **mã số thuộc tính (\`0..99\`, remap \`101–106\`)**, **KPI nghiệm thu (Phụ lục \`4.1\`)**, và **Chỗ đỗ xe / Thanh chặn bánh (\`Slot / StopBlock\`)** mà bản \`V1.5\` không có. Mọi quy tắc đường (như ngưỡng chiều dài \`≥ 150 m\`, đường cấp thấp \`> 6 m\`, 2 vạch ngựa vằn không topo...) đều ưu tiên \`V1.5\`.
+> 3. **Khi trả lời người gán nhãn:** Trích dẫn rõ số **Mục** (ví dụ \`Mục 3.1.4 (10, 11)\`, \`3.7\`, \`3.1.5 (6)\`, \`3.1.8 (7)\`, \`3.13\`), **Q&A #...**, nêu rõ phím tắt thao tác (\`F3\`, \`R\`, \`Y\`, \`U\`, \`K\`, \`J\`, \`H\`, \`Shift+R\`), và đối chiếu sang file hình đi kèm **\`BYD-Atlas-So-do-va-Anh-BEV-V1.5.pdf\`** (25 sơ đồ vector SVG + 12 ảnh BEV/2D Q&A thực tế).
 
 ## Mục lục 10 chuyên đề trong tài liệu
 
 ${docs.map((d) => `${d.partNum}. **Phần ${d.partNum} · ${d.title}** (\`${d.docId}\`)`).join('\n')}
 
-## Danh mục hình minh họa đối chiếu trong \`BYD-Atlas-So-do-va-Anh-BEV-V1.4.pdf\`
+## Danh mục hình minh họa đối chiếu trong \`BYD-Atlas-So-do-va-Anh-BEV-V1.5.pdf\`
 
 ${SVG_SECTIONS.map((sec) => `- **${sec.title}:** ` + sec.items.map((it) => `\`${it.file}\` (${it.ref})`).join('; ')).join('\n')}
 - **12 Ảnh BEV/2D Q&A thực tế:** ${QA_PHOTOS.map((q) => `\`${q.file}\` (${q.title.split('·')[0].trim()})`).join('; ')}.
@@ -349,7 +351,7 @@ function buildJsonlChunks(docs) {
           doc_id: doc.docId,
           doc_title: doc.title,
           section: sectionTitle,
-          version: 'V1.4',
+          version: 'V1.5',
           updated: '2026-12-15',
           text: `[${doc.title} > ${sectionTitle}]\n${secText}`,
         })
@@ -617,13 +619,13 @@ function main() {
 
   // 1. Export Markdown KB
   const mdText = buildMarkdownKb(docs);
-  const mdPath = path.join(DIST_DIR, 'BYD-Knowledge-Base-V1.4.md');
+  const mdPath = path.join(DIST_DIR, 'BYD-Knowledge-Base-V1.5.md');
   fs.writeFileSync(mdPath, mdText, 'utf8');
   console.log(`Exported ${path.relative(ROOT, mdPath)} (${(Buffer.byteLength(mdText, 'utf8') / 1024).toFixed(1)} KB, ${docs.length} parts)`);
 
   // 2. Export JSONL VectorDB Chunks
   const jsonlText = buildJsonlChunks(docs);
-  const jsonlPath = path.join(DIST_DIR, 'BYD-Knowledge-Base-V1.4.jsonl');
+  const jsonlPath = path.join(DIST_DIR, 'BYD-Knowledge-Base-V1.5.jsonl');
   fs.writeFileSync(jsonlPath, jsonlText, 'utf8');
   const chunkCount = jsonlText.trim().split('\n').length;
   console.log(`Exported ${path.relative(ROOT, jsonlPath)} (${(Buffer.byteLength(jsonlText, 'utf8') / 1024).toFixed(1)} KB, ${chunkCount} chunks)`);
@@ -637,20 +639,20 @@ function main() {
 <html lang="vi">
 <head>
   <meta charset="utf-8"/>
-  <title>Atlas Sơ đồ SVG &amp; Ảnh BEV BYD V1.4</title>
+  <title>Atlas Sơ đồ SVG &amp; Ảnh BEV BYD V1.5</title>
   <style>${sharedCss}</style>
 </head>
 <body>
   <div class="cover-banner">
     <span class="cover-badge">BYD · Nước ngoài ${SPEC_VERSION} · Build ${BUILD_DATE}</span>
     <h1>Atlas Sơ đồ Vector SVG &amp; Ảnh BEV/2D Thực tế (Q&amp;A)</h1>
-    <p>Tài liệu thị giác đi kèm <strong>BYD-Knowledge-Base-V1.4.md</strong> — Gồm toàn bộ ${atlas.totalSvg} sơ đồ vector SVG tiếng Việt và ${atlas.totalPhoto} ảnh BEV/2D tình huống thực tế.</p>
+    <p>Tài liệu thị giác đi kèm <strong>BYD-Knowledge-Base-V1.5.md</strong> — Gồm toàn bộ ${atlas.totalSvg} sơ đồ vector SVG tiếng Việt và ${atlas.totalPhoto} ảnh BEV/2D tình huống thực tế.</p>
   </div>
   ${atlas.html}
 </body>
 </html>`;
-  const atlasRes = renderPdfViaChrome(chromeBin, atlasHtml, 'BYD-Atlas-So-do-va-Anh-BEV-V1.4.pdf', 'atlas-ai');
-  console.log(`Exported dist/BYD-Atlas-So-do-va-Anh-BEV-V1.4.pdf (${atlasRes.sizeKB} KB, ${atlas.totalSvg} SVGs + ${atlas.totalPhoto} Q&A photos)`);
+  const atlasRes = renderPdfViaChrome(chromeBin, atlasHtml, 'BYD-Atlas-So-do-va-Anh-BEV-V1.5.pdf', 'atlas-ai');
+  console.log(`Exported dist/BYD-Atlas-So-do-va-Anh-BEV-V1.5.pdf (${atlasRes.sizeKB} KB, ${atlas.totalSvg} SVGs + ${atlas.totalPhoto} Q&A photos)`);
 
   // 5. Export Full All-in-One Multimodal PDF (best single-file drop for Gemini / NotebookLM)
   const mdHtml = markdownToHtml(mdText);
@@ -658,13 +660,13 @@ function main() {
 <html lang="vi">
 <head>
   <meta charset="utf-8"/>
-  <title>BYD Full AI Knowledge Pack V1.4 (Text + SVG + BEV)</title>
+  <title>BYD Full AI Knowledge Pack V1.5 (Text + SVG + BEV)</title>
   <style>${sharedCss}</style>
 </head>
 <body>
   <div class="cover-banner">
     <span class="cover-badge">BYD · Full Multimodal AI Pack · ${SPEC_VERSION}</span>
-    <h1>Bộ Tri thức Gán nhãn BEV/2D BYD V1.4 (Chữ + ${atlas.totalSvg} SVG + ${atlas.totalPhoto} Ảnh BEV)</h1>
+    <h1>Bộ Tri thức Gán nhãn BEV/2D BYD V1.5 (Chữ + ${atlas.totalSvg} SVG + ${atlas.totalPhoto} Ảnh BEV)</h1>
     <p>Phiên bản gộp 1 file hoàn chỉnh dành cho Gemini Chat / Gems / NotebookLM · Cập nhật ${BUILD_DATE}</p>
   </div>
   ${mdHtml}
@@ -672,8 +674,8 @@ function main() {
   ${atlas.html}
 </body>
 </html>`;
-  const fullRes = renderPdfViaChrome(chromeBin, fullHtml, 'BYD-Full-AI-Pack-V1.4.pdf', 'full-ai');
-  console.log(`Exported dist/BYD-Full-AI-Pack-V1.4.pdf (${fullRes.sizeKB} KB)`);
+  const fullRes = renderPdfViaChrome(chromeBin, fullHtml, 'BYD-Full-AI-Pack-V1.5.pdf', 'full-ai');
+  console.log(`Exported dist/BYD-Full-AI-Pack-V1.5.pdf (${fullRes.sizeKB} KB)`);
 }
 
 main();

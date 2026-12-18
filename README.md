@@ -9,7 +9,7 @@ Kho tài liệu Markdown chuẩn hóa cho dự án gán nhãn dữ liệu nhận
 | Nhu cầu tra cứu | Mở nhanh | Nội dung chính |
 | :--- | :--- | :--- |
 | **Phím tắt & thao tác trên web** | [`00-phim-tat-va-thao-tac-web.md`](guides/00-phim-tat-va-thao-tac-web.md) | `F3`/`R`, toàn bộ phím tắt, 15 công cụ toolbar, `Settings`/`Warning Tool`, quy trình 11 bước & mẹo vẽ |
-| **Bảng thuộc tính tổng hợp (1 trang)** | [`07-bang-thuoc-tinh-nhanh.md`](guides/07-bang-thuoc-tinh-nhanh.md) | Tra nhanh mọi giá trị `type`, `direction`, `color`, `width` của cả `V1.4` và mã số `300-10 v3.2.1` |
+| **Bảng thuộc tính tổng hợp (1 trang)** | [`07-bang-thuoc-tinh-nhanh.md`](guides/07-bang-thuoc-tinh-nhanh.md) | Tra nhanh mọi giá trị `type`, `direction`, `color`, `width` của cả `V1.5` và mã số `300-10 v3.2.1` |
 | **Đánh giá task lỗi, `Goodpolygon` & QC** | [`06-goodpolygon-va-kiem-duyet.md`](guides/06-goodpolygon-va-kiem-duyet.md) | Tiêu chí task không hợp lệ (`< 150 m`, chồng tầng...), chọn vị trí bắt đầu `(V1.3)`, làn đối diện `≥ 50 m`, khoảng cách `Goodpolygon`, `Warning` |
 | **`Lane` — Đường tâm làn** | [`01-lane.md`](guides/01-lane.md) | 14 loại làn, quy tắc topo (`1→N`, `N→1`, `N→N`, `N→M`), tiếp giáp `Stopline`/Mặt nút giao `(V1.4)`, vịnh buýt, vòng xuyến, làn siêu rộng & chỗ đỗ xe |
 | **`Border` — Vạch làn đường** | [`02-border.md`](guides/02-border.md) | 10 loại vạch, hướng 1/2 chiều, màu/độ rộng (`20 cm`), ngắt vạch kép, đơn↔kép, 4 vạch chữ U, che khuất, nút giao chữ T vs thường `(V1.4)`, Brazil |
@@ -26,7 +26,8 @@ Kho tài liệu Markdown chuẩn hóa cho dự án gán nhãn dữ liệu nhận
 
 | Phiên bản | Ngày cập nhật | Phạm vi & Điểm nổi bật | Tài liệu |
 | :--- | :---: | :--- | :--- |
-| **Quy chuẩn Nước ngoài `V1.4` *(Hiện hành)* + SOP Web** | `2026-12-15` *(SOP `12-02`)* | Toàn văn Feishu Wiki mới nhất: bổ sung **`V1.3`** (chọn vị trí bắt đầu & bảng lõi `3.1.3`, suy đoán/gộp `Roadedge` `3.1.6`, phân biệt `Stopline` nét đứt `3.1.7`, vòng xuyến nhỏ nước ngoài `3.5`) và **`V1.4`** (mũi tên chỉ cơ giới & đổi đỉnh đầu Đảo dẫn hướng/Cấm dừng theo hướng đường `3.1.8`, tiếp giáp `Lane`–Mặt nút giao `3.1.4 (11)`, phạm vi 3 nhóm cạnh & quy tắc nội bộ `Mặt nút giao chữ T` vs `Thường` `3.13`) | [Mục lục V1.4](versions/haiwai-v1.4/README.md) · [Toàn văn](versions/haiwai-v1.4/full-spec.md) · [SOP Web](versions/haiwai-v1.2/sop-nen-tang.md) · [Q&A](versions/haiwai-v1.2/qa.md) |
+| **Quy chuẩn Nước ngoài `V1.5` *(Hiện hành — Delta)* + Case `V1.5`** | `2026-12-17` *(Spec `12-16`)* | Cập nhật Delta trên bản nền `V1.4`: (1) `3.1.4 (10)` mở rộng `Làn khu vực không vạch` cho **`1→N` và `N→1`**; (2) `3.7` đoạn không vạch **`< 6 m`** (kể cả chỗ đỗ tổng `< 6 m`) đổi sang **`Làn thường`**; (3) Case `V1.5` (khu cấm dừng tròn, đảo viền kép, ngã ba 3 nhánh 1 chiều → thường, vòng xuyến siêu lớn không vẽ `Lane`) | [Mục lục V1.5](versions/haiwai-v1.5/README.md) · [Thay đổi Delta](versions/haiwai-v1.5/changes.md) · [Bản nền V1.4](versions/haiwai-v1.4/full-spec.md) |
+| **Quy chuẩn Nước ngoài `V1.4` *(Bản nền toàn văn)* + SOP Web** | `2026-12-15` *(SOP `12-09`)* | Toàn văn Feishu Wiki bản nền: bổ sung **`V1.3`** (chọn vị trí bắt đầu & bảng lõi `3.1.3`, suy đoán/gộp `Roadedge` `3.1.6`, phân biệt `Stopline` nét đứt `3.1.7`, vòng xuyến nhỏ nước ngoài `3.5`) và **`V1.4`** (mũi tên chỉ cơ giới & đổi đỉnh đầu Đảo dẫn hướng/Cấm dừng theo hướng đường `3.1.8`, tiếp giáp `Lane`–Mặt nút giao `3.1.4 (11)`, phạm vi 3 nhóm cạnh & quy tắc nội bộ `Mặt nút giao chữ T` vs `Thường` `3.13`) | [Mục lục V1.4](versions/haiwai-v1.4/README.md) · [Toàn văn](versions/haiwai-v1.4/full-spec.md) · [SOP Web](versions/haiwai-v1.2/sop-nen-tang.md) · [Q&A](versions/haiwai-v1.2/qa.md) |
 | **Quy chuẩn Nước ngoài `V1.2` + SOP Web** *(Lịch sử)* | `2026-11-30` *(SOP `12-02`)* | Bản PDF 83 trang gốc `V1.2` (5 đối tượng đường, đánh giá task hợp lệ, làn siêu rộng có chỗ đỗ xe, vịnh buýt gộp loại, vòng xuyến chi tiết, làn xe máy Brazil) + SOP thao tác nền tảng web & Q&A thực hành | [Mục lục V1.2](versions/haiwai-v1.2/README.md) · [Toàn văn](versions/haiwai-v1.2/full-spec.md) · [SOP Web](versions/haiwai-v1.2/sop-nen-tang.md) · [Q&A](versions/haiwai-v1.2/qa.md) |
 | **`300-10` Đặc tả Nhận thức Tĩnh `v3.2.1`** | `2026-07-07` | Bản đặc tả rút gọn nước ngoài có **mã số thuộc tính (`0..99`, remap vạch kép `101–106`)** và chương đầy đủ về **Chỗ đỗ xe & Thanh chặn bánh (`Slot / StopBlock`)** | [Mục lục 300-10](versions/300-10-v3.2.1/README.md) · [Toàn văn](versions/300-10-v3.2.1/full-spec.md) · [Sổ tay Slot](versions/300-10-v3.2.1/06-slot-cho-do-xe.md) |
 
@@ -37,8 +38,9 @@ Kho tài liệu Markdown chuẩn hóa cho dự án gán nhãn dữ liệu nhận
 ```text
 byd-documents/
 ├── README.md                          # Trang chủ điều hướng (file này)
-├── versions/                          # Toàn văn quy chuẩn theo từng phiên bản
-│   ├── haiwai-v1.4/                   # Quy chuẩn Nước ngoài V1.4 (hiện hành, từ Feishu Wiki)
+├── versions/                          # Quy chuẩn theo từng phiên bản (Delta-first từ V1.5)
+│   ├── haiwai-v1.5/                   # Quy chuẩn Nước ngoài V1.5 (Delta hiện hành, 2026-12-16/17)
+│   ├── haiwai-v1.4/                   # Quy chuẩn Nước ngoài V1.4 (bản nền toàn văn từ Feishu Wiki)
 │   ├── haiwai-v1.2/                   # Quy chuẩn Nước ngoài V1.2 (lịch sử) + SOP nền tảng + Q&A
 │   └── 300-10-v3.2.1/                 # Đặc tả 300-10 v3.2.1 + Sổ tay Chỗ đỗ xe (Slot)
 ├── guides/                            # Sổ tay tra cứu nhanh theo mục cho người gán nhãn

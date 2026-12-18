@@ -1,6 +1,6 @@
 # 07. Bảng tra cứu thuộc tính nhanh (1 trang)
 
-> **Mục đích:** Tra nhanh toàn bộ tên thuộc tính và miền giá trị của tất cả đối tượng trên cùng một trang, kèm đối chiếu giữa **`Nước ngoài V1.4`** (hiện hành) và mã số của **`300-10 v3.2.1`**.
+> **Mục đích:** Tra nhanh toàn bộ tên thuộc tính và miền giá trị của tất cả đối tượng trên cùng một trang, kèm đối chiếu giữa **`Nước ngoài V1.5`** (hiện hành) và mã số của **`300-10 v3.2.1`**.
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md)
 
 ---
@@ -17,12 +17,12 @@
 | `type` | **Làn xe phi cơ giới** (`非机动车道`) | `4` | Xe đạp / xe máy; **cấm nối topo** với làn cơ giới |
 | `type` | **Làn dành riêng cho xe buýt + Vịnh xe buýt `(V1.2)`** (`公交专用车道+公交港湾`) | `5` *(chỉ làn buýt)* | 2 vạch đứt vàng / chữ `BUS` / biển xanh buýt **+ toàn bộ vịnh xe buýt (V1.2)** |
 | `type` | **Làn chờ** (`等待车道`) | `6` | Khu chờ rẽ trái / đi thẳng / rẽ phải tại nút giao |
-| `type` | **Làn khu vực không vạch** (`无线区域车道`) | `7` | Đường nối giao cắt trong kịch bản `N → M` |
+| `type` | **Làn khu vực không vạch** (`无线区域车道`) | `7` | Đường nối trong vùng không vạch của kịch bản `N → M`, **`1 → N` và `N → 1` `(V1.5)`** |
 | `type` | **Làn khu vực không vạch trước trạm thu phí** (`收费站前无线区域车道`) | `8` | Đoạn không vạch dẫn vào/ra trạm thu phí |
 | `type` | **Làn tàu điện (nước ngoài)** (`海外有轨电车车道`) | — *(chỉ V1.2)* | Chỉ gán khi có **cách ly vật lý** với làn cơ giới |
 | `type` | **Làn xe taxi (nước ngoài)** (`海外出租车道`) | — *(chỉ V1.2)* | Dành riêng cho taxi |
 | `type` | **Làn dành riêng cho xe cảnh sát (nước ngoài)** (`海外警车专用道`) | — *(chỉ V1.2)* | Dành riêng cho xe cảnh sát |
-| `type` | **Làn siêu rộng không vạch (nước ngoài)** (`海外无线超宽车道`) | — *(chỉ V1.2)* | Áp dụng Mục `3.7` (`≥ 6 m`, `3.5–6 m`, có chỗ đỗ xe) |
+| `type` | **Làn siêu rộng không vạch (nước ngoài)** (`海外无线超宽车道`) | — *(chỉ V1.2+)* | Áp dụng Mục `3.7 (V1.5)` cho khu vực không vạch **`≥ 6 m`** *(dưới `< 6 m` đổi sang `Làn thường`, kể cả kịch bản có chỗ đỗ tổng `< 6 m`)* |
 | `type` | **Khác** (`其他`) | `99` | Không thuộc các loại trên |
 
 ---

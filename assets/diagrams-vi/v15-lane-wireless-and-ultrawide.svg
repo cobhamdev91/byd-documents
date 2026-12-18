@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#9333EA"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="500" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="0" y="0" width="980" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="980" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="980" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Quy chuẩn V1.5 · 2 thay đổi cốt lõi cho Lane (Mục 3.1.4 &amp; Mục 3.7)</text>
+  <text x="24" y="46" font-size="12" fill="#475569">Feishu Spec V1.5 (2026-12-16) — (1) 1→N / N→1 không vạch gán Làn khu vực không vạch · (2) Không vạch &lt; 6m đổi sang Làn thường</text>
+
+  <!-- LEFT PANEL: 3.1.4 (10) 1->N and N->1 wireless area lane -->
+  <rect x="20" y="74" width="456" height="362" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="36" y="98" font-size="13.5" font-weight="700" fill="#1E293B">1. Mục 3.1.4 (10) · 1→N và N→1 trong vùng không vạch</text>
+  <text x="36" y="116" font-size="11.2" fill="#475569">Mới V1.5: Đoạn tách/nhập không vạch cũng gán Làn khu vực không vạch</text>
+
+  <!-- Road strip 1->2 -->
+  <rect x="38" y="138" width="420" height="114" rx="6" fill="#E2E8F0"/>
+  <!-- Wireless shaded zone -->
+  <rect x="172" y="138" width="144" height="114" fill="#F3E8FF" stroke="#C084FC" stroke-dasharray="5 4"/>
+  <text x="244" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7E22CE">Khu vực không vạch</text>
+  <!-- Borders -->
+  <line x1="38" y1="146" x2="458" y2="146" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="38" y1="244" x2="458" y2="244" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="316" y1="195" x2="458" y2="195" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="10 7"/>
+  <!-- Incoming single lane -->
+  <line x1="48" y1="195" x2="170" y2="195" stroke="#16A34A" stroke-width="2.4" marker-end="url(#arr-g)"/>
+  <!-- Split wireless segments (purple!) -->
+  <line x1="172" y1="195" x2="314" y2="170" stroke="#9333EA" stroke-width="2.6" marker-end="url(#arr-p)"/>
+  <line x1="172" y1="195" x2="314" y2="220" stroke="#9333EA" stroke-width="2.6" marker-end="url(#arr-p)"/>
+  <!-- Outgoing 2 normal lanes -->
+  <line x1="318" y1="170" x2="448" y2="170" stroke="#16A34A" stroke-width="2.4" marker-end="url(#arr-g)"/>
+  <line x1="318" y1="220" x2="448" y2="220" stroke="#16A34A" stroke-width="2.4" marker-end="url(#arr-g)"/>
+  <circle cx="172" cy="195" r="4.5" fill="#9333EA"/>
+  <circle cx="316" cy="170" r="4.5" fill="#9333EA"/>
+  <circle cx="316" cy="220" r="4.5" fill="#9333EA"/>
+  <text x="104" y="185" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803D">Làn thường</text>
+  <text x="386" y="162" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803D">Làn thường</text>
+  <text x="386" y="236" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803D">Làn thường</text>
+
+  <!-- N->1 example below -->
+  <rect x="38" y="272" width="420" height="106" rx="6" fill="#E2E8F0"/>
+  <rect x="172" y="272" width="144" height="106" fill="#F3E8FF" stroke="#C084FC" stroke-dasharray="5 4"/>
+  <text x="244" y="288" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7E22CE">N → 1 (không vạch)</text>
+  <line x1="38" y1="280" x2="458" y2="280" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="38" y1="370" x2="458" y2="370" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="38" y1="325" x2="172" y2="325" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="10 7"/>
+  <line x1="48" y1="302" x2="170" y2="302" stroke="#16A34A" stroke-width="2.4" marker-end="url(#arr-g)"/>
+  <line x1="48" y1="348" x2="170" y2="348" stroke="#16A34A" stroke-width="2.4" marker-end="url(#arr-g)"/>
+  <line x1="172" y1="302" x2="314" y2="325" stroke="#9333EA" stroke-width="2.6" marker-end="url(#arr-p)"/>
+  <line x1="172" y1="348" x2="314" y2="325" stroke="#9333EA" stroke-width="2.6" marker-end="url(#arr-p)"/>
+  <line x1="318" y1="325" x2="448" y2="325" stroke="#16A34A" stroke-width="2.4" marker-end="url(#arr-g)"/>
+  <circle cx="172" cy="302" r="4.5" fill="#9333EA"/>
+  <circle cx="172" cy="348" r="4.5" fill="#9333EA"/>
+  <circle cx="316" cy="325" r="4.5" fill="#9333EA"/>
+
+  <rect x="38" y="390" width="420" height="34" rx="6" fill="#FAF5FF" stroke="#D8B4FE"/>
+  <text x="248" y="411" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B21A8">V1.5: 1→N, N→1 và N→M đoạn không vạch → Làn khu vực không vạch</text>
+
+  <!-- RIGHT PANEL: 3.7 Overseas Wireless Ultra-Wide Lane < 6m vs >= 6m -->
+  <rect x="494" y="74" width="466" height="362" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="510" y="98" font-size="13.5" font-weight="700" fill="#1E293B">2. Mục 3.7 · Làn siêu rộng không vạch (&lt; 6m vs ≥ 6m)</text>
+  <text x="510" y="116" font-size="11.2" fill="#475569">Đổi mới V1.5: Dưới 6m đổi sang Làn thường (kể cả khi có chỗ đỗ xe)</text>
+
+  <!-- Case A: < 6m no parking -->
+  <rect x="510" y="132" width="434" height="84" rx="6" fill="#ECFDF5" stroke="#86EFAC"/>
+  <text x="524" y="150" font-size="11.5" font-weight="700" fill="#166534">A. Không vạch, bề rộng khu xe cơ giới &lt; 6 m (ĐỔI MỚI V1.5)</text>
+  <rect x="524" y="160" width="186" height="44" rx="4" fill="#FFFFFF" stroke="#16A34A"/>
+  <line x1="538" y1="182" x2="696" y2="182" stroke="#16A34A" stroke-width="2.2" marker-start="url(#arr-dim)" marker-end="url(#arr-g)"/>
+  <text x="617" y="174" text-anchor="middle" font-size="10.2" font-weight="700" fill="#15803D">2 chiều &lt; 6m: 1 dây</text>
+  <text x="617" y="198" text-anchor="middle" font-size="10" fill="#334155">Làn thường · Hai chiều</text>
+  <rect x="724" y="160" width="206" height="44" rx="4" fill="#FFFFFF" stroke="#16A34A"/>
+  <line x1="738" y1="182" x2="914" y2="182" stroke="#16A34A" stroke-width="2.2" marker-end="url(#arr-g)"/>
+  <text x="827" y="174" text-anchor="middle" font-size="10.2" font-weight="700" fill="#15803D">1 chiều &lt; 6m: 1 dây</text>
+  <text x="827" y="198" text-anchor="middle" font-size="10" fill="#334155">Làn thường · Một chiều</text>
+
+  <!-- Case B: >= 6m no parking -->
+  <rect x="510" y="226" width="434" height="82" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="524" y="244" font-size="11.5" font-weight="700" fill="#1D4ED8">B. Không vạch, bề rộng ≥ 6 m → Làn siêu rộng không vạch</text>
+  <rect x="524" y="254" width="406" height="44" rx="4" fill="#FFFFFF" stroke="#2563EB"/>
+  <line x1="538" y1="268" x2="914" y2="268" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <line x1="538" y1="286" x2="914" y2="286" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="727" y="280" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">Chia đều ≥ 3 m/làn · Một chiều · KHÔNG vẽ Border ảo</text>
+
+  <!-- Case C: Parking space V1.5 -->
+  <rect x="510" y="318" width="434" height="106" rx="6" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="524" y="336" font-size="11.5" font-weight="700" fill="#92400E">C. Kịch bản có chỗ đỗ xe (V1.5) — Tính tổng bề rộng GỒM chỗ đỗ</text>
+  <!-- Left parking < 6m -->
+  <rect x="524" y="346" width="196" height="68" rx="4" fill="#FFFFFF" stroke="#D97706"/>
+  <rect x="524" y="392" width="196" height="22" fill="#FEF3C7"/>
+  <text x="622" y="407" text-anchor="middle" font-size="9.5" fill="#92400E">Chỗ đỗ (KHÔNG vẽ Lane)</text>
+  <line x1="536" y1="370" x2="706" y2="370" stroke="#16A34A" stroke-width="2.2" marker-end="url(#arr-g)"/>
+  <text x="622" y="361" text-anchor="middle" font-size="10.2" font-weight="700" fill="#15803D">Tổng &lt; 6m → Làn thường</text>
+  <!-- Right parking >= 6m -->
+  <rect x="734" y="346" width="196" height="68" rx="4" fill="#FFFFFF" stroke="#2563EB"/>
+  <rect x="734" y="392" width="196" height="22" fill="#FEF3C7"/>
+  <text x="832" y="407" text-anchor="middle" font-size="9.5" fill="#92400E">Chỗ đỗ (KHÔNG vẽ Lane)</text>
+  <line x1="746" y1="370" x2="916" y2="370" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="832" y="361" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1D4ED8">Tổng ≥ 6m → Siêu rộng</text>
+
+  <!-- Legend -->
+  <rect x="20" y="448" width="940" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="36" y="471" font-size="11.5" font-weight="700" fill="#0F172A">CHÚ GIẢI:</text>
+  <line x1="112" y1="467" x2="144" y2="467" stroke="#16A34A" stroke-width="2.5"/>
+  <text x="152" y="471" font-size="11.2" fill="#334155">Làn thường (普通车道)</text>
+  <line x1="304" y1="467" x2="336" y2="467" stroke="#9333EA" stroke-width="2.5"/>
+  <text x="344" y="471" font-size="11.2" fill="#334155">Làn khu vực không vạch (无线区域车道)</text>
+  <line x1="594" y1="467" x2="626" y2="467" stroke="#2563EB" stroke-width="2.5"/>
+  <text x="634" y="471" font-size="11.2" fill="#334155">Làn siêu rộng không vạch (海外无线超宽车道)</text>
+</svg>

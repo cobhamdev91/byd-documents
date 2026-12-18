@@ -1,6 +1,6 @@
-# 05. Sổ tay gán nhãn `Roadmarker` — Ký hiệu mặt đường (V1.4)
+# 05. Sổ tay gán nhãn `Roadmarker` — Ký hiệu mặt đường (V1.5)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadmarker` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.5`, `3.1.8`, `3.5`, `3.6`, `3.10.4`, `3.12`, `3.13`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 3.8`, `3.9.2`) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadmarker` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.5`, `3.1.8`, `3.5`, `3.6`, `3.10.4`, `3.12`, `3.13`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 3.8`, `3.9.2`) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -102,6 +102,14 @@
   - **Đường chính–phụ tách bằng khu dẫn hướng (`Mục 4`):** Phạm vi Mặt nút giao chữ T có thể lấy **khu vực dẫn hướng làm biên**.
 - **Khu vực dẫn hướng trong vòng xuyến (`3.5.4a`) & trạm thu phí (`3.6.5`):** Bắt buộc gán trung thực; `Lane` tuyệt đối không được vẽ đè lên khu vực dẫn hướng.
 - **Làn xe máy Brazil (`3.15`, `V1.1`):** **Không** gán các ký hiệu khác nằm bên trong làn xe máy này.
+- **Case bổ sung đặc biệt (`海外案例补充 V1.4–V1.5`, `2026-12-17`):**
+  - **Khu cấm dừng hình tròn gạch chéo giữa ngã tư:** Vẽ đa giác tròn bám viền ngoài (CCW), gán **`Khu vực cấm dừng đỗ` (`禁停区`)**.
+  - **Đảo dẫn hướng viền kép:** Đa giác bọc **mép trong**, đồng thời vẽ `Border` cho cả 2 mép biên.
+  - **Ký hiệu người đi bộ / xe đạp có khung tam giác bao ngoài:** Chỉ vẽ khung chữ nhật sát hình người/xe đạp, **bỏ qua khung tam giác ngoài**.
+  - **Nút giao chữ nhất (`一字`) cấm rẽ** *(kể cả lối chỉ dẫn vào tòa nhà)* → **không vẽ Mặt nút giao**, nối thẳng `Lane`.
+  - **Ngã ba 3 nhánh đều một chiều (`三叉路口`)** không khớp cấu trúc chữ T → gán **`Mặt nút giao thường`**; **nút giao siêu lớn** → vẽ **1 Mặt nút giao bao trọn**.
+
+![Sơ đồ bổ sung Case V1.5: Khu cấm dừng tròn, Đảo viền kép, Ngã ba 1 chiều & Vòng xuyến siêu lớn](../assets/diagrams-vi/v15-special-cases-markers-junctions.svg)
 
 ---
 

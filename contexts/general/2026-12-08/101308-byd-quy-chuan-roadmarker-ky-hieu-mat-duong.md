@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn RoadMarker — Ký hiệu mặt đường và Mặt nút giao (V1.4 & 300-10 v3.2.1)
+# Quy chuẩn gán nhãn RoadMarker — Ký hiệu mặt đường và Mặt nút giao (V1.5 & 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/05-roadmarker.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.5`, `3.1.8`, `3.13`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.8`, `3.9.2`), `assets/diagrams-vi/v14-intersection-lane-scope.svg`.
+Tài liệu trực quan có ảnh BEV: `guides/05-roadmarker.md`, `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md`, `assets/diagrams-vi/v15-special-cases-markers-junctions.svg`.
 
 ## Nhóm RoadMarker dạng Khung chữ nhật xoay (Mũi tên, Ký hiệu cấm, Cảnh báo)
 
@@ -57,3 +57,4 @@ Dùng công cụ **Đa giác (`Polygon`, phím `T`)** vẽ **ngược chiều ki
   - **Lối vào khu dân cư/khuôn viên:** Chắc chắn là chữ T → gán `Mặt nút giao chữ T`; không phải chữ T → không gán. Đường chính–phụ tách bằng khu dẫn hướng → phạm vi Mặt nút giao chữ T có thể lấy khu dẫn hướng làm biên.
   - **Làn xe máy Brazil (`3.15`):** **Không** gán các ký hiệu `RoadMarker` nằm bên trong làn xe máy Brazil.
   - **Khu vực dẫn hướng trong vòng xuyến (`3.5.4a`) & trạm thu phí (`3.6.5`):** Gán trung thực; `Lane` không được vẽ đè lên khu vực dẫn hướng.
+  - **Case bổ sung đặc biệt (`海外案例补充 V1.4–V1.5`, `2026-12-17`):** Khu cấm dừng hình tròn gạch chéo giữa ngã tư → đa giác tròn viền ngoài gán `Khu vực cấm dừng đỗ`; đảo dẫn hướng viền kép → đa giác bọc mép trong + vẽ `Border` cả 2 mép; ký hiệu người đi bộ/xe đạp có khung tam giác ngoài → bỏ khung tam giác; nút giao chữ nhất cấm rẽ hoặc chỉ là lối vào tòa nhà → không vẽ Mặt nút giao; ngã ba 3 nhánh đều một chiều (`三叉路口`) không khớp kiểu chữ T → gán `Mặt nút giao thường`; nút giao siêu lớn → vẽ 1 Mặt nút giao bao trọn.

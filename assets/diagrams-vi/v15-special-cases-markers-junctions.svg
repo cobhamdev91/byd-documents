@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" width="980" height="490" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="490" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="0" y="0" width="980" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="980" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="980" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Case bổ sung V1.5 · Ký hiệu đặc biệt, Nút giao &amp; Vòng xuyến siêu lớn</text>
+  <text x="24" y="46" font-size="12" fill="#475569">Feishu 海外案例补充 V1.4–V1.5 (2026-12-17) — 4 kịch bản thực chiến dễ nhầm nhất</text>
+
+  <!-- Card 1: Circular No-Stopping Zone & Dual-Edge Channelization -->
+  <rect x="20" y="74" width="460" height="188" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="36" y="96" font-size="13" font-weight="700" fill="#1E293B">1. Khu cấm dừng hình tròn &amp; Đảo dẫn hướng viền kép</text>
+  <!-- Left mini-fig: Circular no-stopping -->
+  <rect x="36" y="108" width="206" height="140" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="139" cy="166" r="40" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3"/>
+  <line x1="112" y1="142" x2="166" y2="190" stroke="#F59E0B" stroke-width="1.5"/>
+  <line x1="126" y1="130" x2="176" y2="174" stroke="#F59E0B" stroke-width="1.5"/>
+  <line x1="102" y1="158" x2="152" y2="202" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="139" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">Đa giác tròn dọc viền ngoài</text>
+  <text x="139" y="237" text-anchor="middle" font-size="10" fill="#475569">→ Khu vực cấm dừng đỗ (CCW)</text>
+
+  <!-- Right mini-fig: Dual-edge channelization -->
+  <rect x="256" y="108" width="208" height="140" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <!-- Outer borders -->
+  <polygon points="360,122 302,198 418,198" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <!-- Inner border + polygon -->
+  <polygon points="360,136 318,190 402,190" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="360" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">Đa giác bọc mép TRONG</text>
+  <text x="360" y="237" text-anchor="middle" font-size="10" fill="#475569">Vẽ Border cho cả 2 mép vạch</text>
+
+  <!-- Card 2: Triangle border on ped/bike & crossed-out arrows -->
+  <rect x="500" y="74" width="460" height="188" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="516" y="96" font-size="13" font-weight="700" fill="#1E293B">2. Ký hiệu có khung tam giác &amp; Nút giao chữ nhất cấm rẽ</text>
+  <!-- Left: Triangle ped/bike -->
+  <rect x="516" y="108" width="206" height="140" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <polygon points="619,120 564,202 674,202" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect x="598" y="152" width="42" height="40" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="619" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">🚶/🚲</text>
+  <text x="619" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">Chỉ khung hình người/xe đạp</text>
+  <text x="619" y="237" text-anchor="middle" font-size="10" fill="#475569">Bỏ qua khung tam giác ngoài</text>
+
+  <!-- Right: Straight 一字 intersection no turn -->
+  <rect x="736" y="108" width="208" height="140" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="748" y="138" width="184" height="54" fill="#E2E8F0"/>
+  <rect x="814" y="114" width="44" height="24" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="836" y="129" text-anchor="middle" font-size="9" fill="#64748B">Lối tòa nhà</text>
+  <line x1="796" y1="142" x2="796" y2="188" stroke="#D97706" stroke-width="3"/>
+  <line x1="756" y1="165" x2="922" y2="165" stroke="#16A34A" stroke-width="2.4" marker-end="url(#arr-gr)"/>
+  <text x="840" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">KHÔNG vẽ Mặt nút giao</text>
+  <text x="840" y="237" text-anchor="middle" font-size="10" fill="#475569">Cấm rẽ / chỉ lối vào tòa nhà → nối Lane</text>
+
+  <!-- Card 3: 3-way one-way fork vs T-intersection -->
+  <rect x="20" y="278" width="460" height="192" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="36" y="300" font-size="13" font-weight="700" fill="#1E293B">3. Ngã ba 3 nhánh 1 chiều (三叉路口) vs Chữ T &amp; Nút giao siêu lớn</text>
+  <rect x="36" y="312" width="428" height="144" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <!-- Fork polygon -->
+  <polygon points="108,334 108,424 198,424 234,378 198,334" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="56" y1="378" x2="104" y2="378" stroke="#16A34A" stroke-width="2.3" marker-end="url(#arr-gr)"/>
+  <line x1="210" y1="354" x2="254" y2="328" stroke="#16A34A" stroke-width="2.3" marker-end="url(#arr-gr)"/>
+  <line x1="210" y1="402" x2="254" y2="428" stroke="#16A34A" stroke-width="2.3" marker-end="url(#arr-gr)"/>
+  <text x="164" y="382" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6D28D9">Mặt nút giao</text>
+  <text x="164" y="396" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6D28D9">THƯỜNG</text>
+  <text x="276" y="346" font-size="11.2" font-weight="700" fill="#1E293B">• Ngã ba 3 nhánh đều 1 chiều:</text>
+  <text x="284" y="364" font-size="10.5" fill="#475569">Không khớp kiểu chữ T → gán</text>
+  <text x="284" y="379" font-size="10.5" font-weight="700" fill="#6D28D9">Mặt nút giao thường (普通路口).</text>
+  <text x="276" y="406" font-size="11.2" font-weight="700" fill="#1E293B">• Nút giao siêu lớn nước ngoài:</text>
+  <text x="284" y="424" font-size="10.5" fill="#475569">Gán 1 Mặt nút giao bao trọn</text>
+  <text x="284" y="439" font-size="10.5" fill="#475569">toàn bộ phạm vi nút giao.</text>
+
+  <!-- Card 4: Giant Unmarked Roundabout (Arc de Triomphe) -->
+  <rect x="500" y="278" width="460" height="192" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="516" y="300" font-size="13" font-weight="700" fill="#1E293B">4. Vòng xuyến siêu lớn không vạch (vd Khải Hoàn Môn — Pháp)</text>
+  <rect x="516" y="312" width="428" height="144" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="606" cy="384" r="54" fill="#E2E8F0" stroke="#DC2626" stroke-width="2"/>
+  <circle cx="606" cy="384" r="22" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <text x="606" y="388" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">Đảo</text>
+  <text x="606" y="348" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">✕ Không vẽ Lane</text>
+  <text x="682" y="348" font-size="11.5" font-weight="700" fill="#B91C1C">KHÔNG vẽ đường tâm trong lòng vòng xuyến!</text>
+  <text x="682" y="370" font-size="10.8" fill="#334155">• Lòng vòng xuyến không có vạch sơn phân làn</text>
+  <text x="682" y="388" font-size="10.8" fill="#334155">  → để trống tâm làn bên trong.</text>
+  <text x="682" y="410" font-size="10.8" font-weight="700" fill="#1D4ED8">• Phân biệt rõ với Mục 3.7:</text>
+  <text x="682" y="428" font-size="10.8" fill="#334155">  KHÔNG áp dụng Làn siêu rộng không vạch</text>
+  <text x="682" y="444" font-size="10.8" fill="#334155">  cho khu vực bên trong vòng xuyến.</text>
+</svg>

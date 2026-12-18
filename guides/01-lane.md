@@ -1,6 +1,6 @@
-# 01. Sổ tay gán nhãn `Lane` — Đường tâm làn (V1.4)
+# 01. Sổ tay gán nhãn `Lane` — Đường tâm làn (V1.5)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Lane` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.1`, `3.1.4`, `3.2–3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Lane` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`V1.5`, `2026-12-16`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.1`, `3.1.4`, `3.2–3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Thuật ngữ topo](thuat-ngu/quan-he-topo.md) | [Làn thủy triều](thuat-ngu/lan-thuy-trieu.md)
 
 ---
@@ -28,12 +28,12 @@
 | `type` | **Làn xe phi cơ giới** (`非机动车道`) | Dành riêng cho xe phi cơ giới và xe máy | ![Làn xe phi cơ giới](../assets/haiwai-v1.2/p04_01_xref107.png) |
 | `type` | **Làn dành riêng cho xe buýt + Vịnh xe buýt `(V1.2)`** (`公交专用车道+公交港湾`) | Làn xe buýt độc lập (2 bên vạch đứt vàng, chữ *"公交专用车道"* / *"BUS"*, hoặc biển xanh xe buýt) **và toàn bộ phần vịnh dừng xe buýt ở Mục 3.3** | ![Làn xe buýt 1](../assets/haiwai-v1.2/p04_02_xref111.png)<br>![Làn xe buýt 2](../assets/haiwai-v1.2/p04_03_xref112.png)<br>![Biển xe buýt](../assets/haiwai-v1.2/p05_01_xref115.png) |
 | `type` | **Làn chờ** (`等待车道`) | Làn khu chờ rẽ trái/đi thẳng/rẽ phải tại nút giao | — |
-| `type` | **Làn khu vực không vạch** (`无线区域车道`) | Dùng cho các đường nối giao cắt trong kịch bản `N biến M` | — |
+| `type` | **Làn khu vực không vạch** (`无线区域车道`) | Dùng cho các đường nối trong vùng không vạch của kịch bản `N biến M`, **`1 biến N` và `N biến 1` `(V1.5)`** | — |
 | `type` | **Làn khu vực không vạch trước trạm thu phí** (`收费站前无线区域车道`) | Đoạn không vạch dẫn vào/ra trạm thu phí | — |
 | `type` | **Làn tàu điện (nước ngoài)** (`海外有轨电车车道`) | Chỉ gán khi có **cách ly vật lý** với làn cơ giới (áp dụng cả Hồng Kông) | ![Làn tàu điện](../assets/haiwai-v1.2/p05_02_xref116.png) |
 | `type` | **Làn xe taxi (nước ngoài)** (`海外出租车道`) | Làn dành riêng cho taxi | — |
 | `type` | **Làn dành riêng cho xe cảnh sát (nước ngoài)** (`海外警车专用道`) | Làn dành riêng cho xe cảnh sát | — |
-| `type` | **Làn siêu rộng không vạch (nước ngoài)** (`海外无线超宽车道`) | Áp dụng theo **Mục 3.7** (`≥ 6 m`, `3.5 m < W < 6 m`, và kịch bản có chỗ đỗ xe) | ![Làn siêu rộng không vạch](../assets/haiwai-v1.2/p05_03_xref119.png) |
+| `type` | **Làn siêu rộng không vạch (nước ngoài)** (`海外无线超宽车道`) | Áp dụng theo **Mục 3.7 `(V1.5)`** cho khu vực không vạch **`≥ 6 m`** *(đoạn `< 6 m` đổi sang `Làn thường` ở `V1.5`)* | ![Làn siêu rộng không vạch](../assets/haiwai-v1.2/p05_03_xref119.png) |
 | `type` | **Khác** (`其他`) | Không thuộc các loại trên | — |
 
 ---
@@ -66,9 +66,12 @@
 
    ![Khu vực không vạch N sang N cùng loại vs đổi loại](../assets/diagrams-vi/lane-lineless-n-to-n.png)
 
-9. **Khu vực không vạch `N → M` ($N, M \ge 2$) (`V1.1`):** Nối tất cả các cặp khả dĩ; đoạn nối giao cắt trong vùng không vạch gán **`Làn khu vực không vạch`**.
+9. **Khu vực không vạch `N → M`, `1 → N` và `N → 1` (`V1.1` / cập nhật `V1.5`):**
+   - Kịch bản `N → M` ($N \ne M$): nối tất cả các cặp khả dĩ; đoạn nối trong vùng không vạch gán **`Làn khu vực không vạch`**.
+   - **Cập nhật `V1.5` (`3.1.4 (10)`):** Trong kịch bản **`1 → N` và `N → 1`**, các đoạn đường tâm nằm trong khu vực không vạch **cũng bắt buộc gán `Làn khu vực không vạch` (`无线区域车道`)**.
 
    ![Kịch bản khu vực không vạch N biến M nối đủ cặp](../assets/diagrams-vi/lane-lineless-n-to-m.png)
+   ![Sơ đồ thay đổi Spec V1.5: 1->N/N->1 không vạch và Làn siêu rộng < 6m vs >= 6m](../assets/diagrams-vi/v15-lane-wireless-and-ultrawide.svg)
 
 10. **Thông số hình học khi tách `1 → 2` / nhập `2 → 1`:** Cách vạch làn bên cạnh **`> 1.3 m`**, chiều dài đoạn tách/nhập **`< 90 m`**.
 11. **Nhiều làn nhập vào:** Có vạch phân tách giữa các làn → nhập từng điểm riêng; không có vạch phân tách → gộp thành `1` đường rồi mới nhập vào làn chính.
@@ -100,15 +103,20 @@
 
 ![Vịnh dừng xe buýt nằm ngoài làn xe phi cơ giới: nét đứt vs nét liền](../assets/diagrams-vi/lane-bus-bay-nonmotor.png)
 
-### 4.3 Đường có chỗ đỗ xe & Làn siêu rộng không vạch nước ngoài (`Mục 3.4`, `3.7`, `V1.2`)
-- **Đường không vạch siêu rộng (`Mục 3.7`):**
-  - Hai chiều rộng `≥ 6 m`: chia đôi ranh giới hai chiều, mỗi bên chia đều `≥ 3 m`/làn, hướng **Một chiều**, loại **`Làn siêu rộng không vạch nước ngoài`**.
-  - Hai chiều có 1 bên `≥ 6 m`: chia đều bên đó `≥ 3 m`/làn, hướng **Một chiều**.
-  - Hai chiều `3.5 m < W < 6 m`: vẽ `1` đường **Hai chiều**; một chiều `3.5 m < W < 6 m`: vẽ `1` đường **Một chiều** — đều gán **`Làn siêu rộng không vạch nước ngoài`**.
-- **Bổ sung kịch bản có chỗ đỗ xe (`Mục 3.7 V1.2`):**
-  - **Không tính khu đỗ xe vào bề rộng đặt tâm làn** — đặt `Lane` chính giữa phần mặt đường lưu thông thực tế (từ `border` trung tâm / mép đường bên kia tới vạch biên chỗ đỗ xe hoặc mép hông/bánh xe của dãy xe đỗ). **Chỗ đỗ xe không vẽ tâm làn.**
-  - Tổng rộng (gồm chỗ đỗ) **`< 6 m`**: nếu phần không tính chỗ đỗ **`> 3.5 m`** → gán `Làn siêu rộng không vạch nước ngoài`.
-  - Tổng rộng (gồm chỗ đỗ) **`≥ 6 m`**: đoạn có chỗ đỗ vẽ giữa phần không tính chỗ đỗ; tại nơi **chỗ đỗ kết thúc** tạo kết nối topo **`1 tách nhiều`** chia đều `3 m`/làn cho đoạn rộng phía sau.
+### 4.3 Đường có chỗ đỗ xe & Làn siêu rộng không vạch nước ngoài (`Mục 3.4`, `3.7`, cập nhật `V1.5`)
+- **Đường không vạch siêu rộng (`Mục 3.7`, `V1.5`):**
+  - **Không vẽ vạch ảo:** Chỉ gán `Border`/`Roadedge` thực tế hiện hữu.
+  - **Ngưỡng `≥ 6 m` → `Làn siêu rộng không vạch nước ngoài`:**
+    - Hai chiều rộng `≥ 6 m`: chia đôi ranh giới hai chiều ở giữa, mỗi bên chia đều `≥ 3 m`/làn, hướng **Một chiều**, loại **`Làn siêu rộng không vạch nước ngoài`**.
+    - Hai chiều có 1 bên `≥ 6 m` hoặc một chiều `≥ 6 m`: chia đều phần `≥ 6 m` với mỗi làn `≥ 3 m`, hướng **Một chiều**, loại **`Làn siêu rộng không vạch nước ngoài`**.
+  - **Thay đổi mới `V1.5` — Ngưỡng `< 6 m` → `Làn thường` (`普通车道`):**
+    - Đường **2 chiều** tổng khu xe cơ giới **`< 6 m`**: vẽ `1` đường tâm, loại **`Làn thường`**, hướng **Hai chiều**.
+    - Đường **1 chiều** khu xe cơ giới **`< 6 m`**: vẽ `1` đường tâm, loại **`Làn thường`**, hướng **Một chiều**.
+- **Kịch bản có chỗ đỗ xe (`Mục 3.7`, cập nhật `V1.5`):**
+  - **Không tính khu đỗ xe vào vị trí đặt tâm làn** — đặt `Lane` chính giữa phần mặt đường lưu thông thực tế (từ `border` trung tâm / mép đường bên kia tới vạch biên chỗ đỗ xe hoặc mép hông/bánh xe của dãy xe đỗ). **Chỗ đỗ xe không vẽ tâm làn.**
+  - **Tính tổng bề rộng phía có chỗ đỗ (bao gồm cả bề rộng chỗ đỗ):**
+    - Tổng rộng **`< 6 m`** (`V1.5`): đặt `Lane` giữa phần không tính chỗ đỗ, gán **`Làn thường`** *(thay cho quy tắc cũ `> 3.5 m` ở V1.2–V1.4)*.
+    - Tổng rộng **`≥ 6 m`** (`V1.5`): đoạn có chỗ đỗ vẽ giữa phần không tính chỗ đỗ và gán **`Làn siêu rộng không vạch nước ngoài`**; tại nơi **chỗ đỗ kết thúc** tạo kết nối topo **`1 tách nhiều`** chia đều `3 m`/làn cho đoạn rộng phía sau.
 
   ![Vị trí Lane có chỗ đỗ xe < 6m](../assets/haiwai-v1.2/p64_02_xref449.png)
   *Chú thích ảnh thực tế: Đường tâm làn (mũi tên xanh lá) đặt chính giữa khoảng từ ranh giới chỗ đỗ xe tới vạch làn đường bên trái (không tính phần khu đỗ xe).*
@@ -119,8 +127,8 @@
   - Bề rộng phần làn lưu thông `W ≥ 3 m` và khe hở giữa ô đỗ `H < 10 m`: tách thành 2 làn; `W < 3 m`: giữ `1` làn thường.
   - Dãy ô đỗ ven lề bản thân rộng `< 3 m` hoặc đường có bồn hoa ngăn cứng chỉ còn 1 làn chạy → **bỏ qua chỗ đỗ**, không gộp thành làn siêu rộng.
 
-### 4.4 Vòng xuyến (`Mục 3.5`, `V1.2`)
-- **Trong vòng xuyến (`3.5 (1.1, 2.1)`):** Có ít nhất **1 bên** vạch làn → gán tâm làn; nếu vạch làn mòn → gán tâm làn khi phần còn nhìn thấy **`> 40%`** chu vi (hoặc có ký hiệu/đảo dẫn hướng xác nhận). **Lưu ý `V1.4`:** Chỉ vẽ tâm làn bên trong vòng xuyến khi thực tế **có vạch sơn mặt đường** và các làn được phân tách đạt bề rộng làn thông thường (**khoảng `2.5–3 m`**); nếu không có vạch sơn phân tách làn thì không cần vẽ `Lane`.
+### 4.4 Vòng xuyến (`Mục 3.5`, `V1.2` / `V1.4` / Case `V1.5`)
+- **Trong vòng xuyến (`3.5 (1.1, 2.1)`):** Có ít nhất **1 bên** vạch làn → gán tâm làn; nếu vạch làn mòn → gán tâm làn khi phần còn nhìn thấy **`> 40%`** chu vi (hoặc có ký hiệu/đảo dẫn hướng xác nhận). **Lưu ý `V1.4` & Case `V1.5` (vd Khải Hoàn Môn — Pháp):** Chỉ vẽ tâm làn bên trong vòng xuyến khi thực tế **có vạch sơn mặt đường** và các làn được phân tách đạt bề rộng thông thường (**khoảng `2.5–3 m`**); với **vòng xuyến siêu lớn không có vạch làn**, **KHÔNG vẽ `Lane`** bên trong *(phân biệt rõ, không áp dụng quy tắc `Làn siêu rộng không vạch` Mục `3.7`)*.
 - **Khép kín & ưu tiên:** Tâm làn trong vòng xuyến **không nối khớp (`不挂接`)** với tâm làn ngoài vòng xuyến; nối thành vòng tròn khép kín *(trừ khi bị vạch đi thẳng cắt qua)*; **ưu tiên tâm làn trong vòng xuyến** khi xung đột với làn ra/vào.
 - **Ra/vào vòng xuyến:** Đủ 2 bên vạch → gán bình thường; chỉ có 1 bên vạch → áp dụng quy tắc làn siêu rộng + số làn trước/sau ngựa vằn, ngắt theo vạch làn ngắn hơn, **không nối/không topo**.
 - **Không đè lên khu vực dẫn hướng.**
