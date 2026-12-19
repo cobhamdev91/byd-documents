@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Border — Vạch làn đường (V1.4 & đối chiếu 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Border — Vạch làn đường (V1.5 & đối chiếu 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/02-border.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.2`, `3.1.5`, `3.13`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.4`).
+Tài liệu trực quan có ảnh BEV: `guides/02-border.md`, `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.2`, `3.1.5`, `3.13`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.4`).
 
 ## Thuộc tính Vạch làn đường Border và bảng remap vạch kép 101–106
 
@@ -58,4 +58,4 @@ Vạch làn đường (`Border`) là vạch kẻ tồn tại thực tế trên m
 - **Vạch dừng kép (`Mục 3.1.7 (5)`):** **Không** gán `Border` nằm giữa vạch dừng xe cơ giới và vạch dừng xe phi cơ giới.
 - **Thi công — phân biệt vạch mới và vạch cũ (`Mục 3.11.1`):** Vạch mới và cũ chồng lấn → bỏ qua vạch cũ, gán theo loại vạch mới. Không chồng lấn, nhạt màu hơn hoặc xung đột quỹ đạo / đoạn trước–sau → gán `Vạch cũ / vạch bỏ qua`. Khi độ rõ ngang nhau tại công trường: thường **vạch vàng là mới, vạch trắng là cũ** (gán vạch trắng là `Vạch cũ / vạch bỏ qua`).
 - **Làn xe máy Brazil (`Mục 3.15`, `V1.1` — ảnh: `assets/haiwai-v1.2/p79_01_xref511.png`):** Vẽ riêng `1` đường theo tâm **vạch xanh dương** và `1` đường theo tâm **vạch trắng**, gán đúng màu thực tế; **ngắt đoạn** tại vị trí chuyển đơn ↔ kép ở đầu và cuối làn xe máy.
-- **Tấm phản quang & ô xe buýt (`Mục 4`):** Tấm phản quang thấp gắn trên vạch làn → chỉ gán `Border`. Ô dừng xe buýt trên đường → gán `Border` theo thuộc tính vạch trước/sau ô, bỏ qua vạch ô đỗ xe buýt.
+- **Tấm phản quang, ô xe buýt & `Case V1.5` (`Mục 4`, `海外案例补充`):** Tấm phản quang thấp gắn trên vạch làn → chỉ gán `Border`. Ô dừng xe buýt trên đường → gán `Border` theo thuộc tính vạch trước/sau ô, bỏ qua vạch ô đỗ xe buýt. Vạch giảm tốc dọc nước ngoài (tam giác cách đều ngoài nét đứt) → `Vạch giảm tốc dọc`. Vạch đổi nhiều màu → ngắt tại từng điểm đổi màu. Vạch cũ bị mòn → vẫn gán `Vạch cũ / vạch bỏ qua`. Vạch liền kép đứt đoạn kiểu Úc → dừng đúng chỗ đứt, không nối qua khoảng hở. Đường 2 chiều `< 6 m` → hướng điểm `Border` theo quỹ đạo xe thu thập. Vạch liền bị gạch chéo `×` do thi công → bỏ dấu `×`, vẽ đường liền loại `Vạch cũ`. Đảo dẫn hướng viền kép → vẽ `Border` cả 2 mép (ngắt khi đổi đơn ↔ kép); không vẽ vạch vuông góc hướng đường bên trong đảo dẫn hướng gần nút giao.

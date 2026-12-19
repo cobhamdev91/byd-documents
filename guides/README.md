@@ -1,6 +1,6 @@
 # Cổng tra cứu nhanh cho người gán nhãn (`guides/`)
 
-> Toàn bộ sổ tay trong thư mục này được tổ chức **theo từng mục công việc** (tổng hợp từ [`Quy chuẩn Nước ngoài V1.4`](../versions/haiwai-v1.4/full-spec.md), [`SOP Nền tảng Web`](../versions/haiwai-v1.2/sop-nen-tang.md), [`Q&A thực hành`](../versions/haiwai-v1.2/qa.md) và đối chiếu [`300-10 v3.2.1`](../versions/300-10-v3.2.1/full-spec.md)).
+> Toàn bộ sổ tay trong thư mục này được tổ chức **theo từng mục công việc** (tổng hợp từ [`Delta V1.5`](../versions/haiwai-v1.5/changes.md) + bản nền [`Quy chuẩn Nước ngoài V1.4`](../versions/haiwai-v1.4/full-spec.md), [`SOP Nền tảng Web`](../versions/haiwai-v1.2/sop-nen-tang.md), [`Q&A thực hành`](../versions/haiwai-v1.2/qa.md) và đối chiếu [`300-10 v3.2.1`](../versions/300-10-v3.2.1/full-spec.md)).
 > **Quay lại:** [Trang chủ dự án](../README.md)
 
 ---
@@ -10,8 +10,8 @@
 | STT | Chủ đề | Nội dung chính | Tài liệu |
 | :---: | :--- | :--- | :--- |
 | `00` | **Phím tắt & Thao tác Web** | Thiết lập mặc định (`F3` tắt, `R` bật), toàn bộ phím tắt, 15 công cụ toolbar, `Settings`/`Warning Tool`, quy trình 11 bước, mẹo vẽ nhanh | [`00-phim-tat-va-thao-tac-web.md`](00-phim-tat-va-thao-tac-web.md) |
-| `06` | **Phạm vi hợp lệ, `Goodpolygon` & QC** | 8 tiêu chí task không hợp lệ (`< 150 m`, chồng tầng...), vùng xám đậm BEV, chọn vị trí bắt đầu `(V1.3)`, làn đối diện `≥ 50 m`, khoảng cách `Goodpolygon` (`1/4`, `1/2`), checklist `Warning Tool` | [`06-goodpolygon-va-kiem-duyet.md`](06-goodpolygon-va-kiem-duyet.md) |
-| `07` | **Bảng thuộc tính nhanh (1 trang)** | Tra cứu cô đọng toàn bộ thuộc tính của `Lane`, `Border`, `Roadedge`, `Stopline`, `RoadMarker` (`V1.4` + mã `300-10`) và `Slot/StopBlock` | [`07-bang-thuoc-tinh-nhanh.md`](07-bang-thuoc-tinh-nhanh.md) |
+| `06` | **Phạm vi hợp lệ, `Goodpolygon` & QC** | 9 tiêu chí task không hợp lệ (`< 150 m`, chồng tầng, vi phạm luật...), vùng xám đậm BEV, chọn vị trí bắt đầu `(V1.3)`, làn đối diện `≥ 50 m`, khoảng cách `Goodpolygon` (`1/4`, `1/2`), checklist `Warning Tool` | [`06-goodpolygon-va-kiem-duyet.md`](06-goodpolygon-va-kiem-duyet.md) |
+| `07` | **Bảng thuộc tính nhanh (1 trang)** | Tra cứu cô đọng toàn bộ thuộc tính của `Lane`, `Border`, `Roadedge`, `Stopline`, `RoadMarker` (`V1.5` + mã `300-10`) và `Slot/StopBlock` | [`07-bang-thuoc-tinh-nhanh.md`](07-bang-thuoc-tinh-nhanh.md) |
 
 ---
 
@@ -31,4 +31,4 @@
 ## 3. Thuật ngữ dễ nhầm & Hỏi – Đáp thực hành
 
 - **Giải thích thuật ngữ dễ nhầm:** [`thuat-ngu/README.md`](thuat-ngu/README.md) — [Làn thủy triều](thuat-ngu/lan-thuy-trieu.md) · [Quan hệ topo](thuat-ngu/quan-he-topo.md) · [Nhầm lẫn cạnh lối vào (`entrance_confusion`)](thuat-ngu/entrance-confusion.md)
-- **Hỏi – Đáp tình huống thực tế (Q&A thực hành):** [`versions/haiwai-v1.2/qa.md`](../versions/haiwai-v1.2/qa.md) *(đã đồng bộ ghi chú `V1.4`)*
+- **Hỏi – Đáp tình huống thực tế (Q&A thực hành):** [`versions/haiwai-v1.2/qa.md`](../versions/haiwai-v1.2/qa.md) *(đã đồng bộ `V1.5` & `Case V1.5`)*

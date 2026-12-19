@@ -17,7 +17,7 @@ Kho tài liệu Markdown chuẩn hóa cho dự án gán nhãn dữ liệu nhận
 | **`Stopline` — Vạch dừng** | [`04-stopline.md`](guides/04-stopline.md) | 4 loại (`Vạch dừng nước ngoài`), phân biệt nét đứt Nhường vs Dừng `(V1.3)`, ngang/nghiêng/bậc thang, làn thủy triều, vạch dừng kép |
 | **`RoadMarker` — Ký hiệu mặt đường** | [`05-roadmarker.md`](guides/05-roadmarker.md) | 36 loại ký hiệu, chỉ gán mũi tên cơ giới `(V1.4)`, điểm đầu đường/quỹ đạo `(V1.4)`, 3 cạnh & quy tắc nội bộ Mặt nút giao `(V1.4)`, vòng xuyến nhỏ `(V1.3)` |
 | **`Slot / StopBlock` — Chỗ đỗ xe** *(bản `300-10`)* | [`06-slot-cho-do-xe.md`](versions/300-10-v3.2.1/06-slot-cho-do-xe.md) | 4 điểm cùng chiều kim đồng hồ (cạnh `0-1` lối vào), `entrance_confusion`, `occupy`, thanh chặn bánh |
-| **Hỏi – Đáp tình huống thực tế (Q&A)** | [`versions/haiwai-v1.2/qa.md`](versions/haiwai-v1.2/qa.md) | 21 tình huống BEV thực tế đã đồng bộ ghi chú `V1.4` (hốc vỉa hè, khu đỗ xe, giao lộ, làn xe đạp & dải caro, vạch `T'2`, quy tắc `2026-12-14`, `F3` vs `U`, `snap` vs `≤ 40 cm`) |
+| **Hỏi – Đáp tình huống thực tế (Q&A)** | [`versions/haiwai-v1.2/qa.md`](versions/haiwai-v1.2/qa.md) | 21 tình huống BEV thực tế đã đồng bộ `V1.5` & `Case V1.5` (hốc vỉa hè, khu đỗ xe `< 6 m`/`≥ 6 m`, giao lộ, làn xe đạp & dải caro, vạch `T'2`, `3.1.7 (5)` vạch dừng kép, `F3` vs `U`, `snap` vs `≤ 40 cm`) |
 | **Thuật ngữ dễ nhầm** | [`guides/thuat-ngu/README.md`](guides/thuat-ngu/README.md) | Giải thích trực quan: [Làn thủy triều](guides/thuat-ngu/lan-thuy-trieu.md), [Quan hệ topo](guides/thuat-ngu/quan-he-topo.md), [`entrance_confusion`](guides/thuat-ngu/entrance-confusion.md) |
 
 ---

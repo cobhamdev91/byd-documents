@@ -1,6 +1,6 @@
-# Giải đáp tình huống thực hành gán nhãn BYD Nước ngoài V1.2 (Q&A)
+# Giải đáp tình huống thực hành gán nhãn BYD Nước ngoài V1.5 (Q&A)
 
-Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
+Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md` (đã đồng bộ `V1.5` & `Case V1.5`).
 
 ## Tình huống 1 — Khoảng hở Roadedge tại hốc vỉa hè lát đá có hàng rào sắt
 
@@ -10,9 +10,9 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
 ## Tình huống 2 — Vị trí Lane trên đường có chỗ đỗ xe theo V1.2
 
 - **Kết luận:** **`Lane` đặt chính giữa phần mặt đường lưu thông KHÔNG TÍNH khu đỗ xe** — tức tính từ ranh giới khu đỗ xe (vạch biên chỗ đỗ hoặc mép hông/bánh xe dãy xe đỗ) tới `Border` trung tâm hoặc mép đường đối diện (ảnh: `assets/haiwai-v1.2/p64_02_xref449.png`, `assets/haiwai-v1.2/p65_01_xref453.png`). **Không** vẽ `Lane` cho khu đỗ xe.
-- **Theo bề rộng tổng (gồm chỗ đỗ — Mục `3.7 V1.2`):**
-  - Tổng rộng `< 6 m`: vẽ `1` `Lane` giữa phần không tính chỗ đỗ; nếu phần không tính chỗ đỗ **`> 3.5 m`** thì gán `Làn siêu rộng không vạch nước ngoài`.
-  - Tổng rộng `≥ 6 m`: đoạn có chỗ đỗ vẽ giữa phần không tính chỗ đỗ; tại vị trí **hết chỗ đỗ xe**, tạo nối topo **`1 tách nhiều`** chia đều `3 m`/làn cho đoạn rộng phía sau.
+- **Theo tổng bề rộng phía có chỗ đỗ (gồm chỗ đỗ — `V1.5 Mục 3.7`):**
+  - Tổng rộng **`< 6 m`**: vẽ `1` `Lane` giữa phần không tính chỗ đỗ và gán **`Làn thường`** (`普通车道`). *(Quy tắc cũ `V1.2–V1.4` gán `Làn siêu rộng không vạch` khi phần còn lại `> 3.5 m` đã bị bãi bỏ ở `V1.5`.)*
+  - Tổng rộng **`≥ 6 m`**: đoạn có chỗ đỗ vẽ giữa phần không tính chỗ đỗ và gán **`Làn siêu rộng không vạch nước ngoài`**; tại vị trí **hết chỗ đỗ xe**, tạo nối topo **`1 tách nhiều`** chia đều `3 m`/làn cho đoạn rộng phía sau (đoạn nối vùng không vạch gán `Làn khu vực không vạch` theo `V1.5 Mục 3.1.4 (10)`).
 - **Đối chiếu Mục `3.4` & `4`:** Đường có bồn hoa cứng + xe đỗ chỉ còn 1 làn chạy → bỏ qua chỗ đỗ, vẽ như làn thường; dãy ô đỗ ven lề rộng `< 3 m` → không gộp thành làn siêu rộng.
 
 ## Tình huống 3 — Border bên phải xe Ego khi không có vạch kẻ và căn Lane theo bánh xe đỗ
@@ -28,7 +28,7 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
 ## Tình huống 5 — Lane sau Stopline xe cơ giới khi có khu chờ xe phi cơ giới trước ngã tư
 
 - **Kết luận:** **KHÔNG vẽ tiếp `Lane` sau `Stopline` xe cơ giới.** `Lane` đi vào nút giao dừng lại ngay tại `Stopline` xe cơ giới, không vẽ vượt vào khu chờ xe phi cơ giới hay vào trong ngã tư; chỉ vẽ `Lane` mới ở phía thoát ra bên kia ngã tư (ảnh: `assets/haiwai-v1.2/p47_02_xref370.png`).
-- **Căn cứ:** Kịch bản vạch dừng kép (`3.1.7 (5)`) chỉ gán `Stopline` cho xe cơ giới, không gán `Stopline` cho xe phi cơ giới, không gán `Border` giữa hai vạch dừng, vùng giữa gán `RoadMarker` loại `Khu chờ xe phi cơ giới` (`Non-motorized vehicle waiting area`). Cạnh Mặt nút giao nằm sát khít ngay sau `Stopline` xe cơ giới (`3.1.8 (7b)`). Nếu hết chỗ đỗ xe ngay sát `Stopline` thì dừng `Lane` tại `Stopline`, không tách `1 → N` sau `Stopline`. *(Ngoại lệ vẽ `Lane` qua vạch ngựa vằn chỉ áp dụng cho **khu chờ ô tô** ở Mục `3.8`, không áp dụng cho khu chờ xe phi cơ giới.)*
+- **Căn cứ:** Kịch bản vạch dừng kép (`3.1.7 (5)`) chỉ gán `Stopline` cho xe cơ giới, không gán `Stopline` cho xe phi cơ giới, không gán `Border` giữa hai vạch dừng, vùng giữa gán `RoadMarker` loại `Khu chờ xe phi cơ giới` (`Non-motorized vehicle waiting area`). Cạnh Mặt nút giao nằm sát khít ngay sau `Stopline` xe cơ giới (`3.1.8 (6.2)`). Nếu hết chỗ đỗ xe ngay sát `Stopline` thì dừng `Lane` tại `Stopline`, không tách `1 → N` sau `Stopline`. *(Ngoại lệ vẽ `Lane` qua vạch ngựa vằn chỉ áp dụng cho **khu chờ ô tô** ở Mục `3.8`, không áp dụng cho khu chờ xe phi cơ giới.)*
 
 ## Tình huống 6 — Quy tắc khi nào Snap nối liền và khi nào để hở 40 cm giữa các đường khác thuộc tính
 
@@ -65,7 +65,7 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
 
 - **`Lane`:** Kéo tới sát nút giao (`3.1.4 (11)`), chiều vào dừng tại `Stopline` xe cơ giới (ngoại lệ khu chờ ô tô `3.8` đi qua ngựa vằn tới `Stopline` khu chờ), **chiều ra kéo tề biên với cạnh thoát `Mặt nút giao` (`V1.4`)**; trong `Mặt nút giao chữ T` vẽ bình thường nếu đủ 2 biên (`3.13` `V1.4`), còn trong `Mặt nút giao thường` không vẽ thêm `Lane` nào ngoài `Làn khu chờ` và không vẽ trong vạch dẫn hướng nút giao / phi cơ giới (`3.1.4 (12, 16)`).
 - **`Border`:** Chỉ vẽ khi có sơn thực tế (`Mặt nút giao chữ T` không ngắt nếu liên tục theo `3.13` `V1.4`; `Mặt nút giao thường` dùng 4 loại `Vạch dẫn hướng nút giao`, `Vạch khu chờ`, `Vạch dẫn hướng xe phi cơ giới` đứt/liền); không vẽ `Border` giữa 2 vạch dừng trong kịch bản vạch dừng kép (`3.1.7 (5)`).
-- **`Roadedge` & `Stopline` & `Roadmarker`:** Mọi góc ngã rẽ đều phải vẽ `Roadedge` (ngược chiều thì ngắt hở `≤ 40 cm` theo `3.1.6 (10)`); `Stopline` chỉ gán cho xe cơ giới; `Mặt nút giao` bắt đầu sát ngay sau `Stopline` (không gồm `Stopline`, tránh mảng xám lớn thiếu point cloud theo `3.1.8 (7)`), không vẽ `Mặt nút giao` khi nút giao cấm rẽ trái/phải (`3.13 (2)`) hoặc ngã rẽ nhỏ Ego đi thẳng thiếu point cloud nhánh (`3.10.4 (2)`).
+- **`Roadedge` & `Stopline` & `Roadmarker`:** Mọi góc ngã rẽ đều phải vẽ `Roadedge` (ngược chiều thì ngắt hở `≤ 40 cm` theo `3.1.6 (10)`); `Stopline` chỉ gán cho xe cơ giới (với vạch dừng kép `3.1.7 (5)`); `Mặt nút giao` bắt đầu sát ngay sau `Stopline` (không gồm `Stopline`, tránh mảng xám lớn thiếu point cloud theo `3.1.8 (6)`), không vẽ `Mặt nút giao` khi nút giao cấm rẽ trái/phải (`3.13 (2)`) hoặc ngã rẽ nhỏ Ego đi thẳng thiếu point cloud nhánh (`3.10.4 (2)`).
 
 ## Tình huống 12 — Vạch dừng, ký hiệu xe đạp rồi đến vạch ngựa vằn (không có vạch dừng thứ 2)
 
@@ -76,7 +76,7 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
 - **Quy tắc (`2.1.2`, `3.4`, `3.7 V1.2`, ảnh: `assets/haiwai-v1.2/qa_13_parking_border_paris.png`):**
   - `Border` ranh giới dãy đỗ chỉ vẽ khi có sơn dọc thực tế (nối qua khoảng hở `H < 10 m`); không vẽ `Border` ảo khi không có sơn.
   - `Lane` luôn đặt chính giữa phần mặt đường lưu thông còn lại (**không tính diện tích xe đỗ**), kể cả khi chỗ đỗ không có vạch (căn từ mép ngoài bánh/thân xe đỗ, giữ thẳng đều theo dãy xe; hết dãy đỗ tách `1 → nhiều` nếu tổng lòng đường `≥ 6 m`).
-  - **Thuộc tính `Lane` (tránh nhầm lỗi dịch):** Tuyệt đối không chọn `Làn đường khu vực không dây` (`无线区域车道` — chỉ dùng cho nối giao cắt `N biến M`, `N, M ≥ 2`). Đo bề rộng lưu thông còn lại $W$: `2.5–3.5 m` chọn **`Làn thông thường`** (`普通车道`); `W > 3.5 m` không vạch chia làn chọn **`Làn siêu rộng không vạch / không dây (nước ngoài)`** (`海外无线超宽车道`).
+  - **Thuộc tính `Lane` (cập nhật `V1.5` — tránh nhầm lỗi dịch):** `Làn đường khu vực không dây` (`无线区域车道`) dùng cho nối giao cắt **`N → M`**, **`1 → N` và `N → 1`** trong vùng không vạch (`V1.5 Mục 3.1.4 (10)`). Đo **tổng bề rộng phía có chỗ đỗ `W_total`** (`V1.5 Mục 3.7`): **`W_total < 6 m`** chọn **`Làn thường`** (`普通车道`); **`W_total ≥ 6 m`** không vạch chia làn chọn **`Làn siêu rộng không vạch (nước ngoài)`** (`海外无线超宽车道`). *(Nếu đỗ xe cả hai bên khiến phần giữa `< 2.5 m` nhưng xe vẫn đi qua được thì vẫn vẽ `Border` hai bên và `Lane` theo chiều thực tế — `Case V1.5`.)*
 
 ## Tình huống 14 — Roadedge tạo cung tròn tại góc ngã rẽ hoặc mũi đảo phân cách
 
@@ -88,13 +88,13 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
 
 ## Tình huống 16 — Khu chờ xe đạp trên làn ô tô, làn xe đạp tách riêng có 2 vạch dừng và dải caro qua giao lộ
 
-- **Stopline & Khu chờ (`3.1.7 (5)`, `3.1.8 (2, 4)`, `SOP 3.9.2`, cập nhật `2026-12-14`, ảnh: `assets/haiwai-v1.2/qa_16_bike_track_camera.jpg`, `assets/haiwai-v1.2/qa_16_bike_track_bev_checkerboard.jpg`, sơ đồ: `assets/diagrams-vi/qa-bike-track-zebra-checkerboard.svg`):** Chỉ gán `Stopline` ngang 3 làn ô tô (dừng ở mép dải bê tông, bỏ cả 2 vạch dừng bên làn xe đạp tách riêng). Dải có 2 hình xe đạp giữa `Stopline` ô tô và `Zebra` gán đa giác `Khu chờ xe phi cơ giới` (`Lane` ô tô dừng tại `Stopline`; không vẽ `Border` và không vẽ khung `Biển/ký hiệu xe đạp` trong khu chờ); 2 hình xe đạp bên làn tách riêng gán khung chữ nhật `Biển/ký hiệu xe đạp` và bỏ mũi tên hướng đi trong làn phi cơ giới. `Zebra` vẽ đa giác ngược kim đồng hồ có cạnh `0 → 1` song song hướng làn; `Mặt nút giao` bắt đầu sát sau `Stopline` trùm cả Khu chờ, `Zebra` và dải caro.
-- **Làn tách riêng, Dải bê tông & Dải caro (`3.1.4 (12, 16)`, `3.1.5 (18)`, `3.1.6 (2, 11)`):** Hai nửa làn xe đạp 2 chiều gán 2 `Lane` phi cơ giới ngược chiều + `Border` đứt 2 chiều ở giữa (không nối topo với cơ giới); `Roadedge` ôm mũi chữ U dải bê tông thành 1 đường liền (đầu nối đuôi cùng chiều `↑ → ↓`). Tại dải caro bàn cờ (`damier`) qua miệng ngã rẽ: không gán `Lane`, không gán `Roadmarker`; 2 biên dọc caro dùng `Vạch dẫn hướng xe phi cơ giới - nét đứt` hoặc bỏ qua tùy xác nhận QA.
+- **Stopline & Khu chờ (`3.1.7 (1, 3, 5)`, `3.1.8 (2, 3)`, `SOP 3.9.2`, cập nhật `2026-12-14`, ảnh: `assets/haiwai-v1.2/qa_16_bike_track_camera.jpg`, `assets/haiwai-v1.2/qa_16_bike_track_bev_checkerboard.jpg`, sơ đồ: `assets/diagrams-vi/qa-bike-track-zebra-checkerboard.svg`):** Trong kịch bản vạch dừng kép (`3.1.7 (5)` — xếp trước–sau) chỉ gán `Stopline` xe cơ giới; ở đây làn xe đạp tách cứng có 2 vạch dừng riêng bên trong nên kéo `Stopline` ngang 3 làn ô tô (dừng ở mép dải bê tông, bỏ cả 2 vạch dừng bên làn xe đạp). Dải có 2 hình xe đạp giữa `Stopline` ô tô và `Zebra` gán đa giác `Khu chờ xe phi cơ giới` (`Lane` ô tô dừng tại `Stopline`; không vẽ `Border` và không vẽ khung `Biển/ký hiệu xe đạp` trong khu chờ); 2 hình xe đạp bên làn tách riêng gán khung chữ nhật `Biển/ký hiệu xe đạp` và bỏ mũi tên hướng đi trong làn phi cơ giới. `Zebra` vẽ đa giác ngược kim đồng hồ có cạnh `0 → 1` song song hướng làn; `Mặt nút giao` bắt đầu sát sau `Stopline` trùm cả Khu chờ, `Zebra` và dải caro.
+- **Làn tách riêng, Dải bê tông & Dải caro (`3.1.4 (12, 16)`, `3.1.5 (18)`, `3.1.6 (2, 11)`, `Case V1.5`):** Theo `海外案例补充` (`双向的非机动车道`), làn xe đạp 2 chiều có vạch đứt ở giữa và 2 mũi tên ngược chiều hai bên vẽ **1 `Lane` phi cơ giới `Hai chiều` ở giữa** + `Border` đứt 2 chiều (chỉ tách 2 dây `Một chiều` khi QA lô task yêu cầu riêng; không nối topo với cơ giới); `Roadedge` ôm mũi chữ U dải bê tông thành 1 đường liền (đầu nối đuôi cùng chiều `↑ → ↓`). Tại dải caro bàn cờ (`damier`) qua miệng ngã rẽ: **không gán `Lane`, không gán `Roadmarker`** (`棋盘格样式` — `不需要标注`); 2 biên dọc caro dùng `Vạch dẫn hướng xe phi cơ giới - nét đứt` hoặc bỏ qua tùy xác nhận QA.
 
 ## Tình huống 17 — Quy tắc có vẽ và không vẽ tại làn xe phi cơ giới và khu chờ (Cập nhật 2026-12-14)
 
 - **Cập nhật QA (`2026-12-14` & `V1.4 Mục 3.1.8 (1)`):** (1) **Không** vẽ khung `Biển/ký hiệu xe đạp` bên trong `Khu chờ xe phi cơ giới` (chỉ vẽ đa giác khu chờ); (2) **Không cần vẽ** ký hiệu hướng đi (mũi tên chỉ hướng) nằm bên trong làn xe phi cơ giới *(đã chính thức quy định trong `V1.4 Mục 3.1.8 (1)`: chỉ gán mũi tên xe cơ giới)*.
-- **Tổng hợp đối tượng ở làn phi cơ giới trong `Goodpolygon`:** Có vẽ `Lane` phi cơ giới (miễn `≥ 2.5 m`, cấm nối cơ giới, bỏ qua đoạn đi ngang nút giao/caro); có vẽ `Border` chia chiều thực tế và `Vạch dẫn hướng xe phi cơ giới` qua nút giao (`3.1.5 (18)`); bỏ `Stopline` xe phi cơ giới (`3.1.7 (5)`); vẽ `Roadedge` ngoài cùng và ôm chữ U mũi dải bê tông (`3.1.6 (2, 8)` — mặt sau dải bê tông bị khuất 1 phần vẫn suy đoán bù nếu thẳng đều và nhìn rõ bề rộng trên BEV/2D; nếu loại trừ khỏi `Goodpolygon` theo `3.1.1 (2)` thì bỏ toàn bộ phần tử bên làn phi cơ giới).
+- **Tổng hợp đối tượng ở làn phi cơ giới trong `Goodpolygon`:** Có vẽ `Lane` phi cơ giới (miễn `≥ 2.5 m`, cấm nối cơ giới, bỏ qua đoạn đi ngang nút giao/caro); có vẽ `Border` chia chiều thực tế và `Vạch dẫn hướng xe phi cơ giới` qua nút giao (`3.1.5 (18)`); với `Stopline`, **chỉ bỏ vạch dừng xe phi cơ giới thứ 2 trong kịch bản vạch dừng kép (`3.1.7 (5)`)**, còn vạch dừng đơn liền mạch qua làn xe đạp vẽ theo sơn thực tế (`3.1.7 (1, 3)`); vẽ `Roadedge` ngoài cùng và ôm chữ U mũi dải bê tông (`3.1.6 (2, 8)` — mặt sau dải bê tông bị khuất 1 phần vẫn suy đoán bù nếu thẳng đều và nhìn rõ bề rộng trên BEV/2D; nếu loại trừ khỏi `Goodpolygon` theo `3.1.1 (2)` thì bỏ toàn bộ phần tử bên làn phi cơ giới).
 
 ## Tình huống 18 — Ký hiệu 2 dấu mũi tên chevron trỏ tới hình xe đạp ở giao lộ
 
@@ -102,17 +102,17 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md`.
 
 ## Tình huống 19 — Làn xe phi cơ giới tách cứng ngoài dải bê tông có mặt sau bị khuất
 
-- **Quy tắc (`3.1.1 (2)`, `3.1.2 (2)`, `3.1.4 (3, 7)`, `3.1.6 (2, 7, 8, 10)`, ảnh: `assets/haiwai-v1.2/qa_19_separated_bike_occluded_roadedge.jpg`):** Nếu dải xe đạp bị mờ (`< 50 m`) hoặc loại trừ khỏi `Goodpolygon` → chỉ vẽ `Roadedge` mép trong phía ô tô (`10→13`). Nếu rõ (`≥ 50 m`) và nằm trong `Goodpolygon` → vẽ đủ: `Roadedge` ngoài cùng bám chân rào/bó vỉa (`↑`); `Roadedge` dải bê tông ôm **chữ U liền nét** (`↑ 10→13` vòng mũi cột chắn xuống `↓` bên làn xe đạp — **suy đoán bù** mặt sau bị khuất nếu thẳng đều và rõ bề rộng theo `3.1.6 (8)`); `Border` đứt 2 chiều ở giữa; `2` `Lane` phi cơ giới ngược chiều dừng trước dải caro (cấm nối cơ giới).
+- **Quy tắc (`3.1.1 (2)`, `3.1.2 (2)`, `3.1.4 (3, 7)`, `3.1.6 (2, 7, 8, 10)`, `Case V1.5`, ảnh: `assets/haiwai-v1.2/qa_19_separated_bike_occluded_roadedge.jpg`):** Nếu dải xe đạp bị mờ (`< 50 m`) hoặc loại trừ khỏi `Goodpolygon` → chỉ vẽ `Roadedge` mép trong phía ô tô (`10→13`). Nếu rõ (`≥ 50 m`) và nằm trong `Goodpolygon` → vẽ đủ: `Roadedge` ngoài cùng bám chân rào/bó vỉa (`↑`); `Roadedge` dải bê tông ôm **chữ U liền nét** (`↑ 10→13` vòng mũi cột chắn xuống `↓` bên làn xe đạp — **suy đoán bù** mặt sau bị khuất nếu thẳng đều và rõ bề rộng theo `3.1.6 (8)`); `Border` đứt 2 chiều ở giữa; `Lane` phi cơ giới miễn ngưỡng `≥ 2.5 m`, cấm nối cơ giới, dừng trước dải caro (`海外案例补充`: 1 dây `Hai chiều` ở giữa nếu có vạch đứt + 2 mũi tên ngược chiều, chỉ tách 2 dây `Một chiều` khi QA lô task yêu cầu riêng).
 
 ## Tình huống 20 — Hàng ô vuông trắng T'2 sau Zebra ở nhánh 1 chiều gầm cầu và Mặt nút giao chữ T
 
 - **Hàng ô vuông trắng sau `Zebra` (`2.4.2`, `3.1.5 (18)`, ảnh: `assets/haiwai-v1.2/qa_20_t2_squares_closeup.jpg`, `qa_20_overpass_branch_tjunction.jpg`):** Nhánh 1 chiều gầm cầu đi ra không có lối xe đạp nối hai bên vỉa hè → hàng ô vuông trắng `T'2` gán **`Stopline` — `Vạch dừng nước ngoài`** (`海外停止线`, đổi sang `Vạch giảm tốc nhường đường` nếu có tam giác ngược); `Lane` nhánh đi ra kéo xuyên qua `Zebra` và dừng tại `Stopline` này; `Zebra` nằm ngoài `Mặt nút giao`. *(Chỉ gán `Border` `Vạch dẫn hướng xe phi cơ giới - nét đứt` khi hàng ô vuông tạo hành lang xe đạp nối giữa hai bên vỉa hè.)*
-- **Phân loại nút giao (`2.5.2`, `3.13`):** Đường chính 2 làn cùng chiều + nhánh 1 chiều chỉ nhập thuận dòng (`Link` không cắt ngang), dù đường chính không có `Stopline` phía trước vẫn là **`Mặt nút giao chữ T`** (`丁字路口面`).
+- **Phân loại nút giao (`2.5.2`, `3.13`):** Đường chính 2 làn cùng chiều + nhánh 1 chiều chỉ nhập thuận dòng (`Link` không cắt ngang), dù đường chính không có `Stopline` phía trước vẫn là **`Mặt nút giao chữ T`** (`丁字路口面`). Theo `V1.4 Mục 3.13 (5.1.2)`, làn đường chính đủ cả 2 biên trái/phải thì vẽ `Lane` xuyên qua liên tục, không ngắt đoạn.
 
 ## Tình huống 21 — Zebra và vạch dừng kéo sang làn xe đạp bên phải với Khu chờ giữa Zebra và Stopline
 
-- **Quy tắc (`2.4.2`, `3.1.4 (11)`, `3.1.7 (3, 5)`, `3.1.8 (4, 7b)`, cập nhật `2026-12-14`, ảnh: `assets/haiwai-v1.2/qa_21_zebra_waitzone_stopline_bev.jpg`, sơ đồ: `assets/diagrams-vi/qa-zebra-waitzone-stopline-bike.svg`):**
+- **Quy tắc (`2.4.2`, `3.1.4 (11)`, `3.1.7 (1, 3, 5)`, `3.1.8 (3, 6.2)`, `Case V1.5`, cập nhật `2026-12-14`, ảnh: `assets/haiwai-v1.2/qa_21_zebra_waitzone_stopline_bev.jpg`, sơ đồ: `assets/diagrams-vi/qa-zebra-waitzone-stopline-bike.svg`):**
   - **`1. Zebra`:** Bao trọn qua **cả 3 làn ô tô lẫn làn xe đạp bên phải** (ngược kim đồng hồ, cạnh `0 → 1` song song làn).
   - **`2. Khu chờ xe phi cơ giới`:** **CHỈ ngang 3 làn ô tô** (dừng trước làn xe đạp bên phải), **KHÔNG vẽ khung `Biển/ký hiệu xe đạp` bên trong**.
-  - **`3. Stopline` (`Vạch dừng nước ngoài`):** Dù sơn đứt kéo sang làn xe đạp, dây vector `Stopline` chỉ kéo ngang **3 làn ô tô** (trừ khi QA lô task yêu cầu kéo hết vệt sơn).
-  - **`Lane`, `Border` & `Mặt nút giao`:** `Border` chia làn ô tô dừng trước `1`; 3 `Lane` ô tô xuyên qua `1` & `2` dừng tại `3`; `Mặt nút giao` bắt đầu sát sau `3` (không trùm `2` & `1`); hình xe đạp nằm riêng trên làn xe đạp bên phải (ngoài vùng `2`) vẫn vẽ khung `Biển/ký hiệu xe đạp`; dải caro bỏ `Lane`/`Roadmarker`.
+  - **`3. Stopline` (`Vạch dừng nước ngoài`):** Mục `3.1.7 (5)` chỉ cấm vạch dừng xe phi cơ giới thứ 2 trong kịch bản **vạch dừng kép xếp trước–sau**; không có điều khoản cấm kéo 1 vạch dừng đơn liền mạch sang làn xe đạp liền kề → nếu vệt sơn đứt chạy thẳng hàng sang làn xe đạp phải (không dải ngăn cứng), kéo thẳng **`1` dây `Stopline` 2 điểm hết vệt sơn thực tế** (`3.1.7 (1, 3)`) *(chỉ ngắt trước làn xe đạp nếu QA lô task chốt riêng)*.
+  - **`Lane`, `Border` & `Mặt nút giao`:** `Border` chia làn ô tô dừng trước `1`; 3 `Lane` ô tô xuyên qua `1` & `2` dừng tại `3`; `Mặt nút giao` bắt đầu sát sau `3` (không trùm `2` & `1`); hình xe đạp nằm riêng trên làn xe đạp bên phải (ngoài vùng `2`) vẫn vẽ khung `Biển/ký hiệu xe đạp`; dải caro bỏ `Lane`/`Roadmarker` (`海外案例补充`).

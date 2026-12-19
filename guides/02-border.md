@@ -1,6 +1,6 @@
-# 02. Sổ tay gán nhãn `Border` — Vạch làn đường (V1.4)
+# 02. Sổ tay gán nhãn `Border` — Vạch làn đường (V1.5)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Border` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.2`, `3.1.5`, `3.4`, `3.5`, `3.7`, `3.10.3`, `3.11.1`, `3.12`, `3.13`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Border` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.2`, `3.1.5`, `3.4`, `3.5`, `3.7`, `3.10.3`, `3.11.1`, `3.12`, `3.13`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -116,9 +116,16 @@
 
   ![Làn xe máy Brazil tách riêng Border xanh dương và trắng](../assets/diagrams-vi/border-brazil-moto-lane.png)
 
-- **Các ví dụ đặc biệt (`Mục 4`):**
+- **Các ví dụ đặc biệt (`Mục 4` & `海外案例补充 V1.0–V1.5`):**
   - Có tấm phản quang thấp gắn trên vạch làn → **chỉ gán `Border`**.
   - Ô dừng xe buýt trên đường → gán `Border` theo thuộc tính vạch trước/sau ô xe buýt, **bỏ qua vạch ô đỗ xe buýt**.
+  - **Vạch giảm tốc dọc nước ngoài:** hàng ký hiệu tam giác cách đều ngoài vạch nét đứt → gán **`Vạch giảm tốc dọc`**.
+  - **Vạch đổi nhiều màu:** ngắt đoạn tại từng điểm đổi màu, gán đúng màu thực tế.
+  - **Vạch cũ bị mòn (`磨损的旧线`):** vẫn gán thuộc tính **`Vạch cũ / vạch bỏ qua`**.
+  - **Vạch liền kép đứt đoạn kiểu Úc (`双实线断开`):** dừng đúng tại chỗ đứt, **không** nối qua khoảng hở.
+  - **Đường 2 chiều `< 6 m`:** hướng điểm `Border` đi **theo hướng quỹ đạo xe thu thập**.
+  - **Vạch liền bị gạch chéo (`×`) do thi công:** bỏ dấu `×`, vẽ đường liền là **`Vạch cũ`**.
+  - **Đảo dẫn hướng viền kép & vạch ngang gần nút giao:** vẽ `Border` cho cả hai đường viền (ngắt khi đổi đơn ↔ kép); **không vẽ** vạch vuông góc hướng đường bên trong đảo dẫn hướng gần nút giao.
 
 ---
 

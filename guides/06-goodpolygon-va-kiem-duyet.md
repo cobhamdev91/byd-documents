@@ -1,6 +1,6 @@
-# 06. Phạm vi hợp lệ, `Goodpolygon` & Kiểm duyệt (QC)
+# 06. Phạm vi hợp lệ, `Goodpolygon` & Kiểm duyệt (QC — V1.5)
 
-> **Nguồn:** Tổng hợp từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 1`, `3.1.1`, `3.1.2`, `3.1.3`), [`haiwai-v1.2/sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 2.3.1`, `3.1`, `3.2`, `3.10`).
+> **Nguồn:** Tổng hợp từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 1`, `3.1.1`, `3.1.2`, `3.1.3`), [`haiwai-v1.2/sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) (`Mục 2.3.1`, `3.1`, `3.2`, `3.10`).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt & Thao tác Web](00-phim-tat-va-thao-tac-web.md)
 
 ---
@@ -18,7 +18,8 @@ Trước khi bắt tay vào vẽ, **bắt buộc** kiểm tra xem task có rơi 
 | 5 | **Vạch làn không rõ ràng (`车道线不清晰`)** | Không thể nhận diện đặc trưng các vạch làn then chốt *(chưa chắc chắn thì phản hồi trao đổi trước)*. |
 | 6 | **Thiếu đám mây điểm nghiêm trọng (`点云缺失严重`)** | Tỷ lệ thiếu hụt đám mây điểm tại vùng lõi **vượt quá `30%`**. |
 | 7 | **Xe thu thập đi ngược chiều (`采集车逆行`)** | Hướng di chuyển của xe thu thập ngược với chiều lưu thông quy định của đường. |
-| 8 | **Vấn đề chất lượng nghiêm trọng khác** | Các lỗi đã được thẩm định kỹ thuật xác nhận. |
+| 8 | **Xe thu thập vi phạm luật giao thông (`采集车违规行驶`, `Case V1.5`)** | Ví dụ mặt đường chỉ cho phép rẽ phải nhưng xe thu thập rẽ trái → **Task không hợp lệ (`任务无效`)**. |
+| 9 | **Vấn đề chất lượng nghiêm trọng khác** | Các lỗi đã được thẩm định kỹ thuật xác nhận. |
 
 ---
 
@@ -48,7 +49,8 @@ Chỉ gán nhãn đối tượng nằm **đồng thời** trong cả 2 vùng sau
 
 ### 2.3 Chọn vị trí bắt đầu gán nhãn & Bảng lõi 6 lớp đối tượng (`Mục 3.1.3`, `V1.3`)
 
-- **Chọn vị trí bắt đầu / kết thúc (`3.1.3 (1)`):** Vì đám mây điểm tại đầu bắt đầu và đầu kết thúc quỹ đạo thường không đầy đủ, được phép **bỏ qua phần rìa thiếu dữ liệu** và chọn vị trí bắt đầu gán nhãn có yếu tố đầy đủ, bằng phẳng nhất. Khi đó hai cạnh đầu–cuối của `Goodpolygon` về cơ bản **vuông góc với hướng lưu thông của đường**.
+- **Chọn vị trí bắt đầu / kết thúc (`3.1.3 (1)`, `V1.3`):** Vì đám mây điểm tại đầu bắt đầu và đầu kết thúc quỹ đạo thường không đầy đủ, được phép **bỏ qua phần rìa thiếu dữ liệu** và chọn vị trí bắt đầu gán nhãn có yếu tố đầy đủ, bằng phẳng nhất. Khi đó hai cạnh đầu–cuối của `Goodpolygon` về cơ bản **vuông góc với hướng lưu thông của đường**.
+- **Loại trừ bổ sung theo `海外案例补充` (`Case V1.5`):** **Không gán nhãn và loại trừ bằng `Goodpolygon`** đối với: (1) làn đối diện tổng thể mờ không rõ (`对向整体模糊`); (2) vùng mép đường đứt đoạn nghiêm trọng khó suy đoán bù (`断续严重`); (3) vùng bản đồ nền bị méo/vặn xoắn (`点云底图扭曲`).
 - **6 lớp đối tượng lõi (`3.1.3 (2)` — khôi phục từ Feishu Sheet V1.4):**
   - `Border` (`Polyline`): hướng vẽ, chính xác, snap, cao độ, ngắt đoạn; thuộc tính `direction`, `type`, `color`, `width`.
   - `Roadedge` (`Polyline`): hướng vẽ, chính xác, snap, cao độ, ngắt đoạn; thuộc tính `type`.

@@ -102,12 +102,15 @@
   - **Đường chính–phụ tách bằng khu dẫn hướng (`Mục 4`):** Phạm vi Mặt nút giao chữ T có thể lấy **khu vực dẫn hướng làm biên**.
 - **Khu vực dẫn hướng trong vòng xuyến (`3.5.4a`) & trạm thu phí (`3.6.5`):** Bắt buộc gán trung thực; `Lane` tuyệt đối không được vẽ đè lên khu vực dẫn hướng.
 - **Làn xe máy Brazil (`3.15`, `V1.1`):** **Không** gán các ký hiệu khác nằm bên trong làn xe máy này.
-- **Case bổ sung đặc biệt (`海外案例补充 V1.4–V1.5`, `2026-12-17`):**
-  - **Khu cấm dừng hình tròn gạch chéo giữa ngã tư:** Vẽ đa giác tròn bám viền ngoài (CCW), gán **`Khu vực cấm dừng đỗ` (`禁停区`)**.
-  - **Đảo dẫn hướng viền kép:** Đa giác bọc **mép trong**, đồng thời vẽ `Border` cho cả 2 mép biên.
-  - **Ký hiệu người đi bộ / xe đạp có khung tam giác bao ngoài:** Chỉ vẽ khung chữ nhật sát hình người/xe đạp, **bỏ qua khung tam giác ngoài**.
+- **Case bổ sung đặc biệt (`海外案例补充 V1.0–V1.5`, `2026-12-17`):**
+  - **Vạch ngựa vằn cắt ngang 2 chiều (`横穿上下行的斑马线`):** Có 2 kết cấu/phân tách rõ ràng → vẽ **2 đa giác**; không có phân tách rõ → vẽ **1 đa giác**.
+  - **Mũi tên nhập làn trái/phải (`向左合流/向右合流`):** Hướng khung chữ nhật **theo hướng lưu thông của làn**, **không** xoay nghiêng theo thân mũi tên chéo.
+  - **KHÔNG cần gán nhãn (`不需要标注`):** Dải ô bàn cờ/caro (`棋盘格样式`); vạch chéo xanh dày ven lề; mũi tên xung đột hướng; mũi tên thi công bị gạch chéo (`×`, bỏ cả `×` lẫn mũi tên); mũi tên dọc/ngang cạnh/dưới ký hiệu xe đạp.
+  - **Phân biệt `Khu vực cấm dừng đỗ` (`禁停区`) vs `nước ngoài` (`海外禁停区`):** Hình `X` / lưới mắt võng / **hình tròn gạch chéo giữa ngã tư** (đa giác tròn viền ngoài CCW) / kiểu Úc → **`禁停区`**; đường zíc-zắc ven lề → **`海外禁停区`**.
+  - **Vạch liền nối vùng sơn trắng tại tách/nhập làn & Đảo dẫn hướng viền kép:** Kéo dài `Border` nét liền + gán vùng trắng là `Vùng đảo dẫn hướng`; với viền kép, đa giác bọc **mép trong** và vẽ `Border` cho cả 2 mép.
+  - **Ký hiệu người đi bộ / xe đạp có khung tam giác bao ngoài:** Với **2 hình người trong khung tam giác**, gộp vẽ **1 khung chữ nhật** cho cả 2 hình người; với **xe đạp**, vẽ khung sát hình xe đạp — đều **bỏ khung tam giác ngoài**.
   - **Nút giao chữ nhất (`一字`) cấm rẽ** *(kể cả lối chỉ dẫn vào tòa nhà)* → **không vẽ Mặt nút giao**, nối thẳng `Lane`.
-  - **Ngã ba 3 nhánh đều một chiều (`三叉路口`)** không khớp cấu trúc chữ T → gán **`Mặt nút giao thường`**; **nút giao siêu lớn** → vẽ **1 Mặt nút giao bao trọn**.
+  - **Ngã ba 3 nhánh đều một chiều (`三叉路口`)** không khớp cấu trúc chữ T → gán **`Mặt nút giao thường`**; **nút giao đặc biệt nước ngoài** (giao cắt luồng + vạch dừng dạng đặc biệt) → **`Mặt nút giao đặc biệt nước ngoài`**; **nút giao siêu lớn** → vẽ **1 Mặt nút giao bao trọn**.
 
 ![Sơ đồ bổ sung Case V1.5: Khu cấm dừng tròn, Đảo viền kép, Ngã ba 1 chiều & Vòng xuyến siêu lớn](../assets/diagrams-vi/v15-special-cases-markers-junctions.svg)
 

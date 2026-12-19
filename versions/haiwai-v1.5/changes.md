@@ -28,22 +28,58 @@
 
 ---
 
-## 2. Mục bổ sung mới từ `海外案例补充` (`V1.4` `12-10` & `V1.5` `12-17`)
+## 2. Mục bổ sung mới từ `海外案例补充` (`V1.0–V1.5`, cập nhật `2026-12-17`)
 
-### 2.1 Ký hiệu mặt đường đặc biệt (`地面标识 — 不太常规的`)
-1. **Khu cấm dừng hình tròn giữa ngã tư:** Vòng tròn có gạch chéo bên trong đặt tại trung tâm giao lộ → vẽ **đa giác hình tròn bám dọc viền ngoài** (ngược kim đồng hồ), gán **`Khu vực cấm dừng đỗ` (`禁停区`)**.
-2. **Đảo dẫn hướng viền kép (hai mép vạch song song):** Đa giác `Vùng đảo dẫn hướng` bọc theo **mép trong**, đồng thời vẽ **`Border`** cho cả hai đường viền biên.
-3. **Ký hiệu người đi bộ / xe đạp có khung tam giác bao ngoài:** Chỉ vẽ khung chữ nhật sát hình người / xe đạp, **bỏ qua khung tam giác ngoài**.
-4. **Mũi tên / vạch thi công bị gạch chéo (`×`):** Xử lý đúng theo hiện trạng bỏ qua/thi công, không gán nhầm như mũi tên hoạt động bình thường.
-5. **Ký hiệu đặc thù Úc & nước ngoài:** Gồm vạch ngựa vằn kiểu Úc, khu cấm dừng kiểu Úc và khu cấm dừng zíc-zắc ven lề nước ngoài.
+### 2.1 Phạm vi & Tính hợp lệ (`标注范围` / `任务有效性`)
+1. **Xe thu thập vi phạm luật giao thông (`采集车违规行驶`):** Ví dụ mặt đường chỉ cho rẽ phải nhưng xe thu thập rẽ trái → **Task không hợp lệ (`任务无效`)**.
+2. **Loại trừ bằng `Goodpolygon`:** (a) vị trí đầu/cuối thiếu point cloud không đầy đủ → cắt gọn cho vuông vắn; (b) **làn đối diện tổng thể mờ không rõ** (`对向整体模糊`) → chỉ gán chiều có quỹ đạo; (c) **mép đường bị đứt đoạn nghiêm trọng khó suy đoán bù** (`断续严重`) → bỏ phần mờ, loại trừ bằng `Goodpolygon`; (d) **vùng bản đồ nền bị méo/vặn xoắn** (`点云底图扭曲`) → không gán, loại trừ bằng `Goodpolygon`.
 
-### 2.2 Nút giao (`路口`)
-1. **Nút giao chữ nhất (`一字`) cấm rẽ trái/phải:** Dù có đèn giao thông / vạch dừng, nếu cấm rẽ hai bên *(kể cả trường hợp chỗ mở chỉ dẫn vào tòa nhà/khuôn viên, không phải đường công cộng)* → **KHÔNG vẽ Mặt nút giao**, nối thẳng đường tâm `Lane`.
-2. **Phân biệt Ngã ba 3 nhánh (`三叉路口`) vs Ngã ba chữ T (`丁字路口`):** Khi cả 3 nhánh đều là đường một chiều và hướng dòng không khớp cấu trúc nhập/tách thuận dòng của chữ T → gán **`Mặt nút giao thường` (`普通路口`)** *(không gán chữ T)*.
-3. **Nút giao siêu lớn nước ngoài (`海外超大路口`):** Vẽ **một `Mặt nút giao` duy nhất** bao trọn toàn bộ phạm vi nút giao lớn.
+### 2.2 Vạch làn đường (`Border`)
+1. **Vạch giảm tốc dọc đặc thù nước ngoài (`海外特有的纵向减速线`):** Ký hiệu tam giác cách đều nằm phía ngoài vạch nét đứt → gán **`Vạch giảm tốc dọc`** (`纵向减速线`).
+2. **Vạch làn đổi nhiều màu (`颜色变化较多的车道线`):** Ngắt đoạn tại mỗi điểm đổi màu, gán đúng màu thực tế.
+3. **Vạch cũ bị mòn (`磨损的旧线`):** Vẫn gán bình thường thuộc tính **`Vạch cũ / vạch bỏ qua`** (`旧线`).
+4. **Vạch liền kép đứt đoạn kiểu Úc (`海外双实线案例`):** Hai vạch liền giữa đường ngược chiều bị ngắt → vẽ dừng ở đúng chỗ đứt, **KHÔNG** nối qua khoảng hở.
+5. **Đường 2 chiều `< 6 m`:** Thứ tự điểm khi vẽ `Border` **đi theo hướng quỹ đạo xe thu thập**.
+6. **Vạch bị gạch chéo (`×`) do thi công:** **KHÔNG** vẽ dấu `×`; vẽ đường liền theo thực tế với thuộc tính **`Vạch cũ`** (`旧线`).
+7. **Đảo dẫn hướng viền kép & vạch ngang trong đảo dẫn hướng gần nút giao:** Vẽ `Border` cho **cả hai đường viền** (ngắt tại điểm đổi đơn ↔ kép); **không vẽ** vạch nằm vuông góc với hướng đường bên trong đảo dẫn hướng gần nút giao (`导流面与道路方向垂直的线不制作`).
 
-### 2.3 Vòng xuyến siêu lớn không vạch (`超大环岛 — 法国凯旋门`)
-- Trường hợp vòng xuyến cực rộng kiểu **Khải Hoàn Môn (Pháp)** hoàn toàn **không có vạch kẻ làn** bên trong vòng xuyến → **KHÔNG vẽ đường tâm `Lane`** bên trong vòng xuyến *(phân biệt rõ, **không** áp dụng quy tắc `Làn siêu rộng không vạch` Mục `3.7` cho lòng vòng xuyến)*.
+### 2.3 Mép đường (`Roadedge`)
+1. **Dải phân cách gần nút giao có cao độ thay đổi ở đoạn giữa:** Gán liền thành **1 dây** loại **`Mép đường có thay đổi cao độ`** (`Height-varying curb`).
+2. **Vật cản/lan can/bó vỉa không di dời liên tiếp sát trong mép phải:** Vẽ dọc theo mép trong dải cách ly vật lý, nối thẳng đoạn giữa.
+3. **Dốc xi măng ven lề (`水泥斜坡`):** Vẽ dọc theo **ranh giới giao nhau giữa chân dốc và mặt đường**.
+4. **Mép đường không cao độ ở góc cua nút giao (`路口转弯处无高度的路沿`) — Ngưỡng `≥ 3` cột cảnh báo (`警示柱`):**
+   - Có **`≥ 3` cột cảnh báo** gần đó → **`Mép đường có thay đổi cao độ`** (`Height-varying curb`).
+   - Có **`< 3` cột cảnh báo** hoặc **không có cột cảnh báo** → **`Mép đường phẳng`** (`Flat_curb`).
+5. **Dải dừng khẩn cấp trên cao tốc (`高速紧急停靠带`):**
+   - *Có cách ly vật lý:* có thể bỏ qua phần mở rộng vịnh dừng, vẽ `Roadedge` theo đường trước khi mở rộng (đoạn phẳng → `Flat_curb`, đoạn có cao độ/lan can → `Height-varying curb`).
+   - *Không có cách ly vật lý (chỉ vạch kẻ):* vẽ `Border` và `Roadedge` bám theo biên ngoài đã mở rộng, nhưng **không** tạo kết nối `Lane` đi vào vùng dừng khẩn cấp.
+
+### 2.4 Đường tâm làn (`Lane`)
+1. **Trùng nhiều ký hiệu loại làn trên cùng 1 làn:**
+   - **Xe buýt + Phi cơ giới** cùng xuất hiện → gán **`Làn dành riêng cho xe buýt`** (`公交专用车道`).
+   - **Làn thường + Làn chuyên dụng** cùng xuất hiện → ưu tiên gán **`Làn thường`** (`普通车道`).
+2. **Khu vực dừng khẩn cấp (`紧急停靠带`):** **Không** vẽ `Lane` bên trong (vẫn vẽ `Border` và `Roadedge` bình thường).
+3. **Đỗ xe hai bên đường khiến phần chạy xe ở giữa `< 2.5 m` (vd `~2.2 m`):** Nếu thực tế xe vẫn lưu thông được → vẽ `Border` biên chỗ đỗ hai bên và vẽ `Lane` theo chiều lưu thông thực tế (`Một chiều` / `Hai chiều`).
+4. **Làn xe phi cơ giới 2 chiều có vạch đứt ở giữa (`双向的非机动车道`):** Có vạch đứt giữa và 2 mũi tên ngược chiều hai bên → vẽ **1 dây `Lane` ở chính giữa**, loại **`Làn xe phi cơ giới`**, hướng **`Hai chiều`**; vạch đứt ở giữa vẫn vẽ `Border` bình thường.
+
+### 2.5 Vạch dừng (`Stopline`)
+1. **Rà soát phạm vi Mục `3.1.7 (5)` (`双停止线`):** Chỉ áp dụng khi có **2 vạch dừng xếp trước–sau** (xe cơ giới phía sau + xe phi cơ giới/xe cỡ lớn phía trước). Trong cả 3 tài liệu Feishu (`Spec V1.5`, `SOP`, `Case V1.5`) **không** có điều khoản cấm kéo 1 vạch dừng đơn liên tục sang làn xe phi cơ giới bên cạnh — áp dụng theo `3.1.7 (1, 3)` theo vệt sơn thực tế.
+2. **Vạch dừng nước ngoài (`海外停止线`) trong nút giao / vị trí rẽ & vạch tổ hợp `đứt + liền`:** Phán đoán theo ngữ nghĩa dừng thực tế, gán **`Vạch dừng nước ngoài`** (`海外停止线`).
+3. **Case vạch giảm tốc nhường đường kiểu Úc (`澳大利亚减速让行线案例`):** Vạch nét đứt ngang có ngữ nghĩa nhường đường → `Stopline` (**`Vạch giảm tốc nhường đường`**); vạch nét đứt chia làn dọc liền kề → `Border` (**`Nét đứt`**).
+
+### 2.6 Ký hiệu mặt đường (`RoadMarker`), Nút giao (`路口`) & Vòng xuyến (`环岛`)
+1. **Vạch ngựa vằn cắt ngang 2 chiều (`横穿上下行的斑马线`):** Có **2 kết cấu/phân tách rõ ràng** → vẽ **2 đa giác**; không có phân tách rõ → vẽ **1 đa giác**.
+2. **Mũi tên nhập làn trái/phải (`向左合流/向右合流` — mũi tên chéo thẳng):** Hướng khung chữ nhật **theo hướng lưu thông của làn**, **không** xoay nghiêng theo thân mũi tên chéo.
+3. **Các phần tử KHÔNG cần gán nhãn (`不需要标注`):** Dải ô bàn cờ/caro (`棋盘格样式`); vạch chéo xanh dày ven lề (`路侧蓝色粗斜线`); mũi tên bị **xung đột hướng** (`方向冲突`); mũi tên thi công bị **gạch chéo (`×`)** *(bỏ cả `×` lẫn mũi tên)*; mũi tên dọc/ngang **nằm cạnh/dưới ký hiệu xe đạp**.
+4. **Ký hiệu người đi bộ / xe đạp đặc biệt có khung tam giác ngoài:**
+   - **Người đi bộ (2 hình người trong khung tam giác):** Gộp vẽ **1 khung chữ nhật** cho cả 2 hình người (`Biển/ký hiệu người đi bộ`), **bỏ khung tam giác ngoài**.
+   - **Xe đạp (trong khung tam giác):** Chỉ vẽ khung chữ nhật sát hình xe đạp bên trong, **bỏ khung tam giác ngoài**.
+5. **Phân biệt `Khu vực cấm dừng đỗ` (`禁停区`) vs `nước ngoài` (`海外禁停区`):** Hình **`X` / lưới mắt võng / hình tròn gạch chéo giữa ngã tư / kiểu Úc** → **`禁停区`** *(hình tròn vẽ đa giác tròn bám viền ngoài CCW)*; đường **zíc-zắc ven lề (`折线状`)** → **`海外禁停区`**.
+6. **Vạch liền nối vào vùng sơn trắng tại điểm tách/nhập làn (`实线连接白色区域`):** Kéo dài `Border` nét liền và gán vùng trắng là **`Vùng đảo dẫn hướng` (`导流面`)**. Đảo dẫn hướng có **viền kép (2 đường song song)**: đa giác bọc **mép trong**, vẽ `Border` cho cả 2 mép.
+7. **Nút giao chữ nhất (`一字`) cấm rẽ trái/phải:** Dù có đèn giao thông / vạch dừng *(kể cả chỗ mở chỉ dẫn vào tòa nhà/khuôn viên, không phải đường công cộng)* → **KHÔNG vẽ Mặt nút giao**, nối thẳng `Lane`.
+8. **Phân biệt Ngã ba 3 nhánh (`三叉路口`) vs Ngã ba chữ T (`丁字路口`):** Khi cả 3 nhánh đều là đường một chiều và hướng dòng không khớp cấu trúc nhập/tách thuận dòng của chữ T → gán **`Mặt nút giao thường` (`普通路口`)** *(không gán chữ T)*.
+9. **Nút giao đặc biệt nước ngoài & siêu lớn (`海外超大路口`):** Có giao cắt luồng xe và vạch dừng (dạng đặc biệt) → **`Mặt nút giao đặc biệt nước ngoài`**; nút giao siêu lớn → vẽ **1 `Mặt nút giao` duy nhất** bao trọn.
+10. **Vòng xuyến siêu lớn không vạch (`超大环岛 — 法国凯旋门`):** Bên trong vòng xuyến hoàn toàn **không có vạch kẻ làn** → **KHÔNG vẽ `Lane`** bên trong *(không áp dụng `Làn siêu rộng không vạch` Mục `3.7`)*.
 
 ![Sơ đồ bổ sung Case V1.5: Khu cấm dừng tròn, Đảo viền kép, Ngã ba 1 chiều & Vòng xuyến siêu lớn](../../assets/diagrams-vi/v15-special-cases-markers-junctions.svg)
 

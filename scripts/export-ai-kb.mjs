@@ -26,7 +26,7 @@ const DIAGRAM_DIR = path.join(ROOT, 'assets', 'diagrams-vi');
 const HAIWAI_IMG_DIR = path.join(ROOT, 'assets', 'haiwai-v1.2');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const BUILD_DATE = '2026-12-18';
+const BUILD_DATE = '2026-12-19';
 const SPEC_VERSION = 'V1.5 (2026-12-17)';
 
 // ==================== CURATED VISUAL ATLAS CATALOG ====================
@@ -95,13 +95,13 @@ const QA_PHOTOS = [
   { file: 'qa_13_parking_border_paris.png', title: 'Q&A #13 · Đường phố châu Âu có dãy xe đỗ ven lề', note: 'Border chỉ vẽ khi có vạch thật; Lane đặt giữa phần chạy (bỏ phần xe đỗ); chọn đúng type Lane.' },
   { file: 'qa_14_roadedge_island_unose.jpg', title: 'Q&A #14 · Roadedge mũi chữ U đảo phân cách giữa 2 làn cùng lên', note: 'Điểm cuối gặp điểm cuối (đuôi gặp đuôi) → ngắt đôi ở đỉnh mũi chữ U, hở ≤ 40 cm, không snap.' },
   { file: 'qa_15_bus_lane_merge_topo.jpg', title: 'Q&A #15 · Lane xe buýt cắt qua Border nét đứt nhập topo 2→1', note: 'Kéo chéo Lane buýt qua Border nét đứt (không cắt Border); dùng Y tách Lane chính rồi F3 snap.' },
-  { file: 'qa_16_bike_track_camera.jpg', title: 'Q&A #16 (2D) · Khu chờ xe đạp + làn xe đạp tách riêng', note: 'Gán Khu chờ xe phi cơ giới (không vẽ khung xe đạp bên trong); bỏ Stopline bên làn xe đạp.' },
+  { file: 'qa_16_bike_track_camera.jpg', title: 'Q&A #16 (2D) · Khu chờ xe đạp + làn xe đạp tách riêng', note: 'Gán Khu chờ xe phi cơ giới (không vẽ khung xe đạp bên trong); bỏ 2 vạch dừng riêng trong làn xe đạp tách cứng.' },
   { file: 'qa_16_bike_track_bev_checkerboard.jpg', title: 'Q&A #16 (BEV) · Dải caro (damier) băng qua miệng ngã rẽ', note: 'Không gán Lane và không gán RoadMarker trên dải caro bàn cờ; Zebra trùm ngang nút giao.' },
   { file: 'qa_18_sharrow_chevron_bike.jpg', title: 'Q&A #18 · Ký hiệu chevron >> trỏ tới hình xe đạp', note: 'Chỉ gán khung Biển/ký hiệu xe đạp cho hình xe đạp; không gán >> thành mũi tên hướng (V1.4 3.1.8 (1)).' },
   { file: 'qa_19_separated_bike_occluded_roadedge.jpg', title: 'Q&A #19 · Làn xe đạp tách cứng có mặt sau dải bê tông bị khuất', note: 'Nếu nằm trong Goodpolygon: suy đoán bù Roadedge chữ U mặt sau theo Mục 3.1.6 (8) nếu thẳng đều.' },
   { file: 'qa_20_t2_squares_closeup.jpg', title: 'Q&A #20 (Cận) · Hàng ô vuông trắng T\'2 nằm sau Zebra', note: 'Khi không phải hành lang xe đạp nối 2 vỉa hè → gán Stopline (Vạch dừng nước ngoài / Giảm tốc nhường đường).' },
   { file: 'qa_20_overpass_branch_tjunction.jpg', title: 'Q&A #20 (Toàn cảnh) · Nhánh 1 chiều gầm cầu ra đường chính 2 làn cùng chiều', note: 'Link nhập thuận dòng không cắt ngang → gán Mặt nút giao chữ T (丁字路口面).' },
-  { file: 'qa_21_zebra_waitzone_stopline_bev.jpg', title: 'Q&A #21 · Zebra & vạch dừng kéo sang làn xe đạp phải', note: 'Zebra trùm cả 4 phần chiều rộng; Khu chờ chỉ ngang 3 làn ô tô; Mặt nút giao sát sau Stopline.' },
+  { file: 'qa_21_zebra_waitzone_stopline_bev.jpg', title: 'Q&A #21 · Zebra & vạch dừng kéo sang làn xe đạp phải', note: 'Zebra & vạch dừng đơn liền mạch kéo hết sơn thực tế (3.1.7 (1,3)); Khu chờ chỉ ngang 3 làn ô tô; Mặt nút giao sát sau Stopline.' },
 ];
 
 // ==================== HELPERS ====================

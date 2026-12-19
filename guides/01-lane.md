@@ -159,6 +159,11 @@
 - **Vạch dừng kép + khu chờ xe phi cơ giới trước ngã 4 (`Q&A`):** `Lane` **dừng tại `Stopline` xe cơ giới**, không vẽ qua khu chờ xe phi cơ giới hay vào trong ngã 4.
 - **Làn tàu điện (`3.14`):** Chỉ gán `Làn tàu điện nước ngoài` khi có cách ly vật lý; dùng chung làn cơ giới hoặc trong khu cấm dừng → gán **`Làn thường`**.
 - **Làn xe máy Brazil (`3.15`, `V1.1`):** **Không** vẽ `Lane` bên trong.
+- **Bổ sung `Case V1.5` (`海外案例补充`):**
+  - **Trùng ký hiệu loại làn trên cùng 1 làn:** Xe buýt + Phi cơ giới → **`Làn dành riêng cho xe buýt`**; Làn thường + Làn chuyên dụng → ưu tiên **`Làn thường`**.
+  - **Đỗ xe hai bên khiến phần chạy ở giữa `< 2.5 m` (vd `~2.2 m`):** Nếu thực tế vẫn lưu thông được → vẽ `Border` biên chỗ đỗ hai bên và vẽ `Lane` theo chiều lưu thông thực tế (`Một chiều`/`Hai chiều`).
+  - **Làn xe phi cơ giới 2 chiều có vạch đứt ở giữa (`双向的非机动车道`):** Có vạch đứt giữa + 2 mũi tên ngược chiều hai bên → vẽ **1 dây `Làn xe phi cơ giới` (`Hai chiều`) ở chính giữa**, vạch đứt ở giữa vẫn vẽ `Border` bình thường.
+  - **Khu vực dừng khẩn cấp (`紧急停靠带`):** **Không** vẽ `Lane` bên trong (vẫn vẽ `Border` và `Roadedge` bình thường).
 - **Thiếu đám mây điểm (`Mục 4`):** Kéo `Lane` bằng cạnh ngắn của vạch làn bên cạnh, không cần ngắt đồng bộ.
 
 ---

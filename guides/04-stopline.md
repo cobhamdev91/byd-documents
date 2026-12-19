@@ -1,6 +1,6 @@
-# 04. Sổ tay gán nhãn `Stopline` — Vạch dừng (V1.4)
+# 04. Sổ tay gán nhãn `Stopline` — Vạch dừng (V1.5)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Stopline` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.4`, `3.1.7`, `3.1.8 (6.2)`, `3.8`, `3.13`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Stopline` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.4`, `3.1.7`, `3.1.8 (6.2)`, `3.8`, `3.13`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -41,16 +41,21 @@
 
    ![Vạch dừng làn thủy triều](../assets/haiwai-v1.2/p47_01_xref369.png)
 
-5. **Kịch bản vạch dừng kép (`双停止线` — vạch dừng ô tô + vạch dừng xe phi cơ giới / xe cỡ lớn):**
-   - **Chỉ gán `Stopline` cho vạch dừng xe cơ giới**; **không** gán `Stopline` cho vạch dừng xe phi cơ giới và vạch dừng xe cỡ lớn.
+5. **Kịch bản vạch dừng kép (`双停止线` — 2 vạch dừng xếp trước–sau: vạch dừng ô tô + vạch dừng xe phi cơ giới / xe cỡ lớn):**
+   - **Chỉ gán `Stopline` cho vạch dừng xe cơ giới**; **không** gán `Stopline` cho vạch dừng xe phi cơ giới và vạch dừng xe cỡ lớn phía trước.
    - **Không** gán `Border` giữa hai vạch dừng.
    - Vùng nằm giữa hai vạch dừng gán thành `Roadmarker` — **`Khu chờ xe phi cơ giới`** (`非机动车等待区`), và **không** vẽ khung `Biển/ký hiệu xe đạp` bên trong vùng chờ này *(cập nhật `2026-12-14`)*.
+   - **Phạm vi áp dụng:** Mục này **chỉ** áp dụng cho cụm **vạch dừng kép xếp trước–sau**; trong cả 3 tài liệu gốc Feishu (`Spec V1.5`, `SOP`, `Case V1.5`) **không** có điều khoản cấm kéo 1 **vạch dừng đơn** liền mạch sang làn xe phi cơ giới bên cạnh (áp dụng `3.1.7 (1, 3)` theo vệt sơn thực tế).
 
    ![Kịch bản vạch dừng kép](../assets/haiwai-v1.2/p47_02_xref370.png)
 
 6. **`(V1.3)` Phân biệt Vạch giảm tốc nhường đường và Vạch dừng trên vạch nét đứt:**
    - Vị trí dừng là **nét đứt** và gần đó có **ký hiệu tam giác ngược giảm tốc nhường đường** → gán **`Vạch giảm tốc nhường đường`** (`减速让行线`), **kể cả khi nút giao có đèn giao thông hoặc biển báo khác**.
    - Vị trí dừng là **nét đứt** và gần đó có **biển báo mang ý nghĩa dừng** *(như biển `STOP` / dừng nhường đường)* → gán **`Vạch dừng`** (`停止线`), **kể cả khi nút giao không có đèn giao thông**.
+
+7. **Bổ sung `海外案例补充 V1.0–V1.5`:**
+   - **`Vạch dừng nước ngoài` (`海外停止线`) trong nút giao / vị trí rẽ & vạch `đứt + liền`:** Phán đoán theo ngữ nghĩa dừng thực tế, gán **`Vạch dừng nước ngoài`**.
+   - **Vạch giảm tốc nhường đường kiểu Úc:** Vạch nét đứt ngang có ngữ nghĩa nhường đường → `Stopline` (**`Vạch giảm tốc nhường đường`**); vạch nét đứt chia làn dọc liền kề → `Border` (**`Nét đứt`**).
 
 ---
 

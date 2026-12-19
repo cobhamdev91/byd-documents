@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Roadedge — Mép đường (V1.4, SOP & 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Roadedge — Mép đường (V1.5, SOP & 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/03-roadedge.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.3`, `3.1.6`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.5`).
+Tài liệu trực quan có ảnh BEV: `guides/03-roadedge.md`, `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.3`, `3.1.6`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.5`).
 
 ## Thuộc tính Mép đường Roadedge (V1.2 và 300-10 v3.2.1)
 
@@ -33,6 +33,7 @@ Mép đường (`Roadedge`) là ranh giới vật lý xác định vùng lưu th
 - **Lối vào khu dân cư, hầm đỗ xe ngầm (`3.1.6 (6)`):** Kéo dài `Roadedge` vào trong lối vào với chiều dài phần kéo dài **không nhỏ hơn bề rộng lối vào**.
 - **Trạm thu phí (`3.6`) & Đường cấp thấp (`3.10.2`):** Gán liên tục mép đường hai bên đoạn vào/ra trạm thu phí (suy đoán bù hợp lý khi point cloud thưa); ở đường cấp thấp bám sát khúc cua, đoạn gãy khúc, cua chữ S và mép xi măng gãy khúc.
 - **Hốc vỉa hè lát đá có hàng rào sắt bịt kín (`Q&A #1` — ảnh: `assets/haiwai-v1.2/qa_01_roadedge_recess.jpg`):** Không được bỏ trống khoảng hở. Nối tiếp dọc mép ngoài tiếp giáp mặt đường nhựa: đoạn hạ cốt phẳng ngang mặt đường gán `Flat_curb`, đoạn bó vỉa bắt đầu nhô cao rõ rệt ngắt đổi sang `Height-varying curb`.
+- **Bổ sung `Case V1.5` (`海外案例补充`):** Dải phân cách gần nút giao có cao độ thay đổi ở đoạn giữa → vẽ liền 1 dây `Height-varying curb`. Dốc xi măng ven lề → vẽ dọc chân dốc giao mặt đường. Vật cản/lan can cố định liên tiếp mép trong bên phải → nối thẳng theo mép trong. Mép đường phẳng ở góc cua nút giao (`路口转弯处无高度的路沿`): có **`≥ 3` cột cảnh báo (`警示柱`)** gần đó → **`Height-varying curb`**; dưới `3` cột hoặc không có → **`Flat_curb`**. Dải dừng khẩn cấp cao tốc: *có cách ly vật lý* → có thể bỏ phần mở rộng, vẽ theo tuyến trước khi mở rộng (phẳng = `Flat_curb`, cao độ = `Height-varying curb`); *chỉ vạch kẻ* → vẽ `Border` + `Roadedge` ngoài đã mở rộng, không nối `Lane`.
 
 ## Kiểm soát lỗi cao độ Roadedge trên nền tảng web
 

@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Stopline — Vạch dừng (V1.4 & đối chiếu 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Stopline — Vạch dừng (V1.5 & đối chiếu 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/04-stopline.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.4`, `3.1.7`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.9.1`).
+Tài liệu trực quan có ảnh BEV: `guides/04-stopline.md`, `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.4`, `3.1.7`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.9.1`).
 
 ## Thuộc tính Vạch dừng Stopline (V1.2 và mã 300-10 v3.2.1)
 
@@ -20,14 +20,16 @@ Vạch dừng (`Stopline`) là đoạn thẳng `Polyline` gồm **2 điểm đ�
 - **Vạch dừng ngang và vạch dừng nghiêng (`3.1.7 (3)` — ảnh: `assets/haiwai-v1.2/p46_03_xref364.png`):** Nhiều làn thẳng hàng (dù vuông góc hay nghiêng chéo) vẽ chung **1 đoạn thẳng 2 điểm**.
 - **Vạch dừng dạng bậc thang (`3.1.7 (2)` — ảnh: `assets/haiwai-v1.2/p46_02_xref363.png`):** Các làn có vị trí vạch dừng lệch nhau theo chiều dọc → vẽ **mỗi nhóm thẳng hàng một vạch dừng riêng**.
 - **Vạch dừng làn thủy triều (`3.1.7 (4)` — ảnh: `assets/haiwai-v1.2/p47_01_xref369.png`, `assets/300-10/bev_2_1_4_4_tidal_1.png`, `assets/300-10/bev_2_1_4_4_tidal_2.png`):** Làn thủy triều gần nút giao có vạch nét đứt hoặc tổ hợp `nét liền + nét đứt` vuông góc chiều xe chạy → **bắt buộc gán là `Stopline`**. Nếu thẳng hàng với vạch dừng thường → vẽ gộp `1` đường; nếu lệch bậc thang → vẽ tách riêng.
-- **Kịch bản vạch dừng kép (`双停止线`, `3.1.7 (5)` — ảnh: `assets/haiwai-v1.2/p47_02_xref370.png` — vạch dừng ô tô + vạch dừng xe phi cơ giới / xe cỡ lớn):**
+- **Kịch bản vạch dừng kép (`双停止线`, `3.1.7 (5)` — ảnh: `assets/haiwai-v1.2/p47_02_xref370.png` — 2 vạch dừng xếp trước–sau: vạch dừng ô tô + vạch dừng xe phi cơ giới / xe cỡ lớn):**
   - **Chỉ gán `Stopline` cho vạch dừng xe cơ giới.**
-  - **KHÔNG** gán `Stopline` cho vạch dừng xe phi cơ giới và vạch dừng xe cỡ lớn.
+  - **KHÔNG** gán `Stopline` cho vạch dừng xe phi cơ giới và vạch dừng xe cỡ lớn phía trước.
   - **KHÔNG** gán `Border` giữa hai vạch dừng.
   - Vùng giữa hai vạch dừng gán thành `RoadMarker` loại **`Khu chờ xe phi cơ giới`** (`非机动车等待区` / `Non-motorized vehicle waiting area`).
+  - **Phạm vi áp dụng:** Chỉ áp dụng cho cụm **vạch dừng kép xếp trước–sau**; cả 3 tài liệu gốc Feishu (`Spec V1.5`, `SOP`, `Case V1.5`) **không** có điều khoản cấm kéo 1 **vạch dừng đơn** liền mạch sang làn xe phi cơ giới bên cạnh (áp dụng `3.1.7 (1, 3)` theo vệt sơn thực tế).
 - **Phân biệt Vạch giảm tốc nhường đường và Vạch dừng trên vạch nét đứt (`3.1.7 (6)`, `V1.3`):**
   - Vị trí dừng là **nét đứt** và gần đó có **tam giác ngược giảm tốc nhường đường** → gán **`Vạch giảm tốc nhường đường`** (`减速让行线`), **kể cả khi nút giao có đèn giao thông hoặc biển báo khác**.
   - Vị trí dừng là **nét đứt** và gần đó có **biển báo mang ý nghĩa dừng** (như biển `STOP`) → gán **`Vạch dừng`** (`停止线`), **kể cả khi nút giao không có đèn giao thông**.
+- **Bổ sung `Case V1.5` (`海外案例补充`):** Vạch dừng nước ngoài trong nút giao / vị trí rẽ hoặc tổ hợp `đứt + liền` → phán đoán theo ngữ nghĩa dừng thực tế, gán **`Vạch dừng nước ngoài`**. Case kiểu Úc: vạch nét đứt ngang có ngữ nghĩa nhường đường → `Stopline` (**`Vạch giảm tốc nhường đường`**); vạch nét đứt chia làn dọc liền kề → `Border` (**`Nét đứt`**).
 
 ## Quan hệ giữa Stopline với Đường tâm làn Lane và Mặt nút giao
 

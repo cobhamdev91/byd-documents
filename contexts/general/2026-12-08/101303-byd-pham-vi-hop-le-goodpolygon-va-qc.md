@@ -1,10 +1,10 @@
-# Đánh giá tính hợp lệ dữ liệu, Phạm vi gán nhãn, Goodpolygon và Kiểm duyệt Warning (V1.4 & SOP)
+# Đánh giá tính hợp lệ dữ liệu, Phạm vi gán nhãn, Goodpolygon và Kiểm duyệt Warning (V1.5 & SOP)
 
-Nguồn gốc: `versions/haiwai-v1.4/full-spec.md` (Mục `1`, `3.1.1`, `3.1.2`, `3.1.3`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `2.3.1`, `3.1`, `3.10`), `versions/300-10-v3.2.1/full-spec.md` (Mục `4.1`, `5`), và `guides/06-goodpolygon-va-kiem-duyet.md`.
+Nguồn gốc: `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `1`, `3.1.1`, `3.1.2`, `3.1.3`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `2.3.1`, `3.1`, `3.10`), `versions/300-10-v3.2.1/full-spec.md` (Mục `4.1`, `5`), và `guides/06-goodpolygon-va-kiem-duyet.md`.
 
 ## Tiêu chí đánh dấu Task không hợp lệ trước khi gán nhãn
 
-Nếu tồn tại **bất kỳ một trong 8 điều kiện** sau, đánh dấu tác vụ là **Dữ liệu không hợp lệ (`无效数据` / `Invalid Scenario`)**, chọn đúng lý do tương ứng và nộp trực tiếp (không gán nhãn):
+Nếu tồn tại **bất kỳ một trong 9 điều kiện** sau, đánh dấu tác vụ là **Dữ liệu không hợp lệ (`无效数据` / `Invalid Scenario`)**, chọn đúng lý do tương ứng và nộp trực tiếp (không gán nhãn):
 
 - **Phạm vi tác nghiệp liên tục ngắn hơn ngưỡng tối thiểu:**
   - Theo **`Nước ngoài V1.2` + SOP (`< 150 m`):** Lý do không hợp lệ phổ biến nhất ở dữ liệu nước ngoài. Dùng phím `M` (`Measure Distance`) đo chiều dài phần bản đồ nền point cloud tác nghiệp được dọc quỹ đạo (cho phép sai số vài mét; với cua gắt, rẽ trái/phải, quay đầu thì đo dọc theo cung tròn).
@@ -15,6 +15,7 @@ Nếu tồn tại **bất kỳ một trong 8 điều kiện** sau, đánh dấu 
 - **Vạch làn không rõ ràng (`车道线不清晰`):** Không nhận diện được đặc trưng các vạch làn then chốt (gặp ca chưa chắc chắn cần phản hồi trao đổi).
 - **Thiếu hụt đám mây điểm nghiêm trọng (`点云缺失严重`):** Tỷ lệ thiếu point cloud tại vùng lõi **vượt quá `30%`**.
 - **Xe thu thập đi ngược chiều (`采集车逆行`):** Hướng di chuyển của xe thu thập ngược chiều quy định của đường.
+- **Xe thu thập vi phạm luật giao thông (`采集车违规行驶`, `Case V1.5`):** Ví dụ mặt đường chỉ cho rẽ phải nhưng xe thu thập rẽ trái → đánh dấu task không hợp lệ (`任务无效`).
 - **Vấn đề chất lượng nghiêm trọng khác** đã được thẩm định kỹ thuật xác nhận.
 
 ## Điều kiện vùng bản đồ nền hợp lệ và vùng đường hợp lệ
@@ -41,6 +42,7 @@ Mỗi tác vụ có **tối đa MỘT `Goodpolygon`** duy nhất, vẽ bằng c�
 - **Hai cạnh song song hướng đường đối với `Roadedge`:** Đặt **ra ngoài `Roadedge` khoảng `1/2` bề rộng làn**.
 - **Hai cạnh song song hướng đường đối với `RoadMarker`:** Đặt **sát cạnh ngay bên ngoài**, tuyệt đối không cắt qua `RoadMarker`.
 - **Chọn vị trí bắt đầu gán nhãn (`Mục 3.1.3 (1)`, `V1.3`):** Điểm đầu và điểm cuối quỹ đạo thường có point cloud không đầy đủ, nên được phép bỏ qua một phần vùng đường thiếu dữ liệu ở rìa để bắt đầu gán nhãn tại vị trí bằng phẳng, yếu tố đầy đủ hơn. Hai cạnh đầu–cuối của `Goodpolygon` khi đó về cơ bản **vuông góc với hướng lưu thông của đường**.
+- **Loại trừ bổ sung (`海外案例补充`):** Không gán và loại trừ bằng `Goodpolygon` đối với làn đối diện tổng thể mờ (`对向整体模糊`), vùng mép đường đứt đoạn nghiêm trọng khó suy đoán bù (`断续严重`), và vùng bản đồ nền bị méo/vặn xoắn (`点云底图扭曲`).
 
 ## Quy trình kiểm duyệt Warning Tool và tiêu chuẩn chất lượng QC
 

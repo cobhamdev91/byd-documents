@@ -1,6 +1,6 @@
-# 03. Sổ tay gán nhãn `Roadedge` — Mép đường (V1.4)
+# 03. Sổ tay gán nhãn `Roadedge` — Mép đường (V1.5)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadedge` từ [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.3`, `3.1.6`, `3.2`, `3.6`, `3.10.2`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadedge` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.3`, `3.1.6`, `3.2`, `3.6`, `3.10.2`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -68,6 +68,12 @@
 - **Trạm thu phí (`Mục 3.6`):** Gán liên tục mép đường hai bên đoạn vào/ra nối tiếp với mép đường hiện hữu hai đầu; đoạn point cloud thưa dựa ảnh camera để suy đoán bù hợp lý.
 - **Đường cấp thấp (`Mục 3.10.2`):** Đặc biệt bám sát tại khúc cua, đoạn gãy khúc, cua chữ S và mép xi măng gãy khúc.
 - **Vạch làn sát mép đường (`Mục 3.1.5 (17)`):** Khi có vạch sơn sát bó vỉa → gán **cả `Border` và `Roadedge`**.
+- **Bổ sung `海外案例补充 V1.0–V1.5`:**
+  - **Dải phân cách gần nút giao có cao độ thay đổi ở đoạn giữa:** gán liền thành 1 dây **`Height-varying curb`**.
+  - **Vật cản/lan can cố định liên tiếp mép trong bên phải:** vẽ theo mép trong dải cách ly vật lý, nối thẳng đoạn giữa.
+  - **Dốc xi măng ven lề (`水泥斜坡`):** vẽ dọc ranh giới giao giữa **chân dốc và mặt đường**.
+  - **Mép đường không cao độ ở góc cua nút giao (`路口转弯处无高度的路沿`) — Ngưỡng `≥ 3` cột cảnh báo (`警示柱`):** có **`≥ 3` cột cảnh báo** gần đó → **`Height-varying curb`**; dưới `3` cột hoặc không có → **`Flat_curb`**.
+  - **Dải dừng khẩn cấp trên cao tốc:** *Có cách ly vật lý* → có thể bỏ phần mở rộng vịnh dừng, vẽ `Roadedge` theo tuyến trước khi mở rộng (phẳng = `Flat_curb`, cao độ/lan can = `Height-varying curb`); *chỉ vạch kẻ* → vẽ `Border` và `Roadedge` ngoài đã mở rộng, **không** nối `Lane` vào vịnh.
 - **Ghi chú Q&A thực hành — Hốc vỉa hè lát đá có hàng rào sắt phía sau ([chi tiết tại `qa.md`](../versions/haiwai-v1.2/qa.md#1-khoảng-hở-hốc-vỉa-hè-lát-đá-có-hàng-rào-sắt-có-đánh-roadedge-không-để-type-gì)):**
   - **Không được bỏ trống khoảng hở** trước hốc vỉa hè lát đá bị bịt kín bởi hàng rào sắt (nơi có vạch đỗ xe máy/xe đạp, không phải ngã rẽ cho ô tô).
   - Nối tiếp dọc mép ngoài tiếp giáp mặt đường nhựa để đồng nhất với đoạn `Flat_curb` liền kề: phần hạ cốt phẳng ngang mặt đường để **`Flat_curb`**, phần bó vỉa bắt đầu nhô cao rõ rệt ngắt đổi sang **`Height-varying curb`**.
