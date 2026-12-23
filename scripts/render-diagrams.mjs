@@ -16,7 +16,21 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIAGRAM_DIR = path.join(ROOT, 'assets', 'diagrams-vi');
-const CHROME_BIN = process.env.CHROME_BIN || '/usr/bin/google-chrome';
+function findChromeBin() {
+  const candidates = [
+    process.env.CHROME_BIN,
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  throw new Error('Could not find Google Chrome executable. Set CHROME_BIN environment variable.');
+}
+
+const CHROME_BIN = findChromeBin();
 
 function parseDimensions(svgText, filename) {
   const vb = svgText.match(/viewBox\s*=\s*["']\s*[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)\s*["']/i);

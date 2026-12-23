@@ -1,6 +1,6 @@
-# 01. Sổ tay gán nhãn `Lane` — Đường tâm làn (V1.5)
+# 01. Sổ tay gán nhãn `Lane` — Đường tâm làn (V1.6)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Lane` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`V1.5`, `2026-12-16`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.1`, `3.1.4`, `3.2–3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Lane` từ [`haiwai-v1.6/changes.md`](../versions/haiwai-v1.6/changes.md) (`V1.6`, `2026-12-22`), [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`V1.5`, `2026-12-16`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.1`, `3.1.4`, `3.2–3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Thuật ngữ topo](thuat-ngu/quan-he-topo.md) | [Làn thủy triều](thuat-ngu/lan-thuy-trieu.md)
 
 ---
@@ -26,7 +26,7 @@
 | `type` | **Làn biến đổi** (`可变车道`) | Chủ yếu tại nút giao, có chữ *"可变车道"* hoặc vạch răng cưa | ![Làn biến đổi](../assets/haiwai-v1.2/p03_02_xref104.png) |
 | `type` | **Làn khẩn cấp** (`应急车道`) | Làn lưu thông/dừng đỗ khẩn cấp | — |
 | `type` | **Làn xe phi cơ giới** (`非机动车道`) | Dành riêng cho xe phi cơ giới và xe máy | ![Làn xe phi cơ giới](../assets/haiwai-v1.2/p04_01_xref107.png) |
-| `type` | **Làn dành riêng cho xe buýt + Vịnh xe buýt `(V1.2)`** (`公交专用车道+公交港湾`) | Làn xe buýt độc lập (2 bên vạch đứt vàng, chữ *"公交专用车道"* / *"BUS"*, hoặc biển xanh xe buýt) **và toàn bộ phần vịnh dừng xe buýt ở Mục 3.3** | ![Làn xe buýt 1](../assets/haiwai-v1.2/p04_02_xref111.png)<br>![Làn xe buýt 2](../assets/haiwai-v1.2/p04_03_xref112.png)<br>![Biển xe buýt](../assets/haiwai-v1.2/p05_01_xref115.png) |
+| `type` | **Làn dành riêng cho xe buýt + Vịnh xe buýt `(V1.2 / V1.6)`** (`公交专用车道+公交港湾`) | Làn xe buýt độc lập (2 bên vạch đứt vàng, chữ *"公交专用车道"* / *"BUS"*, hoặc biển xanh xe buýt), **làn hỗn hợp xe buýt + phi cơ giới (`3.1.4 (17)` `V1.6`)** và **toàn bộ phần vịnh dừng xe buýt ở Mục 3.3** | ![Làn xe buýt 1](../assets/haiwai-v1.2/p04_02_xref111.png)<br>![Làn xe buýt 2](../assets/haiwai-v1.2/p04_03_xref112.png)<br>![Biển xe buýt](../assets/haiwai-v1.2/p05_01_xref115.png) |
 | `type` | **Làn chờ** (`等待车道`) | Làn khu chờ rẽ trái/đi thẳng/rẽ phải tại nút giao | — |
 | `type` | **Làn khu vực không vạch** (`无线区域车道`) | Dùng cho các đường nối trong vùng không vạch của kịch bản `N biến M`, **`1 biến N` và `N biến 1` `(V1.5)`** | — |
 | `type` | **Làn khu vực không vạch trước trạm thu phí** (`收费站前无线区域车道`) | Đoạn không vạch dẫn vào/ra trạm thu phí | — |
@@ -85,6 +85,8 @@
     - **Không** gán `Lane` bên trong vạch dẫn hướng nút giao và vạch dẫn hướng xe phi cơ giới đi ngang.
 
     ![Tiếp giáp Lane với Mặt nút giao, phạm vi 3 cạnh và nút giao chữ T vs thường (V1.4)](../assets/diagrams-vi/v14-intersection-lane-scope.png)
+
+13. **Làn hỗn hợp Xe buýt + Xe phi cơ giới (`Mục 3.1.4 (17)`, `V1.6` bổ sung):** Khi xe buýt và xe phi cơ giới dùng chung một làn đường (trên cùng làn có cả ký hiệu/chữ `BUS` và hình xe đạp) → đường tâm làn bắt buộc gán **`Làn dành riêng cho xe buýt`** (`公交车专用道`). *(Đối chiếu thêm `Case 4.3`: khi làn thường và làn chuyên dụng cùng xuất hiện trên 1 làn → ưu tiên gán **`Làn thường`**.)*
 
 ---
 
@@ -159,8 +161,8 @@
 - **Vạch dừng kép + khu chờ xe phi cơ giới trước ngã 4 (`Q&A`):** `Lane` **dừng tại `Stopline` xe cơ giới**, không vẽ qua khu chờ xe phi cơ giới hay vào trong ngã 4.
 - **Làn tàu điện (`3.14`):** Chỉ gán `Làn tàu điện nước ngoài` khi có cách ly vật lý; dùng chung làn cơ giới hoặc trong khu cấm dừng → gán **`Làn thường`**.
 - **Làn xe máy Brazil (`3.15`, `V1.1`):** **Không** vẽ `Lane` bên trong.
-- **Bổ sung `Case V1.5` (`海外案例补充`):**
-  - **Trùng ký hiệu loại làn trên cùng 1 làn:** Xe buýt + Phi cơ giới → **`Làn dành riêng cho xe buýt`**; Làn thường + Làn chuyên dụng → ưu tiên **`Làn thường`**.
+- **Bổ sung `Spec V1.6` & `Case V1.5` (`海外案例补充`):**
+  - **Trùng ký hiệu loại làn trên cùng 1 làn:** Xe buýt + Phi cơ giới → **`Làn dành riêng cho xe buýt`** *(đã chính thức luật hóa ở `Spec V1.6 Mục 3.1.4 (17)`)*; Làn thường + Làn chuyên dụng → ưu tiên **`Làn thường`**.
   - **Đỗ xe hai bên khiến phần chạy ở giữa `< 2.5 m` (vd `~2.2 m`):** Nếu thực tế vẫn lưu thông được → vẽ `Border` biên chỗ đỗ hai bên và vẽ `Lane` theo chiều lưu thông thực tế (`Một chiều`/`Hai chiều`).
   - **Làn xe phi cơ giới 2 chiều có vạch đứt ở giữa (`双向的非机动车道`):** Có vạch đứt giữa + 2 mũi tên ngược chiều hai bên → vẽ **1 dây `Làn xe phi cơ giới` (`Hai chiều`) ở chính giữa**, vạch đứt ở giữa vẫn vẽ `Border` bình thường.
   - **Khu vực dừng khẩn cấp (`紧急停靠带`):** **Không** vẽ `Lane` bên trong (vẫn vẽ `Border` và `Roadedge` bình thường).

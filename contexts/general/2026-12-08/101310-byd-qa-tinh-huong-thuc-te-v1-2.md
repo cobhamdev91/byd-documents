@@ -1,6 +1,6 @@
-# Giải đáp tình huống thực hành gán nhãn BYD Nước ngoài V1.5 (Q&A)
+# Giải đáp tình huống thực hành gán nhãn BYD Nước ngoài V1.6 (Q&A)
 
-Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md` (đã đồng bộ `V1.5` & `Case V1.5`).
+Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md` (đã đồng bộ `V1.6`, `V1.5` & Case đặc thù Pháp).
 
 ## Tình huống 1 — Khoảng hở Roadedge tại hốc vỉa hè lát đá có hàng rào sắt
 
@@ -107,7 +107,7 @@ Nguồn gốc có ảnh minh họa thực tế: `versions/haiwai-v1.2/qa.md` (đ
 ## Tình huống 20 — Hàng ô vuông trắng T'2 sau Zebra ở nhánh 1 chiều gầm cầu và Mặt nút giao chữ T
 
 - **Hàng ô vuông trắng sau `Zebra` (`2.4.2`, `3.1.5 (18)`, ảnh: `assets/haiwai-v1.2/qa_20_t2_squares_closeup.jpg`, `qa_20_overpass_branch_tjunction.jpg`):** Nhánh 1 chiều gầm cầu đi ra không có lối xe đạp nối hai bên vỉa hè → hàng ô vuông trắng `T'2` gán **`Stopline` — `Vạch dừng nước ngoài`** (`海外停止线`, đổi sang `Vạch giảm tốc nhường đường` nếu có tam giác ngược); `Lane` nhánh đi ra kéo xuyên qua `Zebra` và dừng tại `Stopline` này; `Zebra` nằm ngoài `Mặt nút giao`. *(Chỉ gán `Border` `Vạch dẫn hướng xe phi cơ giới - nét đứt` khi hàng ô vuông tạo hành lang xe đạp nối giữa hai bên vỉa hè.)*
-- **Phân loại nút giao (`2.5.2`, `3.13`):** Đường chính 2 làn cùng chiều + nhánh 1 chiều chỉ nhập thuận dòng (`Link` không cắt ngang), dù đường chính không có `Stopline` phía trước vẫn là **`Mặt nút giao chữ T`** (`丁字路口面`). Theo `V1.4 Mục 3.13 (5.1.2)`, làn đường chính đủ cả 2 biên trái/phải thì vẽ `Lane` xuyên qua liên tục, không ngắt đoạn.
+- **Phân loại nút giao (`2.5.2`, `3.13` — CẬP NHẬT `V1.6`):** Theo sơ đồ tiêu chí mới `Spec V1.6 Mục 3.13` (`assets/diagrams-vi/v16-t-junction-vs-merge-diverge.svg`), **`Mặt nút giao chữ T`** bắt buộc **nhánh phụ 2 chiều** (rẽ vào được VÀ nhập ra được); giao điểm chữ T có **nhánh phụ 1 chiều** (chỉ nhập vào hoặc chỉ tách ra) là nhập/tách thường → **KHÔNG vẽ Mặt nút giao**. Do nhánh gầm cầu là **nhánh 1 chiều chỉ nhập vào** (có 2 biển cấm ngược chiều), theo nguyên tắc chung `V1.6` là **không vẽ Mặt nút giao** *(riêng trường hợp miệng nhánh có đèn giao thông + `Zebra` + vạch dừng `T'2` này, chỉ vẽ `Mặt nút giao chữ T` nếu QA lô task chốt riêng theo đèn/vạch dừng; khi vẽ chữ T, làn đường chính đủ cả 2 biên trái/phải vẫn giữ `Lane` xuyên qua liên tục theo `V1.4 Mục 3.13`)*.
 
 ## Tình huống 21 — Zebra và vạch dừng kéo sang làn xe đạp bên phải với Khu chờ giữa Zebra và Stopline
 

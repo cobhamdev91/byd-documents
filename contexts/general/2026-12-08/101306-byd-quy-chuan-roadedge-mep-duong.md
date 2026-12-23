@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Roadedge — Mép đường (V1.5, SOP & 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Roadedge — Mép đường (V1.6, SOP & 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/03-roadedge.md`, `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.3`, `3.1.6`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.5`).
+Tài liệu trực quan có ảnh BEV: `guides/03-roadedge.md`, `versions/haiwai-v1.6/changes.md`, `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.3`, `3.1.6`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.5`), `assets/diagrams-vi/v16-safety-islands-and-france-cases.svg`.
 
 ## Thuộc tính Mép đường Roadedge (V1.2 và 300-10 v3.2.1)
 
@@ -21,6 +21,9 @@ Mép đường (`Roadedge`) là ranh giới vật lý xác định vùng lưu th
 - **Suy đoán bù mép đường (`路沿脑补`, `3.1.6 (8)`):**
   - **Được phép:** Point cloud BEV thưa hoặc bị che một phần nhưng qua ảnh camera 2D xác định được hình dạng và vị trí tương đối. **`(V1.3)` Trên đường thẳng phẳng bị che khuất từng phần, có thể kéo thẳng trực tiếp qua đoạn bị che, bảo đảm vị trí và cao độ các điểm hình dạng chính xác.**
   - **Không suy đoán bù:** Point cloud mất hoàn toàn cả đoạn, hoặc ảnh camera thấy hình thái phức tạp (khúc gấp, khe hở) khiến sai số lớn.
+- **Hai tiểu đảo an toàn bó vỉa cao gần nút giao (`3.1.6 (3)`, `V1.6` bổ sung):** Khi gần nút giao có 2 tiểu đảo an toàn nhỏ có bó vỉa cao rõ rệt ghép thành cụm, phân xử theo cao độ ngoại biên nối giữa 2 đảo:
+  - **`3a.` Ngoại biên bằng phẳng, không có thay đổi cao độ** (lối đi bộ mặt nhựa phẳng nằm giữa 2 đảo): **tách riêng 2 tiểu đảo** để gán `Roadedge` độc lập, đồng thời gán vạch ngựa vằn cắt ngang qua thành **1 đa giác duy nhất (nguyên khối liền mạch)**.
+  - **`3b.` Ngoại biên có cao độ lên xuống (`高度起伏`)** (mép bó vỉa hạ thấp/dốc nhẹ ở giữa rồi cao trở lại): **gộp 2 tiểu đảo thành 1 khối `Roadedge` duy nhất**, gán loại **`Height-varying curb`** (`Mép đường có thay đổi cao độ`, đối chiếu `Case 4.2`).
 - **Đảo giao thông & bục điều tiết (`3.1.6 (11)`):** Thứ tự điểm luôn khớp theo **hướng xe chạy** của dòng xe đi qua (ảnh: `assets/haiwai-v1.2/p46_01_xref362.png`).
 
 ## Quy tắc Roadedge trong kịch bản vật cản, tuyết, nông thôn, lối vào và hốc vỉa hè

@@ -1,6 +1,6 @@
-# 03. Sổ tay gán nhãn `Roadedge` — Mép đường (V1.5)
+# 03. Sổ tay gán nhãn `Roadedge` — Mép đường (V1.6)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadedge` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.3`, `3.1.6`, `3.2`, `3.6`, `3.10.2`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Roadedge` từ [`haiwai-v1.6/changes.md`](../versions/haiwai-v1.6/changes.md) (`V1.6`, `2026-12-22`), [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.3`, `3.1.6`, `3.2`, `3.6`, `3.10.2`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -25,7 +25,7 @@
 
 ---
 
-## 3. 12 Quy tắc gán nhãn `Roadedge` (Mục 3.1.6)
+## 3. 13 Quy tắc gán nhãn `Roadedge` (Mục 3.1.6 — cập nhật `V1.6`)
 
 1. **Thời tiết tuyết phủ:** Gán mép đường dọc theo **viền ngoài đống tuyết**.
 2. **Bồn hoa & chỗ mở dải phân cách:** Bám theo **đường cong chữ U** để gán hoàn chỉnh mép đường.
@@ -59,6 +59,11 @@
     ![Hướng thứ tự điểm Roadedge](../assets/haiwai-v1.2/p46_01_xref362.png)
 
 12. **`(V1.3)` Tính liên tục của loại mép đường:** Nếu trên một đoạn rìa đường, mép có cao độ (`Height-varying curb`) và mép không có cao độ (`Flat_curb`) **xuất hiện xen kẽ nhau trong cự ly ngắn** → **không cần ngắt đoạn**, vẽ liền một đường và gán loại **`Mép đường có thay đổi cao độ`** (`Height-varying curb`).
+13. **`(V1.6)` Hai tiểu đảo an toàn bó vỉa cao gần nút giao (`Mục 3.1.6 (3)`):** Khi gần nút giao có 2 tiểu đảo an toàn nhỏ có bó vỉa cao rõ rệt ghép thành cụm, phân xử theo độ cao **ngoại biên (mép ngoài)** nối giữa 2 tiểu đảo:
+    - **`a.` Ngoại biên bằng phẳng, không có thay đổi cao độ** *(lối ngựa vằn cắt qua mặt nhựa phẳng giữa 2 đảo)*: **tách riêng 2 tiểu đảo** để gán `Roadedge` độc lập, đồng thời gán vạch ngựa vằn cắt ngang qua chúng thành **1 đa giác duy nhất (liền mạch)**.
+    - **`b.` Ngoại biên có sự lên xuống cao độ (`高度起伏`)** *(mép bó vỉa liên tục hạ dốc ở giữa rồi cao trở lại)*: **gộp 2 tiểu đảo thành 1 khối `Roadedge` duy nhất** *(loại `Height-varying curb` theo Case `4.2`)*.
+
+    ![Sơ đồ V1.6: Hai tiểu đảo an toàn gần nút giao (3.1.6 (3a vs 3b))](../assets/diagrams-vi/v16-safety-islands-and-france-cases.svg)
 
 ---
 

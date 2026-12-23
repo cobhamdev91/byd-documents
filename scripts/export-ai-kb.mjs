@@ -8,10 +8,10 @@
  * Zero external npm dependencies + Headless Google Chrome.
  *
  * Outputs in dist/:
- *   1. dist/BYD-Knowledge-Base-V1.4.md          (ChatGPT / Gemini / NotebookLM clean text + rules)
- *   2. dist/BYD-Knowledge-Base-V1.4.jsonl       (Chunked VectorDB JSONL with metadata)
- *   3. dist/BYD-Atlas-So-do-va-Anh-BEV-V1.4.pdf (Visual Atlas: 23 SVGs + 12 Q&A BEV/2D photos)
- *   4. dist/BYD-Full-AI-Pack-V1.4.pdf           (All-in-one Multimodal PDF for Gemini / NotebookLM)
+ *   1. dist/BYD-Knowledge-Base-V1.6.md          (ChatGPT / Gemini / NotebookLM clean text + rules)
+ *   2. dist/BYD-Knowledge-Base-V1.6.jsonl       (Chunked VectorDB JSONL with metadata)
+ *   3. dist/BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf (Visual Atlas: 27 SVGs + 12 Q&A BEV/2D photos)
+ *   4. dist/BYD-Full-AI-Pack-V1.6.pdf           (All-in-one Multimodal PDF for Gemini / NotebookLM)
  */
 
 import fs from 'node:fs';
@@ -26,8 +26,8 @@ const DIAGRAM_DIR = path.join(ROOT, 'assets', 'diagrams-vi');
 const HAIWAI_IMG_DIR = path.join(ROOT, 'assets', 'haiwai-v1.2');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const BUILD_DATE = '2026-12-19';
-const SPEC_VERSION = 'V1.5 (2026-12-17)';
+const BUILD_DATE = '2026-12-23';
+const SPEC_VERSION = 'V1.6 (2026-12-22)';
 
 // ==================== CURATED VISUAL ATLAS CATALOG ====================
 
@@ -69,7 +69,7 @@ const SVG_SECTIONS = [
   },
   {
     id: 'sec-d',
-    title: 'Phần D · Roadedge, Stopline & Quy chuẩn mới V1.4–V1.5 (6 sơ đồ)',
+    title: 'Phần D · Roadedge, Stopline & Quy chuẩn mới V1.4–V1.6 (8 sơ đồ)',
     items: [
       { file: 'roadedge-snap-vs-40cm-gap.svg', title: 'Roadedge: Snap nối liền khi cùng chiều vs Ngắt đôi khe hở ≤ 40 cm khi ngược chiều', ref: 'V1.4 Mục 3.1.6 (10, 11) · Q&A #6, #14' },
       { file: 'stopline-horizontal-slant-step.svg', title: 'Vạch dừng (Stopline) dạng ngang, nghiêng chéo & bậc thang nhiều làn', ref: 'V1.4 Mục 3.1.7 (1–3)' },
@@ -77,6 +77,8 @@ const SVG_SECTIONS = [
       { file: 'v14-intersection-lane-scope.svg', title: 'Quy chuẩn V1.4: Tiếp giáp Lane–Mặt nút giao, Phạm vi 3 cạnh, Chữ T vs Thường & Đỉnh 0', ref: 'V1.4 Mục 3.1.4 (11), 3.1.8 (1, 4, 5, 7.2), 3.13' },
       { file: 'v15-lane-wireless-and-ultrawide.svg', title: 'Quy chuẩn V1.5: 1→N / N→1 không vạch & Làn siêu rộng đổi ngưỡng < 6m sang Làn thường', ref: 'V1.5 Mục 3.1.4 (10), 3.7 (2026-12-16)' },
       { file: 'v15-special-cases-markers-junctions.svg', title: 'Case bổ sung V1.5: Khu cấm dừng tròn, Đảo viền kép, Ngã ba 1 chiều & Vòng xuyến siêu lớn', ref: 'Case bổ sung V1.5 (2026-12-17)' },
+      { file: 'v16-t-junction-vs-merge-diverge.svg', title: 'Quy chuẩn V1.6: 10 kịch bản nhập/tách thường (KHÔNG vẽ) vs 4 kịch bản Mặt nút giao chữ T', ref: 'V1.6 Mục 3.13 (2026-12-22)' },
+      { file: 'v16-safety-islands-and-france-cases.svg', title: 'Quy chuẩn V1.6: Hai tiểu đảo an toàn (3.1.6), Làn hỗn hợp (3.1.4) & Case đặc thù Pháp', ref: 'V1.6 Mục 3.1.4 (17), 3.1.6 (3) & Pháp (2026-12-22)' },
     ],
   },
   {
@@ -100,7 +102,7 @@ const QA_PHOTOS = [
   { file: 'qa_18_sharrow_chevron_bike.jpg', title: 'Q&A #18 · Ký hiệu chevron >> trỏ tới hình xe đạp', note: 'Chỉ gán khung Biển/ký hiệu xe đạp cho hình xe đạp; không gán >> thành mũi tên hướng (V1.4 3.1.8 (1)).' },
   { file: 'qa_19_separated_bike_occluded_roadedge.jpg', title: 'Q&A #19 · Làn xe đạp tách cứng có mặt sau dải bê tông bị khuất', note: 'Nếu nằm trong Goodpolygon: suy đoán bù Roadedge chữ U mặt sau theo Mục 3.1.6 (8) nếu thẳng đều.' },
   { file: 'qa_20_t2_squares_closeup.jpg', title: 'Q&A #20 (Cận) · Hàng ô vuông trắng T\'2 nằm sau Zebra', note: 'Khi không phải hành lang xe đạp nối 2 vỉa hè → gán Stopline (Vạch dừng nước ngoài / Giảm tốc nhường đường).' },
-  { file: 'qa_20_overpass_branch_tjunction.jpg', title: 'Q&A #20 (Toàn cảnh) · Nhánh 1 chiều gầm cầu ra đường chính 2 làn cùng chiều', note: 'Link nhập thuận dòng không cắt ngang → gán Mặt nút giao chữ T (丁字路口面).' },
+  { file: 'qa_20_overpass_branch_tjunction.jpg', title: 'Q&A #20 (Toàn cảnh) · Nhánh 1 chiều gầm cầu ra đường chính 2 làn cùng chiều', note: 'Cập nhật V1.6 (3.13): nhánh phụ 1 chiều thuộc nhập/tách thường → KHÔNG vẽ Mặt nút giao (Mặt chữ T cần nhánh phụ 2 chiều); chỉ vẽ nếu QA chốt riêng theo đèn/vạch dừng.' },
   { file: 'qa_21_zebra_waitzone_stopline_bev.jpg', title: 'Q&A #21 · Zebra & vạch dừng kéo sang làn xe đạp phải', note: 'Zebra & vạch dừng đơn liền mạch kéo hết sơn thực tế (3.1.7 (1,3)); Khu chờ chỉ ngang 3 làn ô tô; Mặt nút giao sát sau Stopline.' },
 ];
 
@@ -312,15 +314,15 @@ function buildMarkdownKb(docs) {
   const aiHeader = `# Bộ Tri Thức Chuẩn Hóa Gán Nhãn Đường BEV / 4D BYD (Phiên bản ${SPEC_VERSION})
 
 > **Hướng dẫn sử dụng cho Trợ lý AI (ChatGPT / Gemini / NotebookLM):**
-> 1. **Quy chuẩn ưu tiên hiện hành:** Luôn lấy **Quy chuẩn Thị trường Nước ngoài \`V1.5\` (\`2026-12-16\` + Case bổ sung \`12-17\`, Delta trên nền \`V1.4\`) + SOP Nền tảng Web (\`2026-12-09\`) + 21 tình huống Q&A thực hành** làm chuẩn trả lời chính.
-> 2. **Phạm vi dùng \`300-10 v3.2.1\`:** Chỉ dùng để đối chiếu **mã số thuộc tính (\`0..99\`, remap \`101–106\`)**, **KPI nghiệm thu (Phụ lục \`4.1\`)**, và **Chỗ đỗ xe / Thanh chặn bánh (\`Slot / StopBlock\`)** mà bản \`V1.5\` không có. Mọi quy tắc đường (như ngưỡng chiều dài \`≥ 150 m\`, đường cấp thấp \`> 6 m\`, 2 vạch ngựa vằn không topo...) đều ưu tiên \`V1.5\`.
-> 3. **Khi trả lời người gán nhãn:** Trích dẫn rõ số **Mục** (ví dụ \`Mục 3.1.4 (10, 11)\`, \`3.7\`, \`3.1.5 (6)\`, \`3.1.8 (7)\`, \`3.13\`), **Q&A #...**, nêu rõ phím tắt thao tác (\`F3\`, \`R\`, \`Y\`, \`U\`, \`K\`, \`J\`, \`H\`, \`Shift+R\`), và đối chiếu sang file hình đi kèm **\`BYD-Atlas-So-do-va-Anh-BEV-V1.5.pdf\`** (25 sơ đồ vector SVG + 12 ảnh BEV/2D Q&A thực tế).
+> 1. **Quy chuẩn ưu tiên hiện hành:** Luôn lấy **Quy chuẩn Thị trường Nước ngoài \`V1.6\` (\`2026-12-22\` + Case đặc thù Pháp \`12-22\`, Delta luỹ tiến trên \`V1.5\` và bản nền \`V1.4\`) + SOP Nền tảng Web (\`2026-12-09\`) + 21 tình huống Q&A thực hành** làm chuẩn trả lời chính.
+> 2. **Phạm vi dùng \`300-10 v3.2.1\`:** Chỉ dùng để đối chiếu **mã số thuộc tính (\`0..99\`, remap \`101–106\`)**, **KPI nghiệm thu (Phụ lục \`4.1\`)**, và **Chỗ đỗ xe / Thanh chặn bánh (\`Slot / StopBlock\`)** mà bản \`V1.6\` không có. Mọi quy tắc đường (như ngưỡng chiều dài \`≥ 150 m\`, đường cấp thấp \`> 6 m\`, 2 vạch ngựa vằn không topo...) đều ưu tiên \`V1.6\`.
+> 3. **Khi trả lời người gán nhãn:** Trích dẫn rõ số **Mục** (ví dụ \`Mục 3.1.4 (10, 11, 17)\`, \`3.1.6 (3)\`, \`3.7\`, \`3.1.5 (6)\`, \`3.1.8 (7)\`, \`3.13\`), **Q&A #...**, nêu rõ phím tắt thao tác (\`F3\`, \`R\`, \`Y\`, \`U\`, \`K\`, \`J\`, \`H\`, \`Shift+R\`), và đối chiếu sang file hình đi kèm **\`BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf\`** (27 sơ đồ vector SVG + 12 ảnh BEV/2D Q&A thực tế).
 
 ## Mục lục 10 chuyên đề trong tài liệu
 
 ${docs.map((d) => `${d.partNum}. **Phần ${d.partNum} · ${d.title}** (\`${d.docId}\`)`).join('\n')}
 
-## Danh mục hình minh họa đối chiếu trong \`BYD-Atlas-So-do-va-Anh-BEV-V1.5.pdf\`
+## Danh mục hình minh họa đối chiếu trong \`BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf\`
 
 ${SVG_SECTIONS.map((sec) => `- **${sec.title}:** ` + sec.items.map((it) => `\`${it.file}\` (${it.ref})`).join('; ')).join('\n')}
 - **12 Ảnh BEV/2D Q&A thực tế:** ${QA_PHOTOS.map((q) => `\`${q.file}\` (${q.title.split('·')[0].trim()})`).join('; ')}.
@@ -351,8 +353,8 @@ function buildJsonlChunks(docs) {
           doc_id: doc.docId,
           doc_title: doc.title,
           section: sectionTitle,
-          version: 'V1.5',
-          updated: '2026-12-15',
+          version: 'V1.6',
+          updated: '2026-12-23',
           text: `[${doc.title} > ${sectionTitle}]\n${secText}`,
         })
       );
@@ -398,9 +400,13 @@ function buildAtlasHtmlFragments() {
     </section>`;
   }).join('\n');
 
+  const missingPhotos = [];
   const photoCards = QA_PHOTOS.map((q) => {
     const abs = path.join(HAIWAI_IMG_DIR, q.file);
-    if (!fs.existsSync(abs)) throw new Error(`Missing Q&A image: ${abs}`);
+    if (!fs.existsSync(abs)) {
+      missingPhotos.push(q.file);
+      return '';
+    }
     totalPhoto++;
     const href = pathToFileURL(abs).href;
     return `
@@ -409,17 +415,25 @@ function buildAtlasHtmlFragments() {
         <img class="photo-img" src="${href}" alt="${escapeHtml(q.title)}"/>
         <div class="photo-note">${escapeHtml(q.note)}</div>
       </div>`;
-  }).join('\n');
+  })
+    .filter(Boolean)
+    .join('\n');
 
-  const photosHtml = `
+  if (missingPhotos.length > 0) {
+    console.warn(`Warning: Skipped ${missingPhotos.length} local gitignored Q&A photo(s) not present in assets/haiwai-v1.2/`);
+  }
+
+  const photosHtml = totalPhoto > 0
+    ? `
     <section class="atlas-section page-break">
-      <h2>Phần F · 12 Ảnh BEV / 2D Tình huống Thực tế Q&amp;A (cập nhật V1.4)</h2>
+      <h2>Phần F · ${totalPhoto} Ảnh BEV / 2D Tình huống Thực tế Q&amp;A (cập nhật V1.6)</h2>
       <div class="photo-grid">
         ${photoCards}
       </div>
-    </section>`;
+    </section>`
+    : '';
 
-  return { html: svgHtml + '\n' + photosHtml, totalSvg, totalPhoto };
+  return { html: svgHtml + (photosHtml ? '\n' + photosHtml : ''), totalSvg, totalPhoto };
 }
 
 function getSharedPdfCss() {
@@ -619,18 +633,18 @@ function main() {
 
   // 1. Export Markdown KB
   const mdText = buildMarkdownKb(docs);
-  const mdPath = path.join(DIST_DIR, 'BYD-Knowledge-Base-V1.5.md');
+  const mdPath = path.join(DIST_DIR, 'BYD-Knowledge-Base-V1.6.md');
   fs.writeFileSync(mdPath, mdText, 'utf8');
   console.log(`Exported ${path.relative(ROOT, mdPath)} (${(Buffer.byteLength(mdText, 'utf8') / 1024).toFixed(1)} KB, ${docs.length} parts)`);
 
   // 2. Export JSONL VectorDB Chunks
   const jsonlText = buildJsonlChunks(docs);
-  const jsonlPath = path.join(DIST_DIR, 'BYD-Knowledge-Base-V1.5.jsonl');
+  const jsonlPath = path.join(DIST_DIR, 'BYD-Knowledge-Base-V1.6.jsonl');
   fs.writeFileSync(jsonlPath, jsonlText, 'utf8');
   const chunkCount = jsonlText.trim().split('\n').length;
   console.log(`Exported ${path.relative(ROOT, jsonlPath)} (${(Buffer.byteLength(jsonlText, 'utf8') / 1024).toFixed(1)} KB, ${chunkCount} chunks)`);
 
-  // 3. Build Atlas HTML fragment (23 SVGs + 12 Q&A photos)
+  // 3. Build Atlas HTML fragment (27 SVGs + 12 Q&A photos)
   const atlas = buildAtlasHtmlFragments();
   const sharedCss = getSharedPdfCss();
 
@@ -639,20 +653,20 @@ function main() {
 <html lang="vi">
 <head>
   <meta charset="utf-8"/>
-  <title>Atlas Sơ đồ SVG &amp; Ảnh BEV BYD V1.5</title>
+  <title>Atlas Sơ đồ SVG &amp; Ảnh BEV BYD V1.6</title>
   <style>${sharedCss}</style>
 </head>
 <body>
   <div class="cover-banner">
     <span class="cover-badge">BYD · Nước ngoài ${SPEC_VERSION} · Build ${BUILD_DATE}</span>
     <h1>Atlas Sơ đồ Vector SVG &amp; Ảnh BEV/2D Thực tế (Q&amp;A)</h1>
-    <p>Tài liệu thị giác đi kèm <strong>BYD-Knowledge-Base-V1.5.md</strong> — Gồm toàn bộ ${atlas.totalSvg} sơ đồ vector SVG tiếng Việt và ${atlas.totalPhoto} ảnh BEV/2D tình huống thực tế.</p>
+    <p>Tài liệu thị giác đi kèm <strong>BYD-Knowledge-Base-V1.6.md</strong> — Gồm toàn bộ ${atlas.totalSvg} sơ đồ vector SVG tiếng Việt và ${atlas.totalPhoto} ảnh BEV/2D tình huống thực tế.</p>
   </div>
   ${atlas.html}
 </body>
 </html>`;
-  const atlasRes = renderPdfViaChrome(chromeBin, atlasHtml, 'BYD-Atlas-So-do-va-Anh-BEV-V1.5.pdf', 'atlas-ai');
-  console.log(`Exported dist/BYD-Atlas-So-do-va-Anh-BEV-V1.5.pdf (${atlasRes.sizeKB} KB, ${atlas.totalSvg} SVGs + ${atlas.totalPhoto} Q&A photos)`);
+  const atlasRes = renderPdfViaChrome(chromeBin, atlasHtml, 'BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf', 'atlas-ai');
+  console.log(`Exported dist/BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf (${atlasRes.sizeKB} KB, ${atlas.totalSvg} SVGs + ${atlas.totalPhoto} Q&A photos)`);
 
   // 5. Export Full All-in-One Multimodal PDF (best single-file drop for Gemini / NotebookLM)
   const mdHtml = markdownToHtml(mdText);
@@ -660,13 +674,13 @@ function main() {
 <html lang="vi">
 <head>
   <meta charset="utf-8"/>
-  <title>BYD Full AI Knowledge Pack V1.5 (Text + SVG + BEV)</title>
+  <title>BYD Full AI Knowledge Pack V1.6 (Text + SVG + BEV)</title>
   <style>${sharedCss}</style>
 </head>
 <body>
   <div class="cover-banner">
     <span class="cover-badge">BYD · Full Multimodal AI Pack · ${SPEC_VERSION}</span>
-    <h1>Bộ Tri thức Gán nhãn BEV/2D BYD V1.5 (Chữ + ${atlas.totalSvg} SVG + ${atlas.totalPhoto} Ảnh BEV)</h1>
+    <h1>Bộ Tri thức Gán nhãn BEV/2D BYD V1.6 (Chữ + ${atlas.totalSvg} SVG + ${atlas.totalPhoto} Ảnh BEV)</h1>
     <p>Phiên bản gộp 1 file hoàn chỉnh dành cho Gemini Chat / Gems / NotebookLM · Cập nhật ${BUILD_DATE}</p>
   </div>
   ${mdHtml}
@@ -674,8 +688,8 @@ function main() {
   ${atlas.html}
 </body>
 </html>`;
-  const fullRes = renderPdfViaChrome(chromeBin, fullHtml, 'BYD-Full-AI-Pack-V1.5.pdf', 'full-ai');
-  console.log(`Exported dist/BYD-Full-AI-Pack-V1.5.pdf (${fullRes.sizeKB} KB)`);
+  const fullRes = renderPdfViaChrome(chromeBin, fullHtml, 'BYD-Full-AI-Pack-V1.6.pdf', 'full-ai');
+  console.log(`Exported dist/BYD-Full-AI-Pack-V1.6.pdf (${fullRes.sizeKB} KB)`);
 }
 
 main();

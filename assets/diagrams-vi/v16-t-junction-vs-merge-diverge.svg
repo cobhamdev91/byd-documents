@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 610" width="980" height="610" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-red-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="980" height="610" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="0" y="0" width="980" height="62" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="48" width="980" height="14" fill="#F8FAFC"/>
+  <line x1="0" y1="62" x2="980" y2="62" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Quy chuẩn V1.6 · Mục 3.13: Nhập/tách thường (KHÔNG vẽ) vs Mặt nút giao chữ T</text>
+  <text x="24" y="47" font-size="11.8" fill="#475569">Feishu Spec V1.6 (2026-12-22) — Tiêu chí cốt lõi: Mặt nút giao chữ T bắt buộc nhánh phụ 2 chiều (vào được VÀ ra được, không cắt chiều ngược)</text>
+
+  <!-- Legend Bar -->
+  <rect x="20" y="72" width="940" height="30" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <line x1="38" y1="87" x2="68" y2="87" stroke="#2563EB" stroke-width="3.5"/>
+  <text x="76" y="91" font-size="11" font-weight="600" fill="#1E3A8A">Dải phân cách cứng (硬隔离)</text>
+  <line x1="258" y1="87" x2="290" y2="87" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="298" y="91" font-size="11" font-weight="600" fill="#991B1B">Hướng xe chạy thực tế (实际车流方向)</text>
+  <rect x="528" y="79" width="24" height="16" fill="none" stroke="#1E293B" stroke-width="1.6"/>
+  <text x="560" y="91" font-size="11" font-weight="600" fill="#1E293B">Phạm vi giao cắt luồng xe (车流交汇范围)</text>
+  <rect x="814" y="79" width="22" height="16" rx="2" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="844" y="91" font-size="11" font-weight="700" fill="#166534">Vẽ Chữ T</text>
+
+  <!-- SECTION 1: 10 NORMAL MERGE/DIVERGE SCENARIOS (NO INTERSECTION POLYGON) -->
+  <rect x="20" y="112" width="940" height="270" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+  <rect x="20" y="112" width="940" height="32" rx="10" fill="#FEE2E2"/>
+  <rect x="20" y="132" width="940" height="12" fill="#FEE2E2"/>
+  <text x="34" y="133" font-size="12.5" font-weight="700" fill="#991B1B">A. 10 Kịch bản nhập/tách luồng thông thường (普通汇入汇出场景) → KHÔNG CẦN vẽ Mặt nút giao</text>
+
+  <!-- Row 1: 6 Straight / 2->1 Merge / 1->2 Diverge cards -->
+  <!-- 1: 1-way straight -->
+  <rect x="34" y="154" width="144" height="92" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="56" y="170" width="100" height="44" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <line x1="66" y1="192" x2="144" y2="192" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red-sm)"/>
+  <text x="106" y="236" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">1. Đi thẳng 1 chiều</text>
+
+  <!-- 2: 2-way straight -->
+  <rect x="188" y="154" width="144" height="92" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="210" y="170" width="100" height="44" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <line x1="298" y1="183" x2="222" y2="183" stroke="#DC2626" stroke-width="1.9" marker-end="url(#arr-red-sm)"/>
+  <line x1="222" y1="201" x2="298" y2="201" stroke="#DC2626" stroke-width="1.9" marker-end="url(#arr-red-sm)"/>
+  <text x="260" y="236" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">2. Đi thẳng 2 chiều</text>
+
+  <!-- 3: 1-way 2->1 merge -->
+  <rect x="342" y="154" width="144" height="92" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="364" y="170" width="100" height="44" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <line x1="372" y1="183" x2="452" y2="183" stroke="#DC2626" stroke-width="1.9" marker-end="url(#arr-red-sm)"/>
+  <path d="M 372 204 L 406 204 Q 418 204 426 188" fill="none" stroke="#DC2626" stroke-width="1.9" marker-end="url(#arr-red-sm)"/>
+  <text x="414" y="236" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">3. Nhập 2→1 (1 chiều)</text>
+
+  <!-- 4: 2-way 2->1 merge -->
+  <rect x="496" y="154" width="144" height="92" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="518" y="168" width="100" height="48" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <line x1="608" y1="178" x2="530" y2="178" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <line x1="526" y1="194" x2="606" y2="194" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 526 208 L 560 208 Q 572 208 580 198" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <text x="568" y="236" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">4. Nhập 2→1 (2 chiều)</text>
+
+  <!-- 5: 1-way 1->2 diverge -->
+  <rect x="650" y="154" width="144" height="92" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="672" y="170" width="100" height="44" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <line x1="680" y1="183" x2="760" y2="183" stroke="#DC2626" stroke-width="1.9" marker-end="url(#arr-red-sm)"/>
+  <path d="M 704 184 Q 718 186 728 202 L 760 202" fill="none" stroke="#DC2626" stroke-width="1.9" marker-end="url(#arr-red-sm)"/>
+  <text x="722" y="236" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">5. Tách 1→2 (1 chiều)</text>
+
+  <!-- 6: 2-way 1->2 diverge -->
+  <rect x="804" y="154" width="142" height="92" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="825" y="168" width="100" height="48" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+  <line x1="915" y1="178" x2="837" y2="178" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <line x1="833" y1="194" x2="913" y2="194" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 858 195 Q 872 197 882 208 L 913 208" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <text x="875" y="236" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">6. Tách 1→2 (2 chiều)</text>
+
+  <!-- Row 2: 4 T-shaped ONE-WAY side road scenarios (CRITICAL!) -->
+  <!-- 7: 1-way main + 1-way side merge IN -->
+  <rect x="34" y="256" width="222" height="114" rx="6" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3"/>
+  <path d="M 78 268 H 212 V 302 H 164 V 334 H 126 V 302 H 78 Z" fill="#FFF5F5" stroke="#334155" stroke-width="1.4"/>
+  <line x1="88" y1="285" x2="200" y2="285" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red-sm)"/>
+  <path d="M 145 330 L 145 304 Q 145 289 165 289 L 194 289" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red-sm)"/>
+  <text x="145" y="352" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991B1B">7. Chính 1 chiều + Phụ 1 chiều NHẬP</text>
+  <text x="145" y="365" text-anchor="middle" font-size="9.5" fill="#64748B">Không rẽ xuống được → ✕ Không vẽ mặt</text>
+
+  <!-- 8: 2-way main + 1-way side merge IN -->
+  <rect x="266" y="256" width="222" height="114" rx="6" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3"/>
+  <path d="M 310 264 H 444 V 304 H 396 V 334 H 358 V 304 H 310 Z" fill="#FFF5F5" stroke="#334155" stroke-width="1.4"/>
+  <line x1="432" y1="276" x2="322" y2="276" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <line x1="322" y1="292" x2="432" y2="292" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <path d="M 377 330 L 377 308 Q 377 295 397 295 L 426 295" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <text x="377" y="352" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991B1B">8. Chính 2 chiều + Phụ 1 chiều NHẬP</text>
+  <text x="377" y="365" text-anchor="middle" font-size="9.5" fill="#64748B">Không cắt chiều ngược → ✕ Không vẽ mặt</text>
+
+  <!-- 9: 1-way main + 1-way side diverge OUT -->
+  <rect x="498" y="256" width="222" height="114" rx="6" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3"/>
+  <path d="M 542 268 H 676 V 302 H 628 V 334 H 590 V 302 H 542 Z" fill="#FFF5F5" stroke="#334155" stroke-width="1.4"/>
+  <line x1="552" y1="285" x2="664" y2="285" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red-sm)"/>
+  <path d="M 564 289 L 590 289 Q 609 289 609 306 L 609 326" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red-sm)"/>
+  <text x="609" y="352" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991B1B">9. Chính 1 chiều + Phụ 1 chiều TÁCH</text>
+  <text x="609" y="365" text-anchor="middle" font-size="9.5" fill="#64748B">Không nhập ngược lên → ✕ Không vẽ mặt</text>
+
+  <!-- 10: 2-way main + 1-way side diverge OUT -->
+  <rect x="730" y="256" width="216" height="114" rx="6" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3"/>
+  <path d="M 772 264 H 904 V 304 H 856 V 334 H 818 V 304 H 772 Z" fill="#FFF5F5" stroke="#334155" stroke-width="1.4"/>
+  <line x1="892" y1="276" x2="784" y2="276" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <line x1="784" y1="292" x2="892" y2="292" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <path d="M 796 295 L 820 295 Q 837 295 837 310 L 837 326" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <text x="838" y="352" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991B1B">10. Chính 2 chiều + Phụ 1 chiều TÁCH</text>
+  <text x="838" y="365" text-anchor="middle" font-size="9.5" fill="#64748B">Chỉ tách 1 chiều → ✕ Không vẽ mặt</text>
+
+  <!-- SECTION 2: 4 T-JUNCTION POLYGON SCENARIOS (REQUIRED) -->
+  <rect x="20" y="394" width="940" height="202" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.4"/>
+  <rect x="20" y="394" width="940" height="32" rx="10" fill="#DCFCE7"/>
+  <rect x="20" y="414" width="940" height="12" fill="#DCFCE7"/>
+  <text x="34" y="415" font-size="12.5" font-weight="700" fill="#166534">B. 4 Kịch bản CẦN vẽ Mặt nút giao chữ T (丁字路口面) — Nhánh phụ 2 chiều (VÀO được &amp; RA được, không giao cắt)</text>
+
+  <!-- T1: 1-way main + 2-way side -->
+  <rect x="34" y="438" width="222" height="146" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.3"/>
+  <path d="M 76 452 H 214 V 494 H 170 V 536 H 120 V 494 H 76 Z" fill="#ECFDF5" stroke="#15803D" stroke-width="1.6"/>
+  <line x1="86" y1="471" x2="202" y2="471" stroke="#DC2626" stroke-width="1.9" marker-end="url(#arr-red-sm)"/>
+  <path d="M 98 475 L 122 475 Q 134 475 134 494 L 134 528" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <path d="M 156 530 L 156 496 Q 156 479 172 479 L 200 479" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <text x="145" y="556" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">1. Đường chính 1 chiều</text>
+  <text x="145" y="571" text-anchor="middle" font-size="9.6" fill="#475569">+ Nhánh phụ 2 chiều (rẽ vào &amp; nhập ra)</text>
+
+  <!-- T2: 2-way main + 2-way side (no crossing) -->
+  <rect x="266" y="438" width="222" height="146" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.3"/>
+  <path d="M 308 448 H 446 V 496 H 402 V 536 H 352 V 496 H 308 Z" fill="#ECFDF5" stroke="#15803D" stroke-width="1.6"/>
+  <line x1="434" y1="461" x2="320" y2="461" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <line x1="320" y1="478" x2="434" y2="478" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-red-sm)"/>
+  <path d="M 332 482 L 354 482 Q 366 482 366 498 L 366 528" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 388 530 L 388 498 Q 388 484 404 484 L 432 484" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <text x="377" y="556" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">2. Đường chính 2 chiều</text>
+  <text x="377" y="571" text-anchor="middle" font-size="9.6" fill="#475569">+ Nhánh phụ 2 chiều (không cắt chiều ←)</text>
+
+  <!-- T3: 2->1 merge with hard divider on LEFT + 2-way side -->
+  <rect x="498" y="438" width="222" height="146" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.3"/>
+  <path d="M 538 448 H 680 V 496 H 636 V 536 H 586 V 496 H 538 Z" fill="#ECFDF5" stroke="#15803D" stroke-width="1.6"/>
+  <!-- Hard divider on left -->
+  <line x1="538" y1="472" x2="574" y2="472" stroke="#2563EB" stroke-width="3.2"/>
+  <line x1="546" y1="460" x2="668" y2="466" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 546 484 L 582 484 Q 594 484 612 472" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 564 464 Q 598 468 600 496 L 600 528" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 622 530 L 622 496 Q 622 478 638 478 L 668 478" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <text x="609" y="556" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">3. Nhập 2→1 + Cách ly cứng trái</text>
+  <text x="609" y="571" text-anchor="middle" font-size="9.6" fill="#475569">+ Nhánh phụ 2 chiều (còn rẽ vào &amp; nhập ra)</text>
+
+  <!-- T4: 1->2 diverge with hard divider on RIGHT + 2-way side -->
+  <rect x="730" y="438" width="216" height="146" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.3"/>
+  <path d="M 768 448 H 908 V 496 H 864 V 536 H 814 V 496 H 768 Z" fill="#ECFDF5" stroke="#15803D" stroke-width="1.6"/>
+  <!-- Hard divider on right -->
+  <line x1="872" y1="472" x2="908" y2="472" stroke="#2563EB" stroke-width="3.2"/>
+  <path d="M 776 472 L 820 472 L 896 460" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 812 472 L 896 484" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 786 475 L 814 475 Q 828 475 828 494 L 828 528" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 850 530 L 850 494 Q 850 484 868 484 L 894 484" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red-sm)"/>
+  <path d="M 850 510 Q 852 468 874 464 L 894 462" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arr-red-sm)"/>
+  <text x="838" y="556" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">4. Tách 1→2 + Cách ly cứng phải</text>
+  <text x="838" y="571" text-anchor="middle" font-size="9.6" fill="#475569">+ Nhánh phụ 2 chiều (ra cả 2 nhánh)</text>
+</svg>

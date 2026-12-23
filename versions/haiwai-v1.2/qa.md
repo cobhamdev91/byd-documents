@@ -1,6 +1,6 @@
 # Hỏi – Đáp thực hành Quy chuẩn Gán nhãn Nước ngoài V1.2 (Q&A)
 
-> **Tài liệu quy chuẩn chính:** [`../haiwai-v1.5/changes.md`](../haiwai-v1.5/changes.md) (Delta `V1.5` hiện hành) + bản nền [`../haiwai-v1.4/full-spec.md`](../haiwai-v1.4/full-spec.md) *(bản lịch sử V1.2: [`full-spec.md`](full-spec.md))*.
+> **Tài liệu quy chuẩn chính:** [`../haiwai-v1.6/changes.md`](../haiwai-v1.6/changes.md) (Delta `V1.6` hiện hành) + [`../haiwai-v1.5/changes.md`](../haiwai-v1.5/changes.md) + bản nền [`../haiwai-v1.4/full-spec.md`](../haiwai-v1.4/full-spec.md) *(bản lịch sử V1.2: [`full-spec.md`](full-spec.md))*.
 > **Thuật ngữ bổ trợ:** [`guides/thuat-ngu/README.md`](../../guides/thuat-ngu/README.md).
 
 ## Mục lục tra cứu nhanh
@@ -26,7 +26,7 @@
 | 17 | [Quy tắc có vẽ và không vẽ các ký hiệu trong làn xe phi cơ giới và khu chờ xe phi cơ giới (Cập nhật 2026-12-14)](#17-quy-tắc-có-vẽ-và-không-vẽ-các-ký-hiệu-trong-làn-xe-phi-cơ-giới-và-khu-chờ-xe-phi-cơ-giới-cập-nhật-2026-12-14) | `2.1–2.5`, `3.1.4–3.1.8`, `Cập nhật 2026-12-14` |
 | 18 | [Ký hiệu 2 dấu mũi tên chevron trỏ tới hình xe đạp ở giao lộ là gì và gán thế nào?](#18-ký-hiệu-2-dấu-mũi-tên-chevron-trỏ-tới-hình-xe-đạp-ở-giao-lộ-là-gì-và-gán-thế-nào) | `2.5.2`, `3.1.8 (2)`, `Cập nhật 2026-12-14` |
 | 19 | [Làn xe phi cơ giới tách cứng ngoài dải bê tông có mặt sau bị khuất: có vẽ Roadedge ngoài cùng, mặt sau, Border và Lane không?](#19-làn-xe-phi-cơ-giới-tách-cứng-ngoài-dải-bê-tông-có-mặt-sau-bị-khuất-có-vẽ-roadedge-ngoài-cùng-mặt-sau-border-và-lane-không) | `3.1.1 (2)`, `3.1.2 (2)`, `3.1.4 (3, 7)`, `3.1.6 (2, 7, 8, 10)` |
-| 20 | [Hàng ô vuông trắng sau Zebra ở nhánh 1 chiều gầm cầu vượt đi ra đường chính 2 làn cùng chiều là vạch gì và có phải Mặt nút giao chữ T không?](#20-hàng-ô-vuông-trắng-sau-zebra-ở-nhánh-1-chiều-gầm-cầu-vượt-đi-ra-đường-chính-2-làn-cùng-chiều-là-vạch-gì-và-có-phải-mặt-nút-giao-chữ-t-không) | `2.4.2`, `2.5.2`, `3.1.5 (18)`, `3.1.8 (6.2)`, `3.13 (V1.4)` |
+| 20 | [Hàng ô vuông trắng sau Zebra ở nhánh 1 chiều gầm cầu vượt đi ra đường chính 2 làn cùng chiều là vạch gì và có phải Mặt nút giao chữ T không?](#20-hàng-ô-vuông-trắng-sau-zebra-ở-nhánh-1-chiều-gầm-cầu-vượt-đi-ra-đường-chính-2-làn-cùng-chiều-là-vạch-gì-và-có-phải-mặt-nút-giao-chữ-t-không) | `2.4.2`, `2.5.2`, `3.1.5 (18)`, `3.1.8 (6.2)`, `3.13 (V1.4 / V1.6)` |
 | 21 | [Cụm Zebra và vạch dừng kéo dài sang cả làn xe đạp bên phải với Khu chờ xe phi cơ giới nằm giữa Zebra và Stopline vẽ thế nào?](#21-cụm-zebra-và-vạch-dừng-kéo-dài-sang-cả-làn-xe-đạp-bên-phải-với-khu-chờ-xe-phi-cơ-giới-nằm-giữa-zebra-và-stopline-vẽ-thế-nào) | `2.4.2`, `3.1.4 (11)`, `3.1.7 (1, 3, 5)`, `3.1.8 (3, 6.2)`, `Case V1.5` |
 
 ---
@@ -402,9 +402,9 @@
    - Vì nhánh đường dưới gầm cầu vượt chỉ có vỉa hè đi bộ hai bên (không phải lối xe đạp nối từ vỉa hè này sang vỉa hè kia) và ngay miệng nhánh có đèn tín hiệu → đây là **`Stopline`** loại **`Vạch dừng nước ngoài`** (`海外停止线`, `Mục 2.4.2`) *(chỉ đổi sang `Vạch giảm tốc nhường đường` nếu có biển/ký hiệu tam giác ngược đi kèm)*.
    - **Cách vẽ:** Vẽ `1` đoạn thẳng 2 điểm chính giữa hàng ô vuông trắng nối hai mép nhánh; **`Lane` của nhánh đi ra** *(nếu trong `Goodpolygon`)* kéo **xuyên qua `Zebra`** và dừng ngay tại `Stopline` này; **`Zebra`** nằm hoàn toàn bên ngoài `Mặt nút giao`.
    - *(Phân biệt: chỉ gán `Border` loại `Vạch dẫn hướng xe phi cơ giới - nét đứt` theo `3.1.5 (18)` khi hàng ô vuông chạy xuyên hai bên vỉa hè nối vào làn xe đạp tạo thành hành lang xe đạp băng ngang nút giao.)*
-2. **Có gọi là `Mặt nút giao chữ T` (`丁字路口面`) không? — CÓ:**
-   - Theo **Mục `2.5.2` & `3.13`** (`full-spec.md`): khi hướng lưu thông **không giao cắt** (`Link` không cắt nhau — đường phụ 1 chiều chỉ nhập thuận dòng vào tuyến chính 2 làn cùng chiều và không thể cắt ngang), nút giao đó là **`Mặt nút giao chữ T`**. *(Không chọn `Mặt nút giao đặc biệt nước ngoài` vì nhánh phụ có đủ `Zebra` và vạch dừng `T'2`.)*
-   - Cạnh tiếp giáp nhánh phụ đặt **sát khít ngay phía ngoài `Stopline` `T'2`** (không gồm `Stopline`, không trùm `Zebra`); hai cạnh cắt ngang đường chính lấy theo ranh giới hai góc bo vỉa hè của ngã ba. Theo **`V1.4 Mục 3.13 (5.1.2)`**, bên trong `Mặt nút giao chữ T`: **làn đường chính nào có đủ cả 2 biên trái và phải** thì vẽ `Lane` **bình thường, không cần ngắt đoạn**; chỉ làn sát miệng nhánh bị khuyết 1 biên mới dừng ở cạnh vào và vẽ tiếp từ cạnh ra.
+2. **Có gọi là `Mặt nút giao chữ T` (`丁字路口面`) không? — CẬP NHẬT QUAN TRỌNG THEO `Spec V1.6` (`Mục 3.13`, `2026-12-22`):**
+   - **Quy định mới `V1.6 Mục 3.13` (xem sơ đồ [`v16-t-junction-vs-merge-diverge.svg`](../../assets/diagrams-vi/v16-t-junction-vs-merge-diverge.svg)):** Điều kiện bắt buộc của **`Mặt nút giao chữ T`** là **nhánh phụ phải đi được 2 chiều** (từ đường chính rẽ thuận dòng vào nhánh phụ **VÀ** từ nhánh phụ nhập thuận dòng ra đường chính, không cắt chiều ngược). Các giao điểm hình chữ T có **nhánh phụ chỉ 1 chiều** (chỉ nhập vào hoặc chỉ tách ra) được xếp vào nhóm **nhập/tách luồng thông thường (`普通汇入汇出`) → KHÔNG vẽ Mặt nút giao (`无需制作路口面`)**.
+   - **Áp dụng vào ca gầm cầu này:** Vì nhánh dưới gầm cầu có 2 biển cấm đi ngược chiều (**nhánh phụ 1 chiều chỉ nhập vào**), theo nguyên tắc chung của **`Spec V1.6` là KHÔNG vẽ `Mặt nút giao chữ T`** (nhánh 1 chiều nhập thuận dòng bình thường). *Lưu ý:* Riêng trường hợp miệng nhánh có **đèn giao thông + `Zebra` + vạch dừng `T'2`** như ảnh này, nếu QA lô task yêu cầu khoanh mặt nút giao để khớp với hệ thống đèn/vạch dừng *(theo cách làm cũ `V1.4`)* thì mới gán theo xác nhận QA; khi vẽ `Mặt nút giao chữ T`, cạnh tiếp giáp nhánh phụ đặt sát khít ngay sau `Stopline` `T'2`, và các làn đường chính đủ cả 2 biên trái/phải vẫn giữ `Lane` liên tục không ngắt đoạn (`V1.4 Mục 3.13`).
 
 ---
 

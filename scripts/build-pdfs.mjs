@@ -4,7 +4,7 @@
  * using zero external npm dependencies + Headless Google Chrome.
  *
  * Outputs:
- *   dist/BYD-So-tay-Gan-nhan-V1.4.pdf
+ *   dist/BYD-So-tay-Gan-nhan-V1.6.pdf
  *   dist/BYD-To-tra-nhanh-Phim-tat-va-Thuoc-tinh.pdf
  */
 
@@ -16,45 +16,60 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
-const CHROME_BIN = process.env.CHROME_BIN || '/usr/bin/google-chrome';
 
-const BUILD_DATE = '2026-12-16';
+function findChromeBin() {
+  const candidates = [
+    process.env.CHROME_BIN,
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  throw new Error('Could not find Google Chrome executable. Set CHROME_BIN environment variable.');
+}
+
+const CHROME_BIN = findChromeBin();
+
+const BUILD_DATE = '2026-12-23';
 
 // ==================== PUBLICATION DEFINITIONS ====================
 
 const PUBLICATIONS = [
   {
     id: 'handbook',
-    outFile: 'BYD-So-tay-Gan-nhan-V1.4.pdf',
+    outFile: 'BYD-So-tay-Gan-nhan-V1.6.pdf',
     title: 'Sổ tay Gán nhãn Đường BEV / 4D — BYD',
-    shortTitle: 'Sổ tay Gán nhãn BYD (Nước ngoài V1.4)',
-    subtitle: 'Quy chuẩn Thị trường Nước ngoài V1.4 · SOP Nền tảng Web · Thuật ngữ · Q&A Thực hành',
-    versionBadge: 'Nước ngoài V1.4 (2026-12-15) · SOP Web (2026-12-02)',
+    shortTitle: 'Sổ tay Gán nhãn BYD (Nước ngoài V1.6)',
+    subtitle: 'Quy chuẩn Thị trường Nước ngoài V1.6 · SOP Nền tảng Web · Thuật ngữ · Q&A Thực hành',
+    versionBadge: 'Nước ngoài V1.6 (2026-12-22) · SOP Web (2026-12-09)',
     hasCover: true,
     hasToc: true,
     compact: false,
     chapters: [
       { id: 'ch-00', relPath: 'guides/00-phim-tat-va-thao-tac-web.md', label: '00. Phím tắt & Thao tác Nền tảng Web' },
-      { id: 'ch-01', relPath: 'guides/01-lane.md', label: '01. Lane — Đường tâm làn (V1.4)' },
-      { id: 'ch-02', relPath: 'guides/02-border.md', label: '02. Border — Vạch làn đường (V1.4)' },
-      { id: 'ch-03', relPath: 'guides/03-roadedge.md', label: '03. Roadedge — Mép đường (V1.4)' },
-      { id: 'ch-04', relPath: 'guides/04-stopline.md', label: '04. Stopline — Vạch dừng (V1.4)' },
-      { id: 'ch-05', relPath: 'guides/05-roadmarker.md', label: '05. Roadmarker — Ký hiệu mặt đường (V1.4)' },
+      { id: 'ch-01', relPath: 'guides/01-lane.md', label: '01. Lane — Đường tâm làn (V1.6)' },
+      { id: 'ch-02', relPath: 'guides/02-border.md', label: '02. Border — Vạch làn đường (V1.6)' },
+      { id: 'ch-03', relPath: 'guides/03-roadedge.md', label: '03. Roadedge — Mép đường (V1.6)' },
+      { id: 'ch-04', relPath: 'guides/04-stopline.md', label: '04. Stopline — Vạch dừng (V1.6)' },
+      { id: 'ch-05', relPath: 'guides/05-roadmarker.md', label: '05. Roadmarker — Ký hiệu mặt đường (V1.6)' },
       { id: 'ch-06', relPath: 'guides/06-goodpolygon-va-kiem-duyet.md', label: '06. Phạm vi hợp lệ, Goodpolygon & Kiểm duyệt (QC)' },
       { id: 'ch-07', relPath: 'guides/07-bang-thuoc-tinh-nhanh.md', label: '07. Bảng tra cứu thuộc tính nhanh' },
       { id: 'ch-08', relPath: 'guides/thuat-ngu/lan-thuy-trieu.md', label: 'Thuật ngữ 1 · Làn thủy triều (潮汐车道)', titlePrefix: 'Thuật ngữ 1 · ' },
       { id: 'ch-09', relPath: 'guides/thuat-ngu/quan-he-topo.md', label: 'Thuật ngữ 2 · Quan hệ topo (拓扑关系)', titlePrefix: 'Thuật ngữ 2 · ' },
       { id: 'ch-10', relPath: 'guides/thuat-ngu/entrance-confusion.md', label: 'Thuật ngữ 3 · Nhầm lẫn cạnh lối vào (300-10)', titlePrefix: 'Thuật ngữ 3 · ' },
-      { id: 'ch-11', relPath: 'versions/haiwai-v1.2/qa.md', label: 'Phụ lục Q&A · 21 Tình huống Thực hành (V1.4)', titlePrefix: 'Phụ lục Q&A · ', stripSections: ['Mục lục tra cứu nhanh'] },
+      { id: 'ch-11', relPath: 'versions/haiwai-v1.2/qa.md', label: 'Phụ lục Q&A · 21 Tình huống Thực hành (V1.6)', titlePrefix: 'Phụ lục Q&A · ', stripSections: ['Mục lục tra cứu nhanh'] },
     ],
   },
   {
     id: 'cheatsheet',
     outFile: 'BYD-To-tra-nhanh-Phim-tat-va-Thuoc-tinh.pdf',
     title: 'Tờ tra nhanh Phím tắt Web & Bảng Thuộc tính BYD',
-    shortTitle: 'Tờ tra nhanh Phím tắt & Thuộc tính BYD (V1.4)',
-    subtitle: 'Bản cô đọng in dán bàn — Thiết lập F3/R, Phím tắt Web, Mẹo thao tác & Bảng thuộc tính V1.4 / 300-10',
-    versionBadge: 'Nước ngoài V1.4 · Đối chiếu 300-10 v3.2.1',
+    shortTitle: 'Tờ tra nhanh Phím tắt & Thuộc tính BYD (V1.6)',
+    subtitle: 'Bản cô đọng in dán bàn — Thiết lập F3/R, Phím tắt Web, Mẹo thao tác & Bảng thuộc tính V1.6 / 300-10',
+    versionBadge: 'Nước ngoài V1.6 · Đối chiếu 300-10 v3.2.1',
     hasCover: false,
     hasToc: false,
     compact: true,
@@ -69,8 +84,8 @@ const PUBLICATIONS = [
       {
         id: 'cs-07',
         relPath: 'guides/07-bang-thuoc-tinh-nhanh.md',
-        label: 'B. Bảng tra cứu thuộc tính nhanh (V1.4 & 300-10)',
-        overrideTitle: 'B. Bảng tra cứu thuộc tính nhanh (V1.4 & mã 300-10 v3.2.1)',
+        label: 'B. Bảng tra cứu thuộc tính nhanh (V1.6 & 300-10)',
+        overrideTitle: 'B. Bảng tra cứu thuộc tính nhanh (V1.6 & mã 300-10 v3.2.1)',
       },
     ],
   },
@@ -574,11 +589,11 @@ function buildCoverHtml(pub) {
       <div class="cover-meta-grid">
         <div class="meta-card">
           <div class="meta-label">Phiên bản quy chuẩn</div>
-          <div class="meta-value">Nước ngoài V1.2 (2026-11-30)</div>
+          <div class="meta-value">Nước ngoài V1.6 (2026-12-22)</div>
         </div>
         <div class="meta-card">
           <div class="meta-label">SOP nền tảng Web</div>
-          <div class="meta-value">Overseas SOP (2026-12-02)</div>
+          <div class="meta-value">Overseas SOP (2026-12-09)</div>
         </div>
         <div class="meta-card">
           <div class="meta-label">Đối chiếu bổ trợ</div>

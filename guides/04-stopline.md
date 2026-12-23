@@ -1,6 +1,6 @@
-# 04. Sổ tay gán nhãn `Stopline` — Vạch dừng (V1.5)
+# 04. Sổ tay gán nhãn `Stopline` — Vạch dừng (V1.6)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Stopline` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.4`, `3.1.7`, `3.1.8 (6.2)`, `3.8`, `3.13`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Stopline` từ [`haiwai-v1.6/changes.md`](../versions/haiwai-v1.6/changes.md) (`Case đặc thù Pháp`, `2026-12-22`), [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.4`, `3.1.7`, `3.1.8 (6.2)`, `3.8`, `3.13`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -53,8 +53,9 @@
    - Vị trí dừng là **nét đứt** và gần đó có **ký hiệu tam giác ngược giảm tốc nhường đường** → gán **`Vạch giảm tốc nhường đường`** (`减速让行线`), **kể cả khi nút giao có đèn giao thông hoặc biển báo khác**.
    - Vị trí dừng là **nét đứt** và gần đó có **biển báo mang ý nghĩa dừng** *(như biển `STOP` / dừng nhường đường)* → gán **`Vạch dừng`** (`停止线`), **kể cả khi nút giao không có đèn giao thông**.
 
-7. **Bổ sung `海外案例补充 V1.0–V1.5`:**
+7. **Bổ sung `海外案例补充 V1.0–V1.6`:**
    - **`Vạch dừng nước ngoài` (`海外停止线`) trong nút giao / vị trí rẽ & vạch `đứt + liền`:** Phán đoán theo ngữ nghĩa dừng thực tế, gán **`Vạch dừng nước ngoài`**.
+   - **Case đặc thù Pháp (`2026-12-22` — Đảo sơn tròn giữa nút giao):** Các vạch trắng tổ hợp `nét liền + nét đứt dày` tỏa ra quanh đảo tròn trung tâm nút giao kiểu Pháp → gán **`Vạch dừng nước ngoài`** (`海外停止线`).
    - **Vạch giảm tốc nhường đường kiểu Úc:** Vạch nét đứt ngang có ngữ nghĩa nhường đường → `Stopline` (**`Vạch giảm tốc nhường đường`**); vạch nét đứt chia làn dọc liền kề → `Border` (**`Nét đứt`**).
 
 ---

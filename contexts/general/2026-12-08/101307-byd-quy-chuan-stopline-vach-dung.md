@@ -1,6 +1,6 @@
-# Quy chuẩn gán nhãn Stopline — Vạch dừng (V1.5 & đối chiếu 300-10 v3.2.1)
+# Quy chuẩn gán nhãn Stopline — Vạch dừng (V1.6 & đối chiếu 300-10 v3.2.1)
 
-Tài liệu trực quan có ảnh BEV: `guides/04-stopline.md`, `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.4`, `3.1.7`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.9.1`).
+Tài liệu trực quan có ảnh BEV: `guides/04-stopline.md`, `versions/haiwai-v1.6/changes.md`, `versions/haiwai-v1.5/changes.md`, `versions/haiwai-v1.4/full-spec.md` (Mục `2.4`, `3.1.7`), `versions/haiwai-v1.2/sop-nen-tang.md` (Mục `3.9.1`).
 
 ## Thuộc tính Vạch dừng Stopline (V1.2 và mã 300-10 v3.2.1)
 
@@ -29,7 +29,7 @@ Vạch dừng (`Stopline`) là đoạn thẳng `Polyline` gồm **2 điểm đ�
 - **Phân biệt Vạch giảm tốc nhường đường và Vạch dừng trên vạch nét đứt (`3.1.7 (6)`, `V1.3`):**
   - Vị trí dừng là **nét đứt** và gần đó có **tam giác ngược giảm tốc nhường đường** → gán **`Vạch giảm tốc nhường đường`** (`减速让行线`), **kể cả khi nút giao có đèn giao thông hoặc biển báo khác**.
   - Vị trí dừng là **nét đứt** và gần đó có **biển báo mang ý nghĩa dừng** (như biển `STOP`) → gán **`Vạch dừng`** (`停止线`), **kể cả khi nút giao không có đèn giao thông**.
-- **Bổ sung `Case V1.5` (`海外案例补充`):** Vạch dừng nước ngoài trong nút giao / vị trí rẽ hoặc tổ hợp `đứt + liền` → phán đoán theo ngữ nghĩa dừng thực tế, gán **`Vạch dừng nước ngoài`**. Case kiểu Úc: vạch nét đứt ngang có ngữ nghĩa nhường đường → `Stopline` (**`Vạch giảm tốc nhường đường`**); vạch nét đứt chia làn dọc liền kề → `Border` (**`Nét đứt`**).
+- **Bổ sung `Case V1.5–V1.6` (`海外案例补充`):** Vạch dừng nước ngoài trong nút giao / vị trí rẽ hoặc tổ hợp `đứt + liền` → phán đoán theo ngữ nghĩa dừng thực tế, gán **`Vạch dừng nước ngoài`**. **Case đặc thù Pháp (`2026-12-22`):** các vạch trắng `nét liền + nét đứt dày` tỏa quanh đảo sơn tròn ở giữa nút giao → gán **`Vạch dừng nước ngoài`** (`海外停止线`, sơ đồ: `assets/diagrams-vi/v16-safety-islands-and-france-cases.svg`). Case kiểu Úc: vạch nét đứt ngang có ngữ nghĩa nhường đường → `Stopline` (**`Vạch giảm tốc nhường đường`**); vạch nét đứt chia làn dọc liền kề → `Border` (**`Nét đứt`**).
 
 ## Quan hệ giữa Stopline với Đường tâm làn Lane và Mặt nút giao
 

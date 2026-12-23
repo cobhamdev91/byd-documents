@@ -1,6 +1,6 @@
-# 02. Sổ tay gán nhãn `Border` — Vạch làn đường (V1.5)
+# 02. Sổ tay gán nhãn `Border` — Vạch làn đường (V1.6)
 
-> **Nguồn:** Tổng hợp toàn bộ quy định về `Border` từ [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.2`, `3.1.5`, `3.4`, `3.5`, `3.7`, `3.10.3`, `3.11.1`, `3.12`, `3.13`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
+> **Nguồn:** Tổng hợp toàn bộ quy định về `Border` từ [`haiwai-v1.6/changes.md`](../versions/haiwai-v1.6/changes.md) (`Case đặc thù Pháp`, `2026-12-22`), [`haiwai-v1.5/changes.md`](../versions/haiwai-v1.5/changes.md) (`Case V1.5`, `2026-12-17`), bản nền [`haiwai-v1.4/full-spec.md`](../versions/haiwai-v1.4/full-spec.md) (`Mục 2.2`, `3.1.5`, `3.4`, `3.5`, `3.7`, `3.10.3`, `3.11.1`, `3.12`, `3.13`, `3.15`, `4`), [`sop-nen-tang.md`](../versions/haiwai-v1.2/sop-nen-tang.md) và [`qa.md`](../versions/haiwai-v1.2/qa.md).
 > **Quay lại:** [Trang chủ](../README.md) | [Cổng tra cứu nhanh](README.md) | [Phím tắt Web](00-phim-tat-va-thao-tac-web.md) | [Bảng thuộc tính nhanh](07-bang-thuoc-tinh-nhanh.md)
 
 ---
@@ -75,7 +75,7 @@
 | :---: | :--- | :--- | :--- |
 | `1` | Đổi thuộc tính (`direction`, `type`, `color`, `width`) | Cắt tại điểm đổi & snap `F3` *(vạch bên kia làn giữ liền)* | `3.1.5 (4)` |
 | `2` | Vạch kép `< 50 cm` có 1 vạch đổi thuộc tính | Cắt **cả 2 vạch** tại cùng mặt cắt ngang & snap `F3` | `3.1.5 (6)` |
-| `3` | Chuyển vạch đơn ↔ vạch kép | Cắt tại điểm chuyển; snap vào nhánh góc lệch nhỏ, nhánh kia **hở** | `3.1.5 (8)` |
+| `3` | Chuyển vạch đơn ↔ vạch kép | Cắt tại điểm chuyển; snap vào nhánh góc lệch nhỏ, nhánh kia **hở** *(kể cả tổ hợp đứt+liền kiểu Pháp khi nét đứt song song `≥ 3 m` — `Case 12-22`)* | `3.1.5 (8)` · `Case Pháp` |
 | `4` | Đầu & cuối làn xe máy Brazil *(đơn ↔ kép xanh–trắng)* | Cắt tại chỗ chuyển đơn ↔ kép ở 2 đầu làn xe máy | `3.15 (1)` |
 | `5` | Giao cắt `1 ↔ nhiều` thực tế nối liền *(mũi đảo dẫn hướng)* | Cắt tại chỗ giao & snap `F3` thành **3 đường chung 1 điểm** | `3.1.5 (9a)` |
 | `6` | Cụm 4 vạch có 2 vạch trắng ngoài nối cung chữ U | Trắng dừng ở tiếp điểm *(bỏ cung)*; vàng kép cắt ngang hàng trắng | `3.1.5 (10)` |
@@ -116,7 +116,7 @@
 
   ![Làn xe máy Brazil tách riêng Border xanh dương và trắng](../assets/diagrams-vi/border-brazil-moto-lane.png)
 
-- **Các ví dụ đặc biệt (`Mục 4` & `海外案例补充 V1.0–V1.5`):**
+- **Các ví dụ đặc biệt (`Mục 4` & `海外案例补充 V1.0–V1.6`):**
   - Có tấm phản quang thấp gắn trên vạch làn → **chỉ gán `Border`**.
   - Ô dừng xe buýt trên đường → gán `Border` theo thuộc tính vạch trước/sau ô xe buýt, **bỏ qua vạch ô đỗ xe buýt**.
   - **Vạch giảm tốc dọc nước ngoài:** hàng ký hiệu tam giác cách đều ngoài vạch nét đứt → gán **`Vạch giảm tốc dọc`**.
@@ -126,6 +126,9 @@
   - **Đường 2 chiều `< 6 m`:** hướng điểm `Border` đi **theo hướng quỹ đạo xe thu thập**.
   - **Vạch liền bị gạch chéo (`×`) do thi công:** bỏ dấu `×`, vẽ đường liền là **`Vạch cũ`**.
   - **Đảo dẫn hướng viền kép & vạch ngang gần nút giao:** vẽ `Border` cho cả hai đường viền (ngắt khi đổi đơn ↔ kép); **không vẽ** vạch vuông góc hướng đường bên trong đảo dẫn hướng gần nút giao.
+  - **Case đặc thù Pháp (`2026-12-22` — Tổ hợp `đứt + liền` không rõ ngữ nghĩa trong nút giao):** Khi trong nút giao có tổ hợp `liền + đứt` mà không xác định chắc là `Vạch dừng nước ngoài`, `Vạch dẫn hướng nút giao` hay `Vạch dẫn hướng xe phi cơ giới` → gán trung thực theo thực tế (`Nét đứt` / `Nét liền`): **đoạn vạch kép dài (nét đứt `≥ 3 m` chạy song song vạch liền)** bắt buộc **ngắt đồng bộ tại vị trí đơn ↔ kép**; **đoạn ngắn (`< 3 m`)** thì **KHÔNG ngắt đồng bộ**.
+
+  ![Sơ đồ V1.6: Tiểu đảo an toàn, Làn hỗn hợp và Case đặc thù Pháp](../assets/diagrams-vi/v16-safety-islands-and-france-cases.svg)
 
 ---
 
