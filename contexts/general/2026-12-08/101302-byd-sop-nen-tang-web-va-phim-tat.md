@@ -1,6 +1,6 @@
 # Quy trình tác nghiệp nền tảng Web và phím tắt gán nhãn BYD (Overseas SOP)
 
-Nguồn gốc: `versions/haiwai-v1.2/sop-nen-tang.md` và `guides/00-phim-tat-va-thao-tac-web.md` (cập nhật `2026-12-02`).
+Nguồn gốc: `versions/haiwai-v1.2/sop-nen-tang.md` và `guides/00-phim-tat-va-thao-tac-web.md` (cập nhật SOP Feishu `2026-12-23` — đã đồng bộ đỉnh `0` mục `3.8.3` & `3.8.4` theo hướng lưu thông thực tế của đường).
 
 ## Cài đặt nền tảng web bắt buộc trước khi gán nhãn
 

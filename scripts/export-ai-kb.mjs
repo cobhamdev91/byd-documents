@@ -26,8 +26,8 @@ const DIAGRAM_DIR = path.join(ROOT, 'assets', 'diagrams-vi');
 const HAIWAI_IMG_DIR = path.join(ROOT, 'assets', 'haiwai-v1.2');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const BUILD_DATE = '2026-12-23';
-const SPEC_VERSION = 'V1.6 (2026-12-22)';
+const BUILD_DATE = '2026-12-26';
+const SPEC_VERSION = 'V1.6 (2026-12-23 · Case 12-24)';
 
 // ==================== CURATED VISUAL ATLAS CATALOG ====================
 
@@ -314,9 +314,9 @@ function buildMarkdownKb(docs) {
   const aiHeader = `# Bộ Tri Thức Chuẩn Hóa Gán Nhãn Đường BEV / 4D BYD (Phiên bản ${SPEC_VERSION})
 
 > **Hướng dẫn sử dụng cho Trợ lý AI (ChatGPT / Gemini / NotebookLM):**
-> 1. **Quy chuẩn ưu tiên hiện hành:** Luôn lấy **Quy chuẩn Thị trường Nước ngoài \`V1.6\` (\`2026-12-22\` + Case đặc thù Pháp \`12-22\`, Delta luỹ tiến trên \`V1.5\` và bản nền \`V1.4\`) + SOP Nền tảng Web (\`2026-12-09\`) + 21 tình huống Q&A thực hành** làm chuẩn trả lời chính.
+> 1. **Quy chuẩn ưu tiên hiện hành:** Luôn lấy **Quy chuẩn Thị trường Nước ngoài \`V1.6\` (\`2026-12-22/23\` + Case đặc thù Pháp & Brazil \`12-22/24\`, Delta luỹ tiến trên \`V1.5\` và bản nền \`V1.4\`) + SOP Nền tảng Web (\`2026-12-23\`) + 21 tình huống Q&A thực hành** làm chuẩn trả lời chính.
 > 2. **Phạm vi dùng \`300-10 v3.2.1\`:** Chỉ dùng để đối chiếu **mã số thuộc tính (\`0..99\`, remap \`101–106\`)**, **KPI nghiệm thu (Phụ lục \`4.1\`)**, và **Chỗ đỗ xe / Thanh chặn bánh (\`Slot / StopBlock\`)** mà bản \`V1.6\` không có. Mọi quy tắc đường (như ngưỡng chiều dài \`≥ 150 m\`, đường cấp thấp \`> 6 m\`, 2 vạch ngựa vằn không topo...) đều ưu tiên \`V1.6\`.
-> 3. **Khi trả lời người gán nhãn:** Trích dẫn rõ số **Mục** (ví dụ \`Mục 3.1.4 (10, 11, 17)\`, \`3.1.6 (3)\`, \`3.7\`, \`3.1.5 (6)\`, \`3.1.8 (7)\`, \`3.13\`), **Q&A #...**, nêu rõ phím tắt thao tác (\`F3\`, \`R\`, \`Y\`, \`U\`, \`K\`, \`J\`, \`H\`, \`Shift+R\`), và đối chiếu sang file hình đi kèm **\`BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf\`** (27 sơ đồ vector SVG + 12 ảnh BEV/2D Q&A thực tế).
+> 3. **Khi trả lời người gán nhãn:** Trích dẫn rõ số **Mục** (ví dụ \`Mục 2.2.1\`, \`3.1.4 (10, 11, 17)\`, \`3.1.6 (3)\`, \`3.7\`, \`3.1.5 (6)\`, \`3.1.8 (7)\`, \`3.13\`), **Q&A #...**, nêu rõ phím tắt thao tác (\`F3\`, \`R\`, \`Y\`, \`U\`, \`K\`, \`J\`, \`H\`, \`Shift+R\`), và đối chiếu sang file hình đi kèm **\`BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf\`** (27 sơ đồ vector SVG + 12 ảnh BEV/2D Q&A thực tế).
 
 ## Mục lục 10 chuyên đề trong tài liệu
 
@@ -354,7 +354,7 @@ function buildJsonlChunks(docs) {
           doc_title: doc.title,
           section: sectionTitle,
           version: 'V1.6',
-          updated: '2026-12-23',
+          updated: '2026-12-26',
           text: `[${doc.title} > ${sectionTitle}]\n${secText}`,
         })
       );

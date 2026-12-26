@@ -1,6 +1,6 @@
 # Quy trình Tác nghiệp Gán nhãn Thị trường Nước ngoài — Overseas Annotation SOP
 
-> **Tài liệu gốc:** [Overseas Annotation SOP (Feishu Wiki)](https://kcnx67wcj2zy.feishu.cn/wiki/H91vwciwLiiV8Zku6WlcRxcunmb) — Tác giả: `chenlijun` (cập nhật ngày `2026-12-02`).
+> **Tài liệu gốc:** [Overseas Annotation SOP (Feishu Wiki)](https://kcnx67wcj2zy.feishu.cn/wiki/SmyVw5gL0iltwZk9mnRc8ub7nCh) — Tác giả: `chenlijun` (cập nhật ngày `2026-12-23`, đồng bộ đỉnh `0` mục `3.8.3`/`3.8.4` theo `V1.4`).
 > **Thư mục hình minh họa:** [`assets/sop/`](../../assets/sop/) (25 ảnh sạch, đã tách riêng 5 hình BEV từ bảng gốc Feishu; ảnh bảng/sơ đồ gốc lưu đối chiếu tại [`sources/feishu-raw/`](../../sources/feishu-raw/)).
 > **Tài liệu đi kèm:** [`full-spec.md`](full-spec.md) | [`qa.md`](qa.md) | [Phím tắt & Thao tác Web](../../guides/00-phim-tat-va-thao-tac-web.md) | [Cổng tra cứu nhanh](../../guides/README.md).
 
@@ -300,15 +300,15 @@ Chú ý kỹ `Border` phân tách hai chiều xe chạy để phán đoán chín
 
 ![Vẽ vạch qua đường ngựa vằn](../../assets/sop/sop_16_img_Q8qwdAFiOo.png)
 
-#### 3.8.3 Vẽ Vùng đảo dẫn hướng (`Channelization Surface Drawing`)
+#### 3.8.3 Vẽ Vùng đảo dẫn hướng (`Channelization Surface Drawing` — đồng bộ `2026-12-23`)
 - **Công cụ:** `Polygon`.
-- **Yêu cầu:** Đặt **điểm `0` tại góc trên bên trái theo hướng quỹ đạo đi qua**, vẽ **ngược chiều kim đồng hồ**; vẽ bám theo **mép ngoài của vạch dẫn hướng** để mặt đa giác bao trọn vạch sơn.
+- **Yêu cầu:** Đặt **điểm `0` tại góc trên bên trái tương đối theo hướng lưu thông thực tế của đường** *(cập nhật đồng bộ `V1.4` ngày `2026-12-23`)*, vẽ **ngược chiều kim đồng hồ**; vẽ bám theo **mép ngoài của vạch dẫn hướng** để mặt đa giác bao trọn vạch sơn.
 
 ![Vẽ vùng đảo dẫn hướng](../../assets/sop/sop_17_img_M1rkdj4Blo.png)
 
-#### 3.8.4 Khu vực cấm dừng đỗ (`No-Parking Zone`)
+#### 3.8.4 Khu vực cấm dừng đỗ (`No-Parking Zone` — đồng bộ `2026-12-23`)
 - **Công cụ:** `Polygon`.
-- **Yêu cầu:** Vẽ **ngược chiều kim đồng hồ**, đặt **điểm `0` ở góc trên bên trái theo hướng quỹ đạo đi qua**; gặp trường hợp đặc biệt cần báo cáo.
+- **Yêu cầu:** Vẽ **ngược chiều kim đồng hồ**, đặt **điểm `0` ở góc trên bên trái tương đối theo hướng lưu thông thực tế của đường** *(lưu ý: nếu khu cấm dừng nằm trên làn đối diện đi xuống, góc trên bên trái theo hướng làn đó sẽ nằm ở góc dưới-phải trên màn hình BEV)*; gặp trường hợp đặc biệt cần kịp thời báo cáo.
 
 ![Vẽ khu vực cấm dừng đỗ](../../assets/sop/sop_18_img_SWCIdIdFao.png)
 

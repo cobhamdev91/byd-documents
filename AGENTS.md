@@ -34,3 +34,11 @@ Categories currently present in contexts/: general, plan, specs
    - **Mục bãi bỏ / giữ nguyên:** liệt kê mục bị gỡ bỏ (nếu có) và xác nhận toàn bộ các mục khác giữ nguyên theo bản nền.
 3. **Đồng bộ đúng phần thay đổi vào lớp tra cứu hiện hành:** chỉ sửa đúng đoạn/mục bị ảnh hưởng trong `guides/00..07`, `contexts/general/2026-12-08/` (giữ Single Source of Truth luôn phản ánh phiên bản mới nhất), `README.md`, `scripts/build-pdfs.mjs`, và chạy lại `node scripts/export-ai-kb.mjs` để cập nhật gói AI chat trong `dist/`.
 
+
+<!-- workflowhub:project-context:start -->
+## WorkflowHub Project Context: BEVLane Documents (`bev-docs`)
+
+- **Tech Stack:** JavaScript
+
+Kho tài liệu Markdown chuẩn hóa cho dự án gán nhãn dữ liệu nhận thức tĩnh (BEV / 2D) của BYD — tổ chức song song theo **Mục tra cứu nhanh (`guides/`)** để người làm việc tra ngay trên web và theo **Phiên bản đầy đủ (`versions/`)** để bảo toàn nguyên văn từng đặc tả.
+<!-- workflowhub:project-context:end -->

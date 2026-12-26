@@ -31,7 +31,7 @@
 
 | Thuộc tính | Giá trị (`Nước ngoài V1.6`) | Mã `300-10 v3.2.1` | Ghi chú nhận diện nhanh |
 | :--- | :--- | :---: | :--- |
-| `direction` | `Một chiều` (`单向`) / `Hai chiều` (`双向`) | `0` / `1` | Vạch đơn chia 2 chiều hoặc vạch kép cách `< 50 cm` chia 2 chiều → `Hai chiều` |
+| `direction` | `Một chiều` (`单向`) / `Hai chiều` (`双向`) | `0` / `1` | Vạch đơn chia 2 chiều hoặc vạch kép cách `< 50 cm` chia 2 chiều → `Hai chiều`; **`V1.6 (2.2.1)`:** vạch `Hai chiều` bắt buộc vẽ **thứ tự điểm khớp hướng quỹ đạo xe thu thập** |
 | `type` | **Nét đứt** (`虚线`) | `0` | Cho phép chuyển làn / vượt vạch |
 | `type` | **Nét liền** (`实线`) | `1` | Kể cả biên đảo dẫn hướng *(không cần ngắt sang loại khác)* |
 | `type` | **Vạch dẫn hướng nút giao** (`路口引导线`) | `2` | Kéo dài vạch làn xuyên qua ngã tư tới làn mới |

@@ -9,7 +9,9 @@
 
 - **Định nghĩa:** Các vạch kẻ tồn tại thực tế trên mặt đường dùng để phân định làn xe chạy và ngăn cách dòng giao thông ngược chiều; dùng nét đứt và nét liền để thể hiện khả năng cho phép đè/vượt qua.
 - **Dạng gán nhãn:** Đường (`polyline`).
-- **Hướng vẽ:** Thứ tự điểm bắt buộc **khớp với hướng xe chạy** của làn có vạch đó.
+- **Hướng vẽ (`Mục 2.2.1`, cập nhật `V1.6` ngày `2026-12-23`):**
+  - Vạch **`Một chiều`**: thứ tự điểm bắt buộc **khớp với hướng xe chạy** của làn có vạch đó.
+  - Vạch **`Hai chiều` (`V1.6` bổ sung):** thứ tự điểm vẽ bắt buộc **khớp với hướng quỹ đạo xe thu thập** (`行车轨迹的方向`) *(áp dụng chung cho mọi vạch 2 chiều, kể cả vạch kép `< 50 cm` phân chia 2 chiều và đường 2 chiều `< 6 m`)*.
 - **Độ chính xác:** Bám sát **chính giữa vệt sơn thực tế trên BEV**, không vượt ra ngoài biên vệt sơn trên ảnh 2D, và các điểm hình học bám sát cao độ mặt đất.
 
 ---
@@ -112,7 +114,7 @@
   - **Mặt nút giao chữ T (`丁字路口面`):** Vạch làn bên trong nếu thực tế liên tục thì **không cần ngắt đoạn**, gán thuộc tính là **`Nét liền`** hoặc **`Nét đứt`** đúng theo thực tế.
   - **Mặt nút giao thường (`常规路口面`):** Vạch làn bên trong gán bình thường theo loại thực tế, gồm 4 loại: **`Vạch dẫn hướng nút giao`** (`路口引导线`), **`Vạch khu chờ tại nút giao`** (`路口待行区线`), **`Vạch dẫn hướng xe phi cơ giới - nét đứt`** (`非机动车引导线-虚线`), hoặc **`Vạch dẫn hướng xe phi cơ giới - nét liền`** (`非机动车引导线-实线`).
 - **2 vạch ngựa vằn không topo (`Mục 3.12`):** Vạch làn giữa 2 vạch ngựa vằn gán theo tình trạng có/không thực tế.
-- **Làn xe máy Brazil (`Mục 3.15`, `V1.1`):** Vẽ riêng **1 đường theo tâm vạch xanh dương** và **1 đường theo tâm vạch trắng**, gán đúng màu thực tế; **ngắt đoạn** tại vị trí chuyển đơn ↔ kép ở đầu và cuối làn xe máy.
+- **Làn xe máy Brazil (`Mục 3.15`, `V1.1` & Case `巴西` `2026-12-24`):** Vẽ riêng **1 đường theo tâm vạch xanh dương** và **1 đường theo tâm vạch trắng**, gán đúng màu thực tế; **ngắt đoạn** tại vị trí chuyển đơn ↔ kép ở đầu và cuối làn xe máy. **`(Case 2026-12-24)`** Khi cặp vạch xanh–trắng có chuyển đổi giữa **nét liền ↔ nét đứt**, tại vị trí đổi kiểu nét **bắt buộc snap nối liền lại với nhau, KHÔNG để hở** *(tương tự kịch bản chuyển liền ↔ đứt thông thường)*.
 
   ![Làn xe máy Brazil tách riêng Border xanh dương và trắng](../assets/diagrams-vi/border-brazil-moto-lane.png)
 
@@ -126,7 +128,9 @@
   - **Đường 2 chiều `< 6 m`:** hướng điểm `Border` đi **theo hướng quỹ đạo xe thu thập**.
   - **Vạch liền bị gạch chéo (`×`) do thi công:** bỏ dấu `×`, vẽ đường liền là **`Vạch cũ`**.
   - **Đảo dẫn hướng viền kép & vạch ngang gần nút giao:** vẽ `Border` cho cả hai đường viền (ngắt khi đổi đơn ↔ kép); **không vẽ** vạch vuông góc hướng đường bên trong đảo dẫn hướng gần nút giao.
-  - **Case đặc thù Pháp (`2026-12-22` — Tổ hợp `đứt + liền` không rõ ngữ nghĩa trong nút giao):** Khi trong nút giao có tổ hợp `liền + đứt` mà không xác định chắc là `Vạch dừng nước ngoài`, `Vạch dẫn hướng nút giao` hay `Vạch dẫn hướng xe phi cơ giới` → gán trung thực theo thực tế (`Nét đứt` / `Nét liền`): **đoạn vạch kép dài (nét đứt `≥ 3 m` chạy song song vạch liền)** bắt buộc **ngắt đồng bộ tại vị trí đơn ↔ kép**; **đoạn ngắn (`< 3 m`)** thì **KHÔNG ngắt đồng bộ**.
+  - **Case đặc thù Pháp (`2026-12-22 / 12-24`):**
+    - *Tổ hợp `đứt + liền` không rõ ngữ nghĩa trong nút giao:* Khi không xác định chắc là `Vạch dừng nước ngoài`, `Vạch dẫn hướng nút giao` hay `Vạch dẫn hướng xe phi cơ giới` → gán trung thực theo thực tế (`Nét đứt` / `Nét liền`): **đoạn vạch kép dài (nét đứt `≥ 3 m` chạy song song vạch liền)** bắt buộc **ngắt đồng bộ tại vị trí đơn ↔ kép**; **đoạn ngắn (`< 3 m`)** thì **KHÔNG ngắt đồng bộ**.
+    - *Khung chữ `U` tăng cường thị giác + chỉ hướng làn xe đạp trước mũi đảo (`12-24`):* Chỉ vẽ **`Border` vạch liền bên ngoài**, **không** vẽ `Vùng đảo dẫn hướng` và bỏ qua ký hiệu bên trong.
 
   ![Sơ đồ V1.6: Tiểu đảo an toàn, Làn hỗn hợp và Case đặc thù Pháp](../assets/diagrams-vi/v16-safety-islands-and-france-cases.svg)
 

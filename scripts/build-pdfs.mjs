@@ -33,7 +33,7 @@ function findChromeBin() {
 
 const CHROME_BIN = findChromeBin();
 
-const BUILD_DATE = '2026-12-23';
+const BUILD_DATE = '2026-12-26';
 
 // ==================== PUBLICATION DEFINITIONS ====================
 
@@ -44,7 +44,7 @@ const PUBLICATIONS = [
     title: 'Sổ tay Gán nhãn Đường BEV / 4D — BYD',
     shortTitle: 'Sổ tay Gán nhãn BYD (Nước ngoài V1.6)',
     subtitle: 'Quy chuẩn Thị trường Nước ngoài V1.6 · SOP Nền tảng Web · Thuật ngữ · Q&A Thực hành',
-    versionBadge: 'Nước ngoài V1.6 (2026-12-22) · SOP Web (2026-12-09)',
+    versionBadge: 'Nước ngoài V1.6 (2026-12-23) · SOP Web (2026-12-23)',
     hasCover: true,
     hasToc: true,
     compact: false,
@@ -589,11 +589,11 @@ function buildCoverHtml(pub) {
       <div class="cover-meta-grid">
         <div class="meta-card">
           <div class="meta-label">Phiên bản quy chuẩn</div>
-          <div class="meta-value">Nước ngoài V1.6 (2026-12-22)</div>
+          <div class="meta-value">Nước ngoài V1.6 (2026-12-23)</div>
         </div>
         <div class="meta-card">
           <div class="meta-label">SOP nền tảng Web</div>
-          <div class="meta-value">Overseas SOP (2026-12-09)</div>
+          <div class="meta-value">Overseas SOP (2026-12-23)</div>
         </div>
         <div class="meta-card">
           <div class="meta-label">Đối chiếu bổ trợ</div>
