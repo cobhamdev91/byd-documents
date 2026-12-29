@@ -61,7 +61,7 @@
 
 ### 3.1 Tổng quan 6 khu vực trên màn hình web
 
-![Tổng quan giao diện nền tảng gán nhãn](../assets/sop/sop_02_img_LI1ed7WUMo.png)
+![Tổng quan giao diện nền tảng gán nhãn](../assets/diagrams-vi/sop-platform-overview.svg)
 
 1. **Multi-view image area (7 góc camera):** `front-wide` (trước góc rộng) và `front-narrow` (trước góc hẹp) là hai góc dùng nhiều nhất.
 2. **Element panel:** Bật/tắt hiển thị từng lớp đối tượng.
@@ -72,7 +72,7 @@
 
 ### 3.2 Thanh công cụ phía trên (15 nút từ trái sang phải)
 
-![Thanh công cụ phía trên](../assets/sop/sop_03_img_doxcngNl4z.png)
+![Thanh công cụ phía trên](../assets/diagrams-vi/sop-top-toolbar.svg)
 
 1. **Box Select** *(chọn nhiều đối tượng)* · 2. **Batch Edit** *(ít dùng)* · 3. **Edit Mode (`E`)** · 4. **Polygon (`T`)** · 5. **Polyline (`L`)** · 6. **Rotated Rectangle (`T`)** · 7. **Missing-annotation Note** · 8. **Split Line (`Y`)** · 9. **Merge Line (`U`)** · 10. **Generate Lane (`K`)** · 11. **Curve Operation (`G`)** · 12. **Measure Distance (`M`)** · 13. **2D Focus** *(bật/tắt chiếu ngược vector lên ảnh 2D)* · 14. **Offset Reference Line (`O`)** · 15. **Highlight Associated Lines** *(chỉ dùng tác vụ DB)*.
 
@@ -80,14 +80,14 @@
 
 | Công cụ | Cài đặt & Cách dùng khuyến nghị | Giao diện |
 | :--- | :--- | :---: |
-| **Settings Tool** | Giữ mặc định; khi gán nhãn chủ yếu hiển thị theo **Màu sắc (`Color`)** kết hợp **Cường độ phản xạ (`Intensity`)** để nhìn rõ vạch sơn. Có thể bật **`Hide Text`** để ẩn nhãn chữ thuộc tính trên 2D/3D cho thoáng mắt. | ![Settings Tool](../assets/sop/sop_06_img_VOqPdgbLMo.png) |
-| **Warning Tool** | Danh sách kiểm tra QC bắt buộc trước khi nộp:<br>1. Mở `Warning` xem từng cảnh báo.<br>2. Lỗi thật → sửa xong bấm **`Confirm`**; cảnh báo giả → bấm **`Ignore`**.<br>3. Bấm **`Refresh`** — **chỉ nộp khi toàn bộ cảnh báo đã xác nhận hết**. | ![Warning Tool](../assets/sop/sop_05_img_OjZodMQgjo.png) |
+| **Settings Tool** | Giữ mặc định; khi gán nhãn chủ yếu hiển thị theo **Màu sắc (`Color`)** kết hợp **Cường độ phản xạ (`Intensity`)** để nhìn rõ vạch sơn. Có thể bật **`Hide Text`** để ẩn nhãn chữ thuộc tính trên 2D/3D cho thoáng mắt. | ![Settings Tool](../assets/diagrams-vi/sop-settings-tool.svg) |
+| **Warning Tool** | Danh sách kiểm tra QC bắt buộc trước khi nộp:<br>1. Mở `Warning` xem từng cảnh báo.<br>2. Lỗi thật → sửa xong bấm **`Confirm`**; cảnh báo giả → bấm **`Ignore`**.<br>3. Bấm **`Refresh`** — **chỉ nộp khi toàn bộ cảnh báo đã xác nhận hết**. | ![Warning Tool](../assets/diagrams-vi/sop-warning-tool.svg) |
 
 ---
 
 ## 4. Quy trình tác nghiệp chuẩn (11 bước)
 
-![Quy trình tác nghiệp gán nhãn chuẩn 11 bước trên nền tảng Web](../assets/diagrams-vi/sop-workflow-11-steps.png)
+![Quy trình tác nghiệp gán nhãn chuẩn 11 bước trên nền tảng Web](../assets/diagrams-vi/sop-workflow-11-steps.svg)
 
 ---
 

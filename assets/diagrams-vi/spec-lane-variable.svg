@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="240" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="240" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="240" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="240" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="12" font-weight="700" fill="#0F172A">Làn biến đổi (可变车道)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Vạch răng cưa hai bên biên làn tại nút giao</text>
+  
+  <rect x="14" y="60" width="212" height="84" rx="7" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  
+  <line x1="24" y1="78" x2="216" y2="78" stroke="#F8FAFC" stroke-width="2"/>
+  <line x1="24" y1="126" x2="216" y2="126" stroke="#F8FAFC" stroke-width="2"/>
+  <path d="M36 78l8 10 M56 78l8 10 M76 78l8 10 M96 78l8 10 M116 78l8 10 M136 78l8 10 M156 78l8 10 M176 78l8 10 M196 78l8 10" stroke="#F8FAFC" stroke-width="2"/>
+  <path d="M36 126l8-10 M56 126l8-10 M76 126l8-10 M96 126l8-10 M116 126l8-10 M136 126l8-10 M156 126l8-10 M176 126l8-10 M196 126l8-10" stroke="#F8FAFC" stroke-width="2"/>
+  <line x1="36" y1="102" x2="202" y2="102" stroke="#22C55E" stroke-width="2.5" marker-end="url(#ah-g)"/>
+
+
+</svg>

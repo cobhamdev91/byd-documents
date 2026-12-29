@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 232" width="740" height="232" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="740" height="232" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="740" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="740" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="740" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Trạm thu phí · Đường chính–phụ không vạch · Các ca đặc biệt (Mục 3.6, 3.9, 3.16)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Trạm thu phí nối quạt 1→N bằng làn không vạch trước trạm · Bỏ qua ô đỗ xe buýt · Rào bít đường ngắt cụt · Thiếu điểm kéo bằng cạnh ngắn</text>
+  
+  <rect x="16" y="64" width="230" height="150" rx="8" fill="#1E293B"/>
+  <text x="26" y="84" font-size="10.5" font-weight="700" fill="#FDE047">1. Trạm thu phí (Tollgate)</text>
+  <path d="M36 142 L94 142 L156 106 L228 106 M94 142 L156 142 L228 142 M94 142 L156 178 L228 178" fill="none" stroke="#22C55E" stroke-width="2.4"/>
+  <rect x="162" y="96" width="14" height="90" fill="#EF4444" opacity="0.6"/>
+  <text x="26" y="200" font-size="9.5" fill="#CBD5E1">Làn không vạch trước trạm thu phí</text>
+  <rect x="256" y="64" width="230" height="150" rx="8" fill="#1E293B"/>
+  <text x="266" y="84" font-size="10.5" font-weight="700" fill="#7DD3FC">2. Chính–Phụ không vạch</text>
+  <line x1="270" y1="118" x2="472" y2="118" stroke="#22C55E" stroke-width="2.6" marker-end="url(#ah-g)"/>
+  <path d="M270 166 L340 166 L402 126 L472 126" fill="none" stroke="#38BDF8" stroke-width="2.4" marker-end="url(#ah-b)"/>
+  <polygon points="340,136 392,136 340,156" fill="rgba(59,130,246,0.35)" stroke="#3B82F6"/>
+  <text x="266" y="200" font-size="9.5" fill="#CBD5E1">Tách / nhập lấy vùng dẫn hướng làm biên</text>
+  <rect x="496" y="64" width="228" height="150" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="508" y="86" font-size="11" font-weight="700" fill="#0F172A">3. Ca đặc biệt (Mục 3.16)</text>
+  <text x="508" y="108" font-size="10" fill="#334155">• Tấm phản quang thấp: chỉ gán Border</text>
+  <text x="508" y="126" font-size="10" fill="#334155">• Cọc / rào bít đường: ngắt cụt</text>
+  <text x="508" y="144" font-size="10" fill="#334155">• Lối vào khu dân cư: không gán sâu</text>
+  <text x="508" y="162" font-size="10" fill="#334155">• Bỏ qua vạch ô đỗ xe buýt</text>
+  <text x="508" y="180" font-size="10" fill="#334155">• Thiếu điểm: kéo bằng cạnh ngắn</text>
+  <text x="508" y="198" font-size="10" fill="#334155">• Chỉ còn 1 làn: bỏ chỗ đỗ bồn hoa</text>
+
+</svg>

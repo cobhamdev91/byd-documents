@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 210" width="620" height="210" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="620" height="210" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="620" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="620" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="620" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Công cụ Cảnh báo — Warning Tool (SOP 2.3.1)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Checklist QC bắt buộc: chỉ được Submit khi 100% mục Warning đã Confirm (đã sửa) hoặc Ignore (báo giả)</text>
+  
+  <rect x="18" y="64" width="350" height="128" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="28" y="76" width="330" height="32" rx="5" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="38" y="96" font-size="11" font-weight="700" fill="#991B1B">⚠ #1 · Border chưa cắt tại điểm đổi loại</text>
+  <rect x="248" y="82" width="52" height="20" rx="4" fill="#16A34A"/><text x="274" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">Confirm</text>
+  <rect x="304" y="82" width="46" height="20" rx="4" fill="#64748B"/><text x="327" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">Ignore</text>
+  <rect x="28" y="114" width="330" height="32" rx="5" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="38" y="134" font-size="11" font-weight="700" fill="#92400E">⚠ #2 · RoadMarker vẽ nhầm chiều CW</text>
+  <rect x="248" y="120" width="52" height="20" rx="4" fill="#16A34A"/><text x="274" y="133" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">Confirm</text>
+  <rect x="304" y="120" width="46" height="20" rx="4" fill="#64748B"/><text x="327" y="133" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">Ignore</text>
+  <rect x="28" y="154" width="120" height="26" rx="5" fill="#0284C7"/><text x="88" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">↻ Refresh kiểm tra</text>
+  <rect x="386" y="64" width="216" height="128" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text x="400" y="88" font-size="12" font-weight="700" fill="#166534">Quy trình 3 bước chuẩn:</text>
+  <text x="400" y="110" font-size="11" fill="#1E293B">1. Mở Warning xem từng lỗi</text>
+  <text x="400" y="130" font-size="11" fill="#1E293B">2. Sửa xong → bấm Confirm</text>
+  <text x="400" y="150" font-size="11" fill="#1E293B">   (Báo giả → bấm Ignore)</text>
+  <text x="400" y="170" font-size="11" font-weight="700" fill="#166534">3. Refresh = 0 lỗi mới Nộp!</text>
+
+</svg>

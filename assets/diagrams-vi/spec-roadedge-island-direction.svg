@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 210" width="620" height="210" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="620" height="210" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="620" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="620" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="620" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Hướng thứ tự điểm Roadedge tại Đảo giao thông &amp; Bục điều tiết</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Vẽ thuận chiều dòng xe lưu thông bên cạnh (mép ngoài đường cùng chiều làn; đảo tam giác bám từng cạnh theo hướng xe)</text>
+  
+  <rect x="18" y="64" width="284" height="130" rx="8" fill="#1E293B"/>
+  <text x="30" y="84" font-size="11" font-weight="700" fill="#FCA5A5">Đảo giao thông (Tam giác)</text>
+  <polygon points="158,98 88,168 228,168" fill="#334155" stroke="#EF4444" stroke-width="3"/>
+  <line x1="80" y1="162" x2="146" y2="96" stroke="#22C55E" stroke-width="2" marker-end="url(#ah-g)"/>
+  <line x1="170" y1="96" x2="236" y2="162" stroke="#22C55E" stroke-width="2" marker-end="url(#ah-g)"/>
+  <text x="30" y="184" font-size="9.5" fill="#CBD5E1">Mỗi cạnh cùng chiều với dòng xe đi sát cạnh đó</text>
+  <rect x="318" y="64" width="284" height="130" rx="8" fill="#1E293B"/>
+  <text x="330" y="84" font-size="11" font-weight="700" fill="#FCA5A5">Bục điều tiết / Dải phân cách giữa</text>
+  <rect x="380" y="114" width="160" height="32" rx="16" fill="#475569" stroke="#EF4444" stroke-width="3"/>
+  <line x1="376" y1="102" x2="544" y2="102" stroke="#22C55E" stroke-width="2" marker-end="url(#ah-g)"/>
+  <line x1="544" y1="158" x2="376" y2="158" stroke="#22C55E" stroke-width="2" marker-end="url(#ah-g)"/>
+  <text x="330" y="184" font-size="9.5" fill="#CBD5E1">Hai bên ngược chiều xe chạy tương ứng</text>
+
+</svg>

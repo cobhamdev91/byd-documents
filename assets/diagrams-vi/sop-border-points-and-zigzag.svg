@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" width="680" height="210" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="680" height="210" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="680" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="680" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="680" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Đặt điểm hình học Border: Đúng trên vệt sơn vs Sai zíc-zắc (SOP 3.4.1)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Chấm đỉnh rơi đúng giữa vệt sơn nét đứt để đường mượt · Xóa đỉnh thừa nếu bị lắc zíc-zắc</text>
+  
+  <rect x="18" y="64" width="312" height="128" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/>
+  <text x="30" y="84" font-size="11.5" font-weight="700" fill="#86EFAC">✓ ĐÚNG: Chấm điểm lên giữa vệt sơn</text>
+  <path d="M36 130h34 M96 130h34 M156 130h34 M216 130h34 M276 130h34" stroke="#E2E8F0" stroke-width="7"/>
+  <line x1="36" y1="130" x2="310" y2="130" stroke="#E879F9" stroke-width="2.5"/>
+  <circle cx="53" cy="130" r="4.5" fill="#22C55E" stroke="#FFF" stroke-width="1.4"/>
+  <circle cx="113" cy="130" r="4.5" fill="#22C55E" stroke="#FFF" stroke-width="1.4"/>
+  <circle cx="173" cy="130" r="4.5" fill="#22C55E" stroke="#FFF" stroke-width="1.4"/>
+  <circle cx="233" cy="130" r="4.5" fill="#22C55E" stroke="#FFF" stroke-width="1.4"/>
+  <circle cx="293" cy="130" r="4.5" fill="#22C55E" stroke="#FFF" stroke-width="1.4"/>
+  <text x="30" y="176" font-size="10.5" fill="#CBD5E1">Đường thẳng mượt, dùng J căn giữa nhanh</text>
+  <rect x="348" y="64" width="314" height="128" rx="8" fill="#1E293B" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="360" y="84" font-size="11.5" font-weight="700" fill="#FCA5A5">✗ SAI: Chấm quá dày gây gợn zíc-zắc</text>
+  <path d="M366 130h34 M426 130h34 M486 130h34 M546 130h34 M606 130h34" stroke="#94A3B8" stroke-width="7"/>
+  <polyline points="366,130 400,118 438,142 478,118 518,140 560,119 600,141 640,126" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+  <text x="360" y="176" font-size="10.5" fill="#FECACA">Cách sửa: Click phải vào điểm trắng để xóa bớt</text>
+
+</svg>

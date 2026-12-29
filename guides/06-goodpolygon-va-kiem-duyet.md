@@ -12,7 +12,7 @@ Trước khi bắt tay vào vẽ, **bắt buộc** kiểm tra xem task có rơi 
 | STT | Tiêu chí không hợp lệ | Cách kiểm tra nhanh trên web |
 | :---: | :--- | :--- |
 | 1 | **Phạm vi tác nghiệp liên tục `< 150 m`** *(phổ biến nhất ở dữ liệu nước ngoài; lưu ý bản cũ `300-10` là `< 180 m`)* | Bấm phím **`M`** (Measure Distance) đo chiều dài phần bản đồ nền đám mây điểm tác nghiệp được dọc theo quỹ đạo. Cho phép sai số vài mét; với cua gắt, rẽ trái/phải, quay đầu thì **đo dọc theo cung tròn**. |
-| 2 | **Bản đồ nền chồng tầng thẳng đứng** | Bản đồ nền xuất hiện các tuyến đường cắt/chồng nhiều tầng lên nhau (cầu vượt/hầm chồng tầng).<br>![Bản đồ nền chồng tầng](../assets/sop/sop_08_img_doxcnYKdPs.png) |
+| 2 | **Bản đồ nền chồng tầng thẳng đứng** | Bản đồ nền xuất hiện các tuyến đường cắt/chồng nhiều tầng lên nhau (cầu vượt/hầm chồng tầng).<br>![Bản đồ nền chồng tầng](../assets/diagrams-vi/sop-invalid-overpass.svg) |
 | 3 | **Quỹ đạo chủ yếu trong bãi đỗ xe** | Xe thu thập đi vào bãi đỗ xe nổi trên mặt đất hoặc hầm đỗ xe ngầm. |
 | 4 | **Lệch ánh xạ (`映射偏离`)** | Đối tượng khớp với ảnh BEV nhưng khi bật `2D Focus` / `Alt + 1` chiếu sang ảnh 2D bị lệch vị trí rõ rệt. |
 | 5 | **Vạch làn không rõ ràng (`车道线不清晰`)** | Không thể nhận diện đặc trưng các vạch làn then chốt *(chưa chắc chắn thì phản hồi trao đổi trước)*. |
@@ -29,11 +29,11 @@ Trước khi bắt tay vào vẽ, **bắt buộc** kiểm tra xem task có rơi 
 Chỉ gán nhãn đối tượng nằm **đồng thời** trong cả 2 vùng sau:
 1. **Vùng bản đồ nền hợp lệ:** Khu vực có **màu xám đậm** trên BEV (độ tin cậy đám mây điểm cao). Vùng màu **xám trắng hoặc đen** là không hợp lệ.
 
-   ![Vùng bản đồ nền hợp lệ và không hợp lệ](../assets/haiwai-v1.2/p27_01_xref246.png)
+   ![Vùng bản đồ nền hợp lệ và không hợp lệ](../assets/diagrams-vi/spec-scope-valid-area.svg)
 
 2. **Vùng đường hợp lệ:** Khu vực nằm bên trong **mép trong của hai dải cách ly vật lý hai bên** (hộ lan, dải cây xanh, bụi cây...). Ngoài dải cách ly vật lý thì **không** gán.
 
-   ![Vùng đường hợp lệ bên trong cách ly vật lý](../assets/haiwai-v1.2/p28_01_xref249.png)
+   ![Vùng đường hợp lệ bên trong cách ly vật lý](../assets/diagrams-vi/spec-scope-valid-area.svg)
 
 ### 2.2 Quy tắc xử lý làn đối diện (chiều không có quỹ đạo)
 
@@ -75,7 +75,7 @@ Mỗi tác vụ có **tối đa MỘT `Goodpolygon`** duy nhất. Dữ liệu n�
 | **Hai cạnh song song hướng đường — với `Roadedge`** | Đặt **ra ngoài `Roadedge` khoảng `1/2` bề rộng làn**. |
 | **Hai cạnh song song hướng đường — với `RoadMarker`** | Đặt **sát cạnh ngay bên ngoài**, tuyệt đối **không cắt qua** `RoadMarker`. |
 
-![Quy tắc khoảng cách và chiều vẽ Goodpolygon ngược chiều kim đồng hồ](../assets/diagrams-vi/goodpolygon-margins.png)
+![Quy tắc khoảng cách và chiều vẽ Goodpolygon ngược chiều kim đồng hồ](../assets/diagrams-vi/goodpolygon-margins.svg)
 
 ---
 

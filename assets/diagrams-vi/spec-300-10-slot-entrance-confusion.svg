@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 224" width="740" height="224" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="740" height="224" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="740" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="740" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="740" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">300-10 · Thứ tự góc 0-1-2-3 · Nhầm lẫn cạnh lối vào · Thanh chặn bánh (Stop Block)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Điểm 0-1 luôn là cạnh lối vào · ≥2 cạnh vào → entrance_confusion=1 · Thanh chặn bánh bind bên trong chỗ đỗ</text>
+  
+  <rect x="16" y="64" width="224" height="144" rx="8" fill="#1E293B"/>
+  <text x="26" y="84" font-size="10.5" font-weight="700" fill="#86EFAC">1. Thứ tự góc 0→1→2→3</text>
+  <rect x="74" y="102" width="106" height="76" fill="rgba(34,197,94,0.18)" stroke="#22C55E" stroke-width="2"/>
+  <line x1="74" y1="102" x2="180" y2="102" stroke="#FACC15" stroke-width="3.5"/>
+  <text x="64" y="102" font-size="10" fill="#FACC15" font-weight="700">0</text>
+  <text x="184" y="102" font-size="10" fill="#FACC15" font-weight="700">1</text>
+  <text x="184" y="182" font-size="10" fill="#86EFAC" font-weight="700">2</text>
+  <text x="64" y="182" font-size="10" fill="#86EFAC" font-weight="700">3</text>
+  <text x="127" y="198" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Cạnh 0–1 = Lối vào (rõ ràng: 0)</text>
+  <rect x="252" y="64" width="234" height="144" rx="8" fill="#1E293B"/>
+  <text x="262" y="84" font-size="10.5" font-weight="700" fill="#FDE047">2. Nhầm lẫn lối vào (ec = 1)</text>
+  <rect x="316" y="104" width="106" height="70" fill="rgba(250,204,21,0.16)" stroke="#FACC15" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="369" y="98" text-anchor="middle" font-size="9.5" fill="#FDE047">Lối vào A?</text>
+  <text x="369" y="188" text-anchor="middle" font-size="9.5" fill="#FDE047">Lối vào B? (≥2 cạnh vào)</text>
+  <rect x="498" y="64" width="226" height="144" rx="8" fill="#1E293B"/>
+  <text x="508" y="84" font-size="10.5" font-weight="700" fill="#7DD3FC">3. Thanh chặn bánh &amp; Cắt góc</text>
+  <rect x="556" y="102" width="110" height="76" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="572" y1="164" x2="650" y2="164" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+  <text x="611" y="156" text-anchor="middle" font-size="9.5" fill="#FCA5A5">stop_block (p0→p1)</text>
+  <text x="508" y="198" font-size="9.5" fill="#CBD5E1">Bind đúng chỗ đỗ · Cắt góc nối đỉnh</text>
+
+</svg>

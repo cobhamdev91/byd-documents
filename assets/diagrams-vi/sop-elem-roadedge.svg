@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="240" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="240" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="240" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="240" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="12" font-weight="700" fill="#0F172A">Roadedge (Mép đường)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Polyline · bó vỉa, hộ lan, kiểm soát cao độ H</text>
+  
+  <rect x="14" y="60" width="212" height="84" rx="7" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  
+  <rect x="14" y="60" width="212" height="22" rx="4" fill="#334155"/>
+  <line x1="26" y1="84" x2="212" y2="84" stroke="#EF4444" stroke-width="3.5" marker-end="url(#ah-r)"/>
+  <circle cx="120" cy="84" r="18" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="3 2"/>
+  <text x="24" y="75" font-size="10" fill="#CBD5E1">Vỉa hè / Bó vỉa</text>
+  <text x="24" y="132" font-size="10" fill="#FCA5A5" font-weight="700">Roadedge · Chân tiếp giáp mặt đường</text>
+
+
+</svg>

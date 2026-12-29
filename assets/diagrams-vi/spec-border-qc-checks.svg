@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 214" width="720" height="214" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="720" height="214" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="720" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="720" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="720" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Tiêu chuẩn QC 5 yếu tố Border: Căn giữa · Hướng · Cao độ · Ngắt đoạn · Ánh xạ 2D</text>
+  <text x="16" y="40" font-size="11" fill="#475569">So sánh ĐÚNG (xanh) và SAI (đỏ) bắt buộc kiểm tra trước khi nộp bài</text>
+  
+  <rect x="14" y="64" width="132" height="134" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="22" y="82" font-size="10.5" font-weight="700" fill="#0F172A">1. Căn giữa BEV</text>
+      <rect x="22" y="92" width="116" height="44" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+      <text x="28" y="110" font-size="10" font-weight="700" fill="#166534">✓ ĐÚNG</text>
+      <text x="28" y="126" font-size="9.5" fill="#1E293B">giữa vệt sơn</text>
+      <rect x="22" y="144" width="116" height="44" rx="5" fill="#FEF2F2" stroke="#FCA5A5"/>
+      <text x="28" y="162" font-size="10" font-weight="700" fill="#991B1B">✗ SAI</text>
+      <text x="28" y="178" font-size="9.5" fill="#1E293B">lệch ra ngoài</text><rect x="154" y="64" width="132" height="134" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="162" y="82" font-size="10.5" font-weight="700" fill="#0F172A">2. Thứ tự điểm</text>
+      <rect x="162" y="92" width="116" height="44" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+      <text x="168" y="110" font-size="10" font-weight="700" fill="#166534">✓ ĐÚNG</text>
+      <text x="168" y="126" font-size="9.5" fill="#1E293B">cùng chiều xe</text>
+      <rect x="162" y="144" width="116" height="44" rx="5" fill="#FEF2F2" stroke="#FCA5A5"/>
+      <text x="168" y="162" font-size="10" font-weight="700" fill="#991B1B">✗ SAI</text>
+      <text x="168" y="178" font-size="9.5" fill="#1E293B">ngược chiều</text><rect x="294" y="64" width="132" height="134" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="302" y="82" font-size="10.5" font-weight="700" fill="#0F172A">3. Cao độ (H)</text>
+      <rect x="302" y="92" width="116" height="44" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+      <text x="308" y="110" font-size="10" font-weight="700" fill="#166534">✓ ĐÚNG</text>
+      <text x="308" y="126" font-size="9.5" fill="#1E293B">bám mặt đường</text>
+      <rect x="302" y="144" width="116" height="44" rx="5" fill="#FEF2F2" stroke="#FCA5A5"/>
+      <text x="308" y="162" font-size="10" font-weight="700" fill="#991B1B">✗ SAI</text>
+      <text x="308" y="178" font-size="9.5" fill="#1E293B">lơ lửng / chìm</text><rect x="434" y="64" width="132" height="134" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="442" y="82" font-size="10.5" font-weight="700" fill="#0F172A">4. Ngắt đoạn (Y)</text>
+      <rect x="442" y="92" width="116" height="44" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+      <text x="448" y="110" font-size="10" font-weight="700" fill="#166534">✓ ĐÚNG</text>
+      <text x="448" y="126" font-size="9.5" fill="#1E293B">cắt khi đổi loại</text>
+      <rect x="442" y="144" width="116" height="44" rx="5" fill="#FEF2F2" stroke="#FCA5A5"/>
+      <text x="448" y="162" font-size="10" font-weight="700" fill="#991B1B">✗ SAI</text>
+      <text x="448" y="178" font-size="9.5" fill="#1E293B">gộp chung 1 dây</text><rect x="574" y="64" width="132" height="134" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="582" y="82" font-size="10.5" font-weight="700" fill="#0F172A">5. Ánh xạ 2D</text>
+      <rect x="582" y="92" width="116" height="44" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+      <text x="588" y="110" font-size="10" font-weight="700" fill="#166534">✓ ĐÚNG</text>
+      <text x="588" y="126" font-size="9.5" fill="#1E293B">khớp ảnh camera</text>
+      <rect x="582" y="144" width="116" height="44" rx="5" fill="#FEF2F2" stroke="#FCA5A5"/>
+      <text x="588" y="162" font-size="10" font-weight="700" fill="#991B1B">✗ SAI</text>
+      <text x="588" y="178" font-size="9.5" fill="#1E293B">lệch khỏi vạch 2D</text>
+
+</svg>

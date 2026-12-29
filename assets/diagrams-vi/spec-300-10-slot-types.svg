@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 184" width="740" height="184" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="740" height="184" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="740" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="740" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="740" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">300-10 · 5 loại Chỗ đỗ xe (Slot Type 0 / 1 / 2 / 3 / 99)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">0: Vuông góc · 1: Song song · 2: Chéo · 3: Cơ khí · 99: Ignore (hình dạng chỗ đỗ nhưng xe không đỗ được)</text>
+  
+  <g transform="translate(14,62)"><rect width="136" height="108" rx="7" fill="#1E293B"/><rect x="44" y="20" width="48" height="60" fill="rgba(34,197,94,0.2)" stroke="#22C55E" stroke-width="2.2"/><line x1="44" y1="20" x2="92" y2="20" stroke="#FACC15" stroke-width="3.5"/><text x="68" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">0 · Vuông góc</text></g><g transform="translate(158,62)"><rect width="136" height="108" rx="7" fill="#1E293B"/><rect x="24" y="34" width="88" height="36" fill="rgba(34,197,94,0.2)" stroke="#22C55E" stroke-width="2.2"/><line x1="24" y1="34" x2="112" y2="34" stroke="#FACC15" stroke-width="3.5"/><text x="68" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">1 · Song song</text></g><g transform="translate(302,62)"><rect width="136" height="108" rx="7" fill="#1E293B"/><polygon points="48,20 96,20 80,78 32,78" fill="rgba(34,197,94,0.2)" stroke="#22C55E" stroke-width="2.2"/><line x1="48" y1="20" x2="96" y2="20" stroke="#FACC15" stroke-width="3.5"/><text x="68" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">2 · Chéo</text></g><g transform="translate(446,62)"><rect width="136" height="108" rx="7" fill="#1E293B"/><rect x="38" y="20" width="60" height="60" fill="rgba(56,189,248,0.2)" stroke="#38BDF8" stroke-width="2.2"/><line x1="46" y1="28" x2="46" y2="72" stroke="#94A3B8" stroke-width="4"/><line x1="90" y1="28" x2="90" y2="72" stroke="#94A3B8" stroke-width="4"/><text x="68" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">3 · Cơ khí</text></g><g transform="translate(590,62)"><rect width="136" height="108" rx="7" fill="#1E293B"/><rect x="40" y="22" width="56" height="56" fill="rgba(239,68,68,0.2)" stroke="#EF4444" stroke-width="2" stroke-dasharray="5 3"/><path d="M44 26L92 74 M92 26L44 74" stroke="#EF4444" stroke-width="2.5"/><text x="68" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">99 · Ignore</text></g>
+
+</svg>

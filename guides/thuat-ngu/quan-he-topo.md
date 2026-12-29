@@ -28,7 +28,7 @@ Nhìn ở **hàng chú thích (legend) góc trên cùng bên trái** của hai s
 | **Cách nối tâm làn** | **Nối đủ tất cả các cặp khả dĩ** (`2 × 3 = 6` đường chéo ở đoạn giữa) vì vùng này không có vạch kẻ phân làn | **Xóa các nhánh chéo không tối ưu**, chỉ giữ lại các nhánh thuận chiều hợp lý (làn trên tách `1 → 2` sang trên & giữa; làn dưới nối `1 → 1` sang dưới) |
 | **Thuộc tính đoạn giữa** | Gán **`type = 7`** (*Làn khu vực không vạch*) | **Xóa** thuộc tính `type = 7` |
 | **Trạng thái đoạn nối** | **Ngắt đoạn** tại hai mép vùng không vạch (trái & phải) | **Gộp thành chuỗi dài liên tục (*long instance*)** từ đoạn trước → giữa → sau |
-| **Sơ đồ minh họa** | ![Sơ đồ 11a - phía gán nhãn](../../assets/300-10/diag_2_1_1_11a_n_to_m_label.png) | ![Sơ đồ 11b - phía tích hợp](../../assets/300-10/diag_2_1_1_11b_n_to_m_integ.png) |
+| **Sơ đồ minh họa** | ![Sơ đồ 11a - phía gán nhãn](../../assets/diagrams-vi/lane-lineless-n-to-m.svg) | ![Sơ đồ 11b - phía tích hợp](../../assets/diagrams-vi/lane-lineless-n-to-m.svg) |
 
 > **Tóm tắt cho người gán nhãn:** Khi gặp kịch bản `N sang M` (`N, M > 1`) qua vùng không vạch, bạn làm đúng theo **11a** (nối đủ mọi cặp khả dĩ, ngắt đoạn ở hai mép vùng không vạch, gán `type = 7` cho đoạn nối ở giữa); việc tỉa nhánh và gộp thành instance dài ở **11b** sẽ do phía tích hợp dữ liệu tự xử lý sau.
 

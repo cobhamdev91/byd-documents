@@ -15,7 +15,7 @@ Tên gọi "thủy triều" bắt nguồn từ việc lưu lượng xe lên – 
   - Mặt đường thường sơn chữ `潮汐车道` (*Làn thủy triều*), đôi khi có kèm mốc giờ (như `9:30` trong hình bên dưới).
   - Phía trên thường có **biển phụ khung giờ** (ví dụ `7:30–9:30`) hoặc **đèn tín hiệu trên giá long môn** (dấu `❌` đỏ cấm đi hoặc mũi tên xanh cho phép đi theo chiều tương ứng).
 
-![Minh họa nhận biết làn thủy triều](../../assets/300-10/t1_lane_type1_tidal.png)
+![Minh họa nhận biết làn thủy triều](../../assets/diagrams-vi/spec-lane-tidal.svg)
 
 ## 3. Phân biệt nhanh với "Làn biến đổi" (`Lane type = 2`)
 Hai loại làn này đều thay đổi quy tắc lưu thông theo lưu lượng nhưng **khác hẳn nhau về bản chất**:
@@ -25,7 +25,7 @@ Hai loại làn này đều thay đổi quy tắc lưu thông theo lưu lượng
 | **Thay đổi cái gì?** | Đổi **chiều chạy tới / lùi** (thuận chiều hoặc ngược chiều theo giờ) | Luôn chạy **1 chiều tới ngã tư**, chỉ đổi **hướng mũi tên rẽ / đi thẳng** (lúc cho đi thẳng, lúc cho rẽ trái) |
 | **Vạch biên đặc trưng** | Hai cặp vạch **nét đứt màu vàng** song song | Vạch **răng cưa chéo** (nét gạch chéo hướng vào trong lòng làn) màu trắng |
 | **Chữ mặt đường** | `潮汐车道` (*Làn thủy triều*) | `可变车道` (*Làn biến đổi*) |
-| **Hình minh họa** | ![Làn thủy triều](../../assets/300-10/t1_lane_type1_tidal.png) | ![Làn biến đổi](../../assets/300-10/t1_lane_type2_variable.png) |
+| **Hình minh họa** | ![Làn thủy triều](../../assets/diagrams-vi/spec-lane-tidal.svg) | ![Làn biến đổi](../../assets/diagrams-vi/spec-lane-variable.svg) |
 
 ## 4. Tóm tắt quy tắc gán nhãn trong spec
 Tham chiếu chi tiết tại [`versions/300-10-v3.2.1/full-spec.md`](../../versions/300-10-v3.2.1/full-spec.md):
@@ -40,4 +40,4 @@ Tham chiếu chi tiết tại [`versions/300-10-v3.2.1/full-spec.md`](../../vers
 
 | Trường hợp thẳng hàng (vẽ chung 1 đường) | Trường hợp lệch bậc thang (vẽ tách riêng) |
 | :---: | :---: |
-| ![Vạch dừng làn thủy triều 1](../../assets/300-10/bev_2_1_4_4_tidal_1.png) | ![Vạch dừng làn thủy triều 2](../../assets/300-10/bev_2_1_4_4_tidal_2.png) |
+| ![Vạch dừng làn thủy triều 1](../../assets/diagrams-vi/spec-stopline-tidal.svg) | ![Vạch dừng làn thủy triều 2](../../assets/diagrams-vi/spec-stopline-tidal.svg) |

@@ -12,11 +12,11 @@ Danh mục kiểm tra nội dung cho dự án gán nhãn vạch làn (`Border`):
 
 | Nhãn (`Label`) | Hình học (`Geometry`) | Nội dung cốt lõi (`Core Content`) | Minh họa (vòng tròn đỏ) |
 | :--- | :--- | :--- | :---: |
-| **`Border`** | Đường (`Polyline`) | **Hình học:** thứ tự điểm (hướng vẽ), bắt dính (`snapping`), cao độ (`elevation`), ngắt đoạn (`break`).<br>**Thuộc tính:** hướng (`Một chiều / Hai chiều`), loại (`type`), màu sắc (`color`), độ rộng (`width`). | ![Minh họa Border](../../assets/sop/sop_01_border.png) |
-| **`Roadedge`** | Đường (`Polyline`) | **Hình học:** thứ tự điểm (hướng vẽ), bắt dính (`snapping`), cao độ (`elevation`), ngắt đoạn (`break`).<br>**Thuộc tính:** loại (`type` — tất cả các loại mép đường). | ![Minh họa Roadedge](../../assets/sop/sop_01_roadedge.png) |
-| **`Lane`** | Đường (`Polyline`) | **Hình học:** thứ tự điểm (hướng vẽ), bắt dính (`snapping`), cao độ (`elevation`), ngắt đoạn (`break`).<br>**Thuộc tính:** hướng (`Một chiều / Hai chiều`), loại (`type`). | ![Minh họa Lane](../../assets/sop/sop_01_lane.png) |
-| **`Stopline`** | Đường (`Polyline`) | **Hình học:** vị trí, bắt dính vào `Border`.<br>**Thuộc tính:** loại (`type`). | ![Minh họa Stopline](../../assets/sop/sop_01_stopline.png) |
-| **`RoadMarker`** | Đa giác (`Polygon` — dạng mặt) | **Hình học:** thứ tự điểm (**ngược chiều kim đồng hồ**).<br>**Loại (`Type`):** Mặt nút giao (`Intersection Approach`), Vùng đảo dẫn hướng (`Channelization Surface`), Vạch qua đường (`Zebra crossing`), Khu cấm dừng (`No parking zone`), Khu chờ xe phi cơ giới (`Non-motorized vehicle waiting area`), Mặt nút giao chữ T (`T-junction facing`), Mặt nút giao vòng xuyến (`Roundabout intersection`), Đi thẳng nhường rẽ phải nước ngoài (`Overseas straight-going yield to right-turn`), Khác (`Other`). | ![Minh họa RoadMarker](../../assets/sop/sop_01_roadmarker.png) |
+| **`Border`** | Đường (`Polyline`) | **Hình học:** thứ tự điểm (hướng vẽ), bắt dính (`snapping`), cao độ (`elevation`), ngắt đoạn (`break`).<br>**Thuộc tính:** hướng (`Một chiều / Hai chiều`), loại (`type`), màu sắc (`color`), độ rộng (`width`). | ![Minh họa Border](../../assets/diagrams-vi/sop-elem-border.svg) |
+| **`Roadedge`** | Đường (`Polyline`) | **Hình học:** thứ tự điểm (hướng vẽ), bắt dính (`snapping`), cao độ (`elevation`), ngắt đoạn (`break`).<br>**Thuộc tính:** loại (`type` — tất cả các loại mép đường). | ![Minh họa Roadedge](../../assets/diagrams-vi/sop-elem-roadedge.svg) |
+| **`Lane`** | Đường (`Polyline`) | **Hình học:** thứ tự điểm (hướng vẽ), bắt dính (`snapping`), cao độ (`elevation`), ngắt đoạn (`break`).<br>**Thuộc tính:** hướng (`Một chiều / Hai chiều`), loại (`type`). | ![Minh họa Lane](../../assets/diagrams-vi/sop-elem-lane.svg) |
+| **`Stopline`** | Đường (`Polyline`) | **Hình học:** vị trí, bắt dính vào `Border`.<br>**Thuộc tính:** loại (`type`). | ![Minh họa Stopline](../../assets/diagrams-vi/sop-elem-stopline.svg) |
+| **`RoadMarker`** | Đa giác (`Polygon` — dạng mặt) | **Hình học:** thứ tự điểm (**ngược chiều kim đồng hồ**).<br>**Loại (`Type`):** Mặt nút giao (`Intersection Approach`), Vùng đảo dẫn hướng (`Channelization Surface`), Vạch qua đường (`Zebra crossing`), Khu cấm dừng (`No parking zone`), Khu chờ xe phi cơ giới (`Non-motorized vehicle waiting area`), Mặt nút giao chữ T (`T-junction facing`), Mặt nút giao vòng xuyến (`Roundabout intersection`), Đi thẳng nhường rẽ phải nước ngoài (`Overseas straight-going yield to right-turn`), Khác (`Other`). | ![Minh họa RoadMarker](../../assets/diagrams-vi/sop-elem-roadmarker.svg) |
 
 ---
 
@@ -24,7 +24,7 @@ Danh mục kiểm tra nội dung cho dự án gán nhãn vạch làn (`Border`):
 
 ### 2.1 Tổng quan giao diện nền tảng (Platform Interface Overview)
 
-![Tổng quan giao diện nền tảng gán nhãn](../../assets/sop/sop_02_img_LI1ed7WUMo.png)
+![Tổng quan giao diện nền tảng gán nhãn](../../assets/diagrams-vi/sop-platform-overview.svg)
 
 1. **Khu vực ảnh đa góc nhìn (`Multi-view image area`):** Gồm 7 góc camera; `front-wide` (trước góc rộng) và `front-narrow` (trước góc hẹp) là hai góc dùng thường xuyên nhất.
 2. **Bảng quản lý phần tử (`Element panel`):** Bật/tắt hiển thị trực quan của các phần tử gán nhãn.
@@ -37,7 +37,7 @@ Danh mục kiểm tra nội dung cho dự án gán nhãn vạch làn (`Border`):
 
 ### 2.2 Thanh công cụ phía trên (Top Toolbar)
 
-![Thanh công cụ phía trên](../../assets/sop/sop_03_img_doxcngNl4z.png)
+![Thanh công cụ phía trên](../../assets/diagrams-vi/sop-top-toolbar.svg)
 
 | STT | Công cụ (`Toolbar`) | Phím tắt | Chức năng & Cách sử dụng |
 | :---: | :--- | :---: | :--- |
@@ -65,7 +65,7 @@ Danh mục kiểm tra nội dung cho dự án gán nhãn vạch làn (`Border`):
 
 Công cụ `Warning` đóng vai trò như một **danh sách kiểm tra chất lượng (QC checklist)**; bắt buộc phải rà soát từng mục một.
 
-![Công cụ Warning Tool](../../assets/sop/sop_05_img_OjZodMQgjo.png)
+![Công cụ Warning Tool](../../assets/diagrams-vi/sop-warning-tool.svg)
 
 1. Mở `Warning tool` để hiện danh sách các mục cảnh báo cụ thể.
 2. Kiểm tra và sửa lần lượt từng mục. Nếu đúng là lỗi thật và đã sửa xong, bấm **`Confirm`**; nếu kiểm tra thấy là cảnh báo giả (false alarm), bấm **`Ignore`**.
@@ -77,7 +77,7 @@ Công cụ `Warning` đóng vai trò như một **danh sách kiểm tra chất l
 2. Thông thường giữ nguyên thiết lập mặc định. Khi gán nhãn, chủ yếu hiển thị theo **màu sắc (`color`)**, kết hợp **cường độ phản xạ (`intensity`)** để hỗ trợ.
 3. Có thể dùng tính năng **ẩn chữ (`hide text`)** để ẩn nhãn chữ thuộc tính của đối tượng trên khung nhìn 2D hoặc 3D.
 
-![Công cụ Settings Tool](../../assets/sop/sop_06_img_VOqPdgbLMo.png)
+![Công cụ Settings Tool](../../assets/diagrams-vi/sop-settings-tool.svg)
 
 ---
 
@@ -151,7 +151,7 @@ flowchart TD
 | Kịch bản không hợp lệ (`Invalid Scenario`) | Hình minh họa | Mô tả chi tiết |
 | :--- | :--- | :--- |
 | **Phạm vi tác nghiệp liên tục ngắn hơn `150 m`** *(hiện là trường hợp không hợp lệ phổ biến nhất trong gán nhãn nước ngoài)* | — | Dùng công cụ đo (`M`) đo chiều dài phần bản đồ nền đám mây điểm tác nghiệp được (dọc theo quỹ đạo). Ngưỡng `150 m` không cần quá cứng nhắc, cho phép sai số vài mét. *Lưu ý:* Với cua gắt, rẽ trái/phải và quay đầu, đo dọc theo cung tròn. |
-| **Bản đồ nền có khu vực chồng tầng theo phương thẳng đứng (nhiều tầng)** | ![Bản đồ nền chồng tầng](../../assets/sop/sop_08_img_doxcnYKdPs.png) | Bản đồ nền không được chứa các tuyến đường cắt/chồng tầng lên nhau. |
+| **Bản đồ nền có khu vực chồng tầng theo phương thẳng đứng (nhiều tầng)** | ![Bản đồ nền chồng tầng](../../assets/diagrams-vi/sop-invalid-overpass.svg) | Bản đồ nền không được chứa các tuyến đường cắt/chồng tầng lên nhau. |
 | **Đi vào bãi đỗ xe** | — | Xe thu thập đi vào bãi đỗ xe nổi hoặc hầm đỗ xe ngầm trong quá trình thu thập. |
 | **Các kịch bản khác** | — | Xem thêm danh mục đầy đủ tại Mục 1 của [`full-spec.md`](full-spec.md). |
 
@@ -188,8 +188,8 @@ flowchart TD
 
 | Mô tả | Hình minh họa |
 | :--- | :--- |
-| **Vạch nét đứt:** đặt điểm hình học rơi vào đúng các vệt sơn nhiều nhất có thể | ![Đặt điểm lên vệt sơn nét đứt](../../assets/sop/sop_09_img_doxcnxyqmR.png) |
-| **Ví dụ sai:** `Border` bị lượn zíc-zắc qua lại.<br>**Cách sửa:** xóa bớt một số điểm hình học để đường thẳng mượt hơn | ![Ví dụ sai Border bị zíc-zắc](../../assets/sop/sop_10_img_doxcnALkkq.png) |
+| **Vạch nét đứt:** đặt điểm hình học rơi vào đúng các vệt sơn nhiều nhất có thể | ![Đặt điểm lên vệt sơn nét đứt](../../assets/diagrams-vi/sop-border-points-and-zigzag.svg) |
+| **Ví dụ sai:** `Border` bị lượn zíc-zắc qua lại.<br>**Cách sửa:** xóa bớt một số điểm hình học để đường thẳng mượt hơn | ![Ví dụ sai Border bị zíc-zắc](../../assets/diagrams-vi/sop-border-points-and-zigzag.svg) |
 
 #### 3.4.2 Yêu cầu ngắt đoạn (`Split Requirements`)
 
@@ -206,17 +206,17 @@ flowchart TD
 ##### 3.4.3.2 Lỗi ngược thứ tự điểm `Border` (`Border Point-Order Error`)
 Vẽ từng điểm thường ít sai, nhưng rất dễ sai khi **copy `Border` từ làn ngược chiều sang làn này**. Dùng phím **`Shift + R`** để đảo ngược chiều đường.
 
-![Ví dụ lỗi ngược chiều điểm Border](../../assets/sop/sop_11_img_F0qudjNkgo.png)
+![Ví dụ lỗi ngược chiều điểm Border](../../assets/diagrams-vi/sop-border-order-dir-snap.svg)
 
 ##### 3.4.3.3 Thuộc tính hướng của `Border` (`Border Attribute — Direction`)
 Chú ý kỹ `Border` phân tách hai chiều xe chạy để phán đoán chính xác là **Một chiều (`One-way`)** hay **Hai chiều (`Bidirectional`)**.
 
-![Phân biệt hướng One-way và Bidirectional](../../assets/sop/sop_12_img_doxcnyZ5ag.png)
+![Phân biệt hướng One-way và Bidirectional](../../assets/diagrams-vi/sop-border-order-dir-snap.svg)
 
 ##### 3.4.3.4 Lỗi bắt dính — Thiết lập mặc định đúng (`Snapping Issues — Set the Defaults Properly`)
 1. Chú ý **bắt dính điểm đầu/cuối** của hai đoạn đường tại vị trí đổi loại `Border`.
 
-   ![Bắt dính đầu cuối tại điểm đổi loại Border](../../assets/sop/sop_13_img_doxcnlzj2w.png)
+   ![Bắt dính đầu cuối tại điểm đổi loại Border](../../assets/diagrams-vi/sop-border-order-dir-snap.svg)
 
 2. **Cách xử lý chuẩn:**
    - Phím **`F3`** *(hoặc `Fn + F3`)* bật/tắt bắt dính điểm. Khi bật, kéo đầu mút sẽ tự động hút vào đầu mút đường khác gần đó. Do đó **mặc định TẮT khi vẽ** để tránh vô tình hút nhầm giữa `Border` và `Lane`; chỉ bấm `F3` khi thực sự cần snap.
@@ -233,7 +233,7 @@ Chú ý kỹ `Border` phân tách hai chiều xe chạy để phán đoán chín
 - **Vấn đề cốt lõi:** **Lỗi cao độ (`elevation errors`)** là lỗi trọng tâm nhất của `Roadedge`.
   - **Khi vẽ lần đầu:** Vẽ đường **nằm lùi vào trong mặt đường nhựa bên cạnh trước** → bấm **`H`** để tự động bám đúng cao độ mặt đất → sau đó mới **dời ngang ra đúng vị trí mép đường thực tế**.
 
-    ![Mẹo vẽ Roadedge trong lòng đường để lấy cao độ rồi dời ra mép](../../assets/sop/sop_14_img_doxcnLFirp.png)
+    ![Mẹo vẽ Roadedge trong lòng đường để lấy cao độ rồi dời ra mép](../../assets/diagrams-vi/sop-roadedge-elevation-trick.svg)
 
     *Lý do:* `Roadedge` thường có độ cao (bó vỉa/lan can), trong khi yêu cầu là bám sát chân tiếp giáp mặt đất. Nếu vẽ thẳng ngay lên mép bó vỉa, điểm hình học dễ bám lên phần nhô cao gây gợn sóng cao độ.
   - **Khi chỉnh sửa lỗi cao độ:**
@@ -242,7 +242,7 @@ Chú ý kỹ `Border` phân tách hai chiều xe chạy để phán đoán chín
 
     *Lý do:* Tọa độ XY đã khớp nhưng vị trí khớp lại có chênh lệch cao độ; do lỗi bắt dính cao độ, đường có thể xuất hiện lỗi cao độ gợn sóng dạng tàu lượn siêu tốc (`roller-coaster`).
 
-    ![Lỗi cao độ tàu lượn trên Roadedge](../../assets/sop/sop_15_img_doxcnPjs6x.png)
+    ![Lỗi cao độ tàu lượn trên Roadedge](../../assets/diagrams-vi/sop-roadedge-elevation-trick.svg)
 
 - **Lưu ý thứ tự vẽ:**
   1. Nếu `Roadedge` đồng thời là biên của `Lane` → **vẽ `Roadedge` trước**, rồi mới làm `Lane`.
@@ -298,19 +298,19 @@ Chú ý kỹ `Border` phân tách hai chiều xe chạy để phán đoán chín
   1. **Điểm `0` và điểm `1`** phải **song song với các vạch sọc của vạch ngựa vằn**, vẽ **ngược chiều kim đồng hồ**.
   2. Tuân thủ nguyên tắc **"thấy gì vẽ nấy"** — không tự suy diễn phần bị thiếu; tránh vẽ nghiêng lệch.
 
-![Vẽ vạch qua đường ngựa vằn](../../assets/sop/sop_16_img_Q8qwdAFiOo.png)
+![Vẽ vạch qua đường ngựa vằn](../../assets/diagrams-vi/sop-roadmarker-polygons.svg)
 
 #### 3.8.3 Vẽ Vùng đảo dẫn hướng (`Channelization Surface Drawing` — đồng bộ `2026-12-23`)
 - **Công cụ:** `Polygon`.
 - **Yêu cầu:** Đặt **điểm `0` tại góc trên bên trái tương đối theo hướng lưu thông thực tế của đường** *(cập nhật đồng bộ `V1.4` ngày `2026-12-23`)*, vẽ **ngược chiều kim đồng hồ**; vẽ bám theo **mép ngoài của vạch dẫn hướng** để mặt đa giác bao trọn vạch sơn.
 
-![Vẽ vùng đảo dẫn hướng](../../assets/sop/sop_17_img_M1rkdj4Blo.png)
+![Vẽ vùng đảo dẫn hướng](../../assets/diagrams-vi/sop-roadmarker-polygons.svg)
 
 #### 3.8.4 Khu vực cấm dừng đỗ (`No-Parking Zone` — đồng bộ `2026-12-23`)
 - **Công cụ:** `Polygon`.
 - **Yêu cầu:** Vẽ **ngược chiều kim đồng hồ**, đặt **điểm `0` ở góc trên bên trái tương đối theo hướng lưu thông thực tế của đường** *(lưu ý: nếu khu cấm dừng nằm trên làn đối diện đi xuống, góc trên bên trái theo hướng làn đó sẽ nằm ở góc dưới-phải trên màn hình BEV)*; gặp trường hợp đặc biệt cần kịp thời báo cáo.
 
-![Vẽ khu vực cấm dừng đỗ](../../assets/sop/sop_18_img_SWCIdIdFao.png)
+![Vẽ khu vực cấm dừng đỗ](../../assets/diagrams-vi/sop-roadmarker-polygons.svg)
 
 ---
 
@@ -329,7 +329,7 @@ Chú ý kỹ `Border` phân tách hai chiều xe chạy để phán đoán chín
   - Phải **bao gồm các vạch qua đường (`zebra crossing`) và khu chờ xe phi cơ giới**, nhưng **KHÔNG bao gồm `Stopline`**.
   - **Điểm đầu và điểm cuối không được trùng nhau.**
 
-![Ví dụ Mặt nút giao vẽ đúng](../../assets/sop/sop_19_img_R2bEdRhsuo.png)
+![Ví dụ Mặt nút giao vẽ đúng](../../assets/diagrams-vi/sop-intersection-ok-vs-errors.svg)
 
 - **Các loại kịch bản Mặt nút giao:**
   - **Mặt nút giao thường (`Regular intersection approach`):** Từ 2 tuyến đường khác chiều trở lên giao nhau tại một khu vực, xe có thể đổi đường và đổi hướng.
@@ -339,10 +339,10 @@ Chú ý kỹ `Border` phân tách hai chiều xe chạy để phán đoán chín
 
 | Loại lỗi (`Error Category`) | Hình minh họa |
 | :--- | :--- |
-| **Lỗi thứ tự điểm:** vẽ nhầm theo chiều kim đồng hồ | ![Lỗi vẽ cùng chiều kim đồng hồ](../../assets/sop/sop_20_img_doxcnBjO8z.png) |
-| **Điểm đầu và điểm cuối trùng nhau** | ![Lỗi trùng điểm đầu cuối](../../assets/sop/sop_21_img_J17DdvFF9o.png) |
-| **Mặt nút giao không khít:** vẽ cách quá xa `Stopline` | ![Lỗi mặt nút giao xa Stopline](../../assets/sop/sop_22_img_Hsn6dSAAXo.png) |
-| **Vẽ thừa Mặt nút giao:** Tại cảnh không thể rẽ trái/rẽ phải thì không cần Mặt nút giao và không cần ngắt `Lane` — vẽ `Lane` xuyên thẳng qua vạch ngựa vằn | ![Lỗi vẽ thừa mặt nút giao](../../assets/sop/sop_23_img_Fc37dgQyao.png) |
+| **Lỗi thứ tự điểm:** vẽ nhầm theo chiều kim đồng hồ | ![Lỗi vẽ cùng chiều kim đồng hồ](../../assets/diagrams-vi/sop-intersection-ok-vs-errors.svg) |
+| **Điểm đầu và điểm cuối trùng nhau** | ![Lỗi trùng điểm đầu cuối](../../assets/diagrams-vi/sop-intersection-ok-vs-errors.svg) |
+| **Mặt nút giao không khít:** vẽ cách quá xa `Stopline` | ![Lỗi mặt nút giao xa Stopline](../../assets/diagrams-vi/sop-intersection-ok-vs-errors.svg) |
+| **Vẽ thừa Mặt nút giao:** Tại cảnh không thể rẽ trái/rẽ phải thì không cần Mặt nút giao và không cần ngắt `Lane` — vẽ `Lane` xuyên thẳng qua vạch ngựa vằn | ![Lỗi vẽ thừa mặt nút giao](../../assets/diagrams-vi/sop-intersection-ok-vs-errors.svg) |
 
 ---
 

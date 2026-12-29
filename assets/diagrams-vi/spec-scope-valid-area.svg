@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 224" width="720" height="224" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="720" height="224" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="720" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="720" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="720" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Phạm vi gán nhãn hợp lệ: Nền điểm xám đậm &amp; Bên trong cách ly vật lý (Mục 3.1.1)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Chỉ gán khi thỏa CẢ HAI: (1) Nằm trong vùng đám mây điểm xám đậm tin cậy · (2) Bên trong mép trong 2 dải cách ly vật lý</text>
+  
+  <rect x="16" y="64" width="336" height="142" rx="8" fill="#090D16"/>
+  <rect x="30" y="96" width="308" height="78" rx="6" fill="#374151"/>
+  <rect x="30" y="176" width="308" height="22" rx="3" fill="#9CA3AF" opacity="0.5"/>
+  <text x="184" y="84" text-anchor="middle" font-size="10.5" fill="#FDE047" font-weight="700">Đen / Xám trắng = Không hợp lệ (Bỏ qua)</text>
+  <text x="184" y="140" text-anchor="middle" font-size="12" fill="#86EFAC" font-weight="700">✓ Xám đậm = Vùng bản đồ nền hợp lệ</text>
+  <rect x="368" y="64" width="336" height="142" rx="8" fill="#1E293B"/>
+  <rect x="380" y="76" width="312" height="22" fill="#15803D" opacity="0.65"/><text x="536" y="91" text-anchor="middle" font-size="10" fill="#FEF08A">Ngoài hộ lan / cây xanh (✗ Không gán)</text>
+  <line x1="380" y1="100" x2="692" y2="100" stroke="#EF4444" stroke-width="3"/>
+  <rect x="380" y="102" width="312" height="68" fill="rgba(34,197,94,0.14)"/>
+  <text x="536" y="140" text-anchor="middle" font-size="12" fill="#86EFAC" font-weight="700">✓ Vùng đường hợp lệ (trong 2 cách ly)</text>
+  <line x1="380" y1="170" x2="692" y2="170" stroke="#EF4444" stroke-width="3"/>
+  <rect x="380" y="172" width="312" height="22" fill="#15803D" opacity="0.65"/><text x="536" y="187" text-anchor="middle" font-size="10" fill="#FEF08A">Ngoài cách ly vật lý (✗ Không gán)</text>
+
+</svg>

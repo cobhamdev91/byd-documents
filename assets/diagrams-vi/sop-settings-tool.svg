@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 196" width="620" height="196" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="620" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="620" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="620" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="620" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Công cụ Cài đặt hiển thị — Settings Tool (SOP 2.3.2)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Hiển thị BEV theo Màu sắc (Color) kết hợp Cường độ phản xạ (Intensity) + Ẩn nhãn chữ (Hide text) trên 2D/3D</text>
+  
+  <rect x="18" y="64" width="184" height="114" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="86" font-size="11.5" font-weight="700" fill="#0369A1">1. Chế độ nền BEV</text>
+  <rect x="30" y="96" width="160" height="24" rx="5" fill="#E0F2FE" stroke="#38BDF8"/><text x="40" y="112" font-size="11" font-weight="700" fill="#0369A1">✓ Color (Màu sắc — chính)</text>
+  <rect x="30" y="126" width="160" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="40" y="142" font-size="11" fill="#334155">○ Intensity (Phản xạ — phụ)</text>
+  <rect x="216" y="64" width="188" height="114" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="228" y="86" font-size="11.5" font-weight="700" fill="#0369A1">2. Góc nhìn 2D (Camera)</text>
+  <text x="228" y="110" font-size="11" fill="#334155">• Ẩn chữ thuộc tính (Alt+1)</text>
+  <text x="228" y="130" font-size="11" fill="#334155">• Ẩn toàn bộ vector 2D (Alt+`)</text>
+  <text x="228" y="150" font-size="11" fill="#334155">• Kiểm tra khớp chiếu ngược</text>
+  <rect x="418" y="64" width="184" height="114" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="430" y="86" font-size="11.5" font-weight="700" fill="#0369A1">3. Góc nhìn 3D (BEV)</text>
+  <text x="430" y="110" font-size="11" fill="#334155">• Ẩn kết quả 3D (phím Z)</text>
+  <text x="430" y="130" font-size="11" fill="#334155">• Giữ F3 TẮT · R BẬT</text>
+  <text x="430" y="150" font-size="11" fill="#334155">• Điều chỉnh độ sáng/tương phản</text>
+
+</svg>

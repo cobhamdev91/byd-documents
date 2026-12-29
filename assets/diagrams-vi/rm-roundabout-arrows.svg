@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="560" height="174" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="560" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="560" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="560" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Ký hiệu nước ngoài: Vòng xuyến chếch trái/phải &amp; Nhường rẽ phải</text>
+  <text x="16" y="40" font-size="11" fill="#475569">海外左前环岛箭头 · 海外右前环岛箭头 · 海外直行让右转</text>
+  
+  <rect x="16" y="62" width="168" height="98" rx="7" fill="#1E293B"/>
+      <g transform="translate(100,102)"><circle cx="0" cy="4" r="10" fill="none" stroke="#FFF" stroke-width="3"/><path d="M0 24V14 M-7 -4L-18 -16 M-18 -6L-18 -17L-7 -17" fill="none" stroke="#FFF" stroke-width="3.5"/></g>
+      <text x="100" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">Vòng xuyến chếch trái</text><rect x="194" y="62" width="168" height="98" rx="7" fill="#1E293B"/>
+      <g transform="translate(278,102)"><circle cx="0" cy="4" r="10" fill="none" stroke="#FFF" stroke-width="3"/><path d="M0 24V14 M7 -4L18 -16 M7 -17L18 -17L18 -6" fill="none" stroke="#FFF" stroke-width="3.5"/></g>
+      <text x="278" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">Vòng xuyến chếch phải</text><rect x="372" y="62" width="168" height="98" rx="7" fill="#1E293B"/>
+      <g transform="translate(456,102)"><path d="M-8 22V-14 M-15 -6L-8 -17L-1 -6" fill="none" stroke="#FFF" stroke-width="3.5"/><path d="M-8 6H14 M7 -1L16 6L7 13" fill="none" stroke="#FACC15" stroke-width="3.5"/></g>
+      <text x="456" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">Đi thẳng nhường rẽ phải</text>
+
+</svg>

@@ -35,7 +35,7 @@
 
 **Hỏi:** Phần khoảng hở giữa đoạn `30124-Roadedge - Flat_curb` và `30125-Roadedge - Height-varying curb` (có hốc lát đá lùi vào và hàng rào sắt phía sau) có đánh `Roadedge` không, để `type` gì?
 
-![Ảnh tình huống khoảng hở Roadedge tại hốc vỉa hè](../../assets/haiwai-v1.2/qa_01_roadedge_recess.jpg)
+![Ảnh tình huống khoảng hở Roadedge tại hốc vỉa hè](..\..\assets\diagrams-vi/roadedge-snap-vs-40cm-gap.svg)
 
 **Trả lời:**
 - **Có bắt buộc đánh `Roadedge`**, không được để trống khoảng hở này.
@@ -63,7 +63,7 @@
   - Có bồn hoa cách ly cứng + xe đỗ nhưng chỉ còn duy nhất `1` làn xe chạy → bỏ qua chỗ đỗ xe, vẽ `Lane` vào giữa làn lưu thông còn lại như làn thường.
   - Dãy ô đỗ xe ven lề rộng `< 3 m` → không gộp vào làn xe chạy thành làn siêu rộng.
 
-![Ảnh minh họa vị trí Lane giữa vạch làn và ranh giới chỗ đỗ xe](../../assets/haiwai-v1.2/p64_02_xref449.png)
+![Ảnh minh họa vị trí Lane giữa vạch làn và ranh giới chỗ đỗ xe](../../assets/diagrams-vi/lane-parking-split-ge6m.svg)
 
 ---
 
@@ -156,7 +156,7 @@
 
 **Hỏi:** Theo quy tắc thì hai `Border` trắng một chiều cùng chiều có đoạn sơn nối cong ở đầu *(như đoạn cong màu đỏ đánh dấu trong ảnh)* có nối lại với nhau không?
 
-![Ảnh hai Border trắng cùng chiều có đoạn sơn cong ở đầu](../../assets/haiwai-v1.2/qa_08_border_same_dir_arc.jpg)
+![Ảnh hai Border trắng cùng chiều có đoạn sơn cong ở đầu](..\..\assets\diagrams-vi/border-split-gap-and-4line-uturn.svg)
 
 **Trả lời:**
 - **Không nối và không vẽ đoạn cung cong.** Mỗi `Border` trắng vẽ dừng lại tại tiếp điểm (nơi vệt sơn bắt đầu uốn cong), giữ hai đầu mút để hở và **không** bật `F3` để snap hai dây vào nhau.
@@ -171,7 +171,7 @@
 
 **Hỏi:** Đoạn ven lề kẻ ô viền vàng có dấu `X` vàng bên trong (thực tế vẫn thấy xe ô tô đỗ đè lên) thì gán là khu vực cấm đỗ hay cấm dừng?
 
-![Ảnh ô vạch vàng có dấu X vàng bên trong](../../assets/haiwai-v1.2/qa_09_yellow_x_noparking.jpg)
+![Ảnh ô vạch vàng có dấu X vàng bên trong](..\..\assets\diagrams-vi/rm-surface-polygons.svg)
 
 **Trả lời:**
 - **Không cần phân biệt cấm đỗ hay cấm dừng khi gán nhãn** — gán thành `Roadmarker` loại **`Khu vực cấm dừng đỗ`** (`禁停区`, mã `20` theo `300-10`).
@@ -236,7 +236,7 @@
 2. Theo bản cập nhật mới `V1.2`, vị trí `Lane` có bỏ qua diện tích phần xe đỗ không?
 3. Khi phần xe chạy không có vạch chia làn, thuộc tính `type` của `Lane` chọn **`Làn thông thường`** hay **`Làn đường khu vực không dây`**?
 
-![Ảnh dãy xe đỗ dọc lề đường phố châu Âu](../../assets/haiwai-v1.2/qa_13_parking_border_paris.png)
+![Ảnh dãy xe đỗ dọc lề đường phố châu Âu](../../assets/diagrams-vi/spec-qa-paris-parking-border.svg)
 
 **Trả lời:**
 1. **Khi nào vẽ `Border` dọc dãy xe đỗ:**
@@ -259,7 +259,7 @@
 
 **Hỏi:** Đối với lề đường tạo bởi 2 `Roadedge` thành cung tròn (góc ngã rẽ hoặc mũi chữ U đầu dải phân cách): khi nào vẽ nối liền / snap, khi nào phải ngắt đôi không snap (và nhận biết theo đầu–đuôi dây thế nào)?
 
-![Ảnh Roadedge tại mũi chữ U đảo phân cách giữa hai làn cùng chiều](../../assets/haiwai-v1.2/qa_14_roadedge_island_unose.jpg)
+![Ảnh Roadedge tại mũi chữ U đảo phân cách giữa hai làn cùng chiều](..\..\assets\diagrams-vi/spec-roadedge-island-direction.svg)
 
 **Trả lời:**
 - Quy chuẩn không xét theo hình dạng "có phải cung tròn hay không", mà xét theo **chiều hướng điểm của hai đoạn `Roadedge` khi gặp nhau** (`Mục 3.1.6 (2, 10, 11)` — thứ tự điểm của `Roadedge` bắt buộc khớp với **hướng xe chạy** của làn cùng phía):
@@ -281,7 +281,7 @@
 3. Tại điểm nhập vào dây xanh, có cần ngắt tách dây xanh ra trước khi snap không?
 4. Thuộc tính của các đoạn dây sau khi cắt và snap có thay đổi không?
 
-![Ảnh Lane xe buýt thu hẹp dần trước Stopline](../../assets/haiwai-v1.2/qa_15_bus_lane_merge_topo.jpg)
+![Ảnh Lane xe buýt thu hẹp dần trước Stopline](..\..\assets\diagrams-vi/lane-bus-bay-nonmotor.svg)
 
 **Trả lời:**
 1. **Phải kéo chéo nhập topo (`2 → 1`) vào dây `Lane` xanh lá trước `Stopline`** — **không** để cụt giữa đường và cũng **không** kéo thẳng riêng dây vàng lên tới `Stopline`:
@@ -308,7 +308,7 @@
 
 Đoạn này xử lý từng phần tử thế nào?
 
-![Ảnh camera góc nhìn làn xe đạp tách riêng có 2 vạch dừng và zebra](../../assets/haiwai-v1.2/qa_16_bike_track_camera.jpg) ![Ảnh BEV toàn cảnh khu chờ xe đạp, làn xe đạp tách riêng và dải caro](../../assets/haiwai-v1.2/qa_16_bike_track_bev_checkerboard.jpg)
+![Ảnh camera góc nhìn làn xe đạp tách riêng có 2 vạch dừng và zebra](..\..\assets\diagrams-vi/qa-bike-track-zebra-checkerboard.svg) ![Ảnh BEV toàn cảnh khu chờ xe đạp, làn xe đạp tách riêng và dải caro](..\..\assets\diagrams-vi/qa-bike-track-zebra-checkerboard.svg)
 
 ![Sơ đồ BEV quy chuẩn gán nhãn khu chờ xe đạp, làn xe đạp tách riêng và dải caro](../../assets/diagrams-vi/qa-bike-track-zebra-checkerboard.svg)
 
@@ -357,7 +357,7 @@
 
 **Hỏi:** Hình 2 dấu mũi tên chữ `V` (`>>`) trỏ tới hình xe đạp sơn trên mặt đường tại giao lộ là ký hiệu gì và gán nhãn thế nào?
 
-![Ảnh ký hiệu chevron dẫn hướng xe đạp ở giao lộ](../../assets/haiwai-v1.2/qa_18_sharrow_chevron_bike.jpg)
+![Ảnh ký hiệu chevron dẫn hướng xe đạp ở giao lộ](..\..\assets\diagrams-vi/qa-bike-track-zebra-checkerboard.svg)
 
 **Trả lời:**
 - Đây là **vạch chỉ hướng / dẫn đường cho xe đạp (`chevrons de guidage cyclable` / *sharrow*)** phổ biến ở Paris và châu Âu, báo hướng lưu thông cho xe đạp qua giao lộ.
@@ -373,7 +373,7 @@
 1. Bên làn phi cơ giới có cần vẽ `Roadedge` rìa ngoài cùng, `Roadedge` rìa trong cùng (nối chữ U với `10→13`), `Border` và `Lane` không?
 2. Phần `Roadedge` mặt sau dải bê tông bị khuất thì xử lý thế nào?
 
-![Ảnh làn xe phi cơ giới tách cứng ngoài dải bê tông có dây 10-13](../../assets/haiwai-v1.2/qa_19_separated_bike_occluded_roadedge.jpg)
+![Ảnh làn xe phi cơ giới tách cứng ngoài dải bê tông có dây 10-13](..\..\assets\diagrams-vi/v16-safety-islands-and-france-cases.svg)
 
 **Trả lời:**
 1. **Kiểm tra phạm vi `Goodpolygon` trước (`Mục 3.1.1 (2)`, `3.1.2 (2)`):**
@@ -395,7 +395,7 @@
 1. Hàng ô vuông trắng này là vạch gì, gán thế nào?
 2. Đoạn đường chính có 2 làn cùng chiều nối với nhánh đi ra đó và băng qua đèn đỏ phía trước không có vạch dừng thì có gọi là `Mặt nút giao chữ T` (`T-junction`) không?
 
-![Ảnh cận cảnh hàng ô vuông trắng T'2 sau Zebra](../../assets/haiwai-v1.2/qa_20_t2_squares_closeup.jpg) ![Ảnh toàn cảnh nhánh 1 chiều từ gầm cầu vượt đi ra với 2 biển cấm ngược chiều](../../assets/haiwai-v1.2/qa_20_overpass_branch_tjunction.jpg)
+![Ảnh cận cảnh hàng ô vuông trắng T'2 sau Zebra](..\..\assets\diagrams-vi/qa-zebra-waitzone-stopline-bike.svg) ![Ảnh toàn cảnh nhánh 1 chiều từ gầm cầu vượt đi ra với 2 biển cấm ngược chiều](..\..\assets\diagrams-vi/v16-t-junction-vs-merge-diverge.svg)
 
 **Trả lời:**
 1. **Hàng ô vuông trắng sau `Zebra` (`T'2`):**
@@ -412,7 +412,7 @@
 
 **Hỏi:** Trên BEV theo chiều xe Ego chạy lên (`↑`) có thứ tự: **`1. Zebra` → `2. Dải xe đạp chắn ngang 3 làn ô tô` → `3. Vạch dừng nét đứt`**, đồng thời sọc trắng `Zebra` (`1`) và vệt sơn đứt (`3`) kéo dài sang cả làn xe đạp riêng bên phải cùng (trước dải caro): đoạn này vẽ từng phần tử thế nào?
 
-![Ảnh BEV cụm 1-Zebra, 2-Khu chờ và 3-Vạch dừng kéo sang làn xe đạp](../../assets/haiwai-v1.2/qa_21_zebra_waitzone_stopline_bev.jpg)
+![Ảnh BEV cụm 1-Zebra, 2-Khu chờ và 3-Vạch dừng kéo sang làn xe đạp](..\..\assets\diagrams-vi/qa-zebra-waitzone-stopline-bike.svg)
 
 ![Sơ đồ BEV quy chuẩn gán nhãn cụm Zebra kéo dài, Khu chờ và Stopline](../../assets/diagrams-vi/qa-zebra-waitzone-stopline-bike.svg)
 

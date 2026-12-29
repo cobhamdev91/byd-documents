@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 206" width="660" height="206" font-family="'Noto Sans', 'Segoe UI', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#22C55E"/></marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#0284C7"/></marker>
+    <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#EF4444"/></marker>
+    <marker id="ah-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#F59E0B"/></marker>
+    <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#FFFFFF"/></marker>
+    <marker id="ah-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#E879F9"/></marker>
+    
+  </defs>
+  <rect x="0" y="0" width="660" height="206" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="0" y="0" width="660" height="50" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="40" width="660" height="10" fill="#F8FAFC"/>
+  <line x1="0" y1="50" x2="660" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="22" font-size="14" font-weight="700" fill="#0F172A">Phân loại Mép đường: Phẳng (Flat) vs Thay đổi cao độ (Height-varying)</text>
+  <text x="16" y="40" font-size="11" fill="#475569">Phẳng: ranh giới nhựa–đất/cỏ không nên đè · Cao độ: bó vỉa, lan can, hộ lan, tường bê tông, cọc phân làn, rào nước</text>
+  
+  <rect x="16" y="64" width="306" height="126" rx="8" fill="#1E293B"/>
+  <rect x="26" y="94" width="286" height="30" fill="#15803D" opacity="0.65"/>
+  <line x1="26" y1="124" x2="312" y2="124" stroke="#EF4444" stroke-width="3.2" marker-end="url(#ah-r)"/>
+  <text x="28" y="84" font-size="11" font-weight="700" fill="#86EFAC">0 · Mép đường phẳng (Flat)</text>
+  <text x="36" y="113" font-size="10" fill="#DCFCE7">Bãi cỏ / nền đất ven đường</text>
+  <text x="28" y="160" font-size="10" fill="#CBD5E1">Mặt đường nhựa (nhựa–xi măng đi qua được: KHÔNG gán)</text>
+  <rect x="338" y="64" width="306" height="126" rx="8" fill="#1E293B"/>
+  <rect x="348" y="94" width="286" height="28" fill="#64748B" stroke="#CBD5E1"/>
+  <line x1="348" y1="124" x2="634" y2="124" stroke="#EF4444" stroke-width="3.5" marker-end="url(#ah-r)"/>
+  <text x="350" y="84" font-size="11" font-weight="700" fill="#FCA5A5">1 · Mép đường thay đổi cao độ</text>
+  <text x="356" y="112" font-size="10" fill="#F8FAFC">Bó vỉa · Lan can · Hộ lan · Tường BT · Cọc · Rào nước</text>
+  <text x="350" y="160" font-size="10" fill="#CBD5E1">Vẽ sát chân tiếp giáp mặt đất, bám cao độ H</text>
+
+</svg>

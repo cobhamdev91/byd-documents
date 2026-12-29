@@ -14,7 +14,7 @@ Trong cả **Bảng 6** và **mục 2.1.6.1** của PDF gốc, quy ước màu �
 - **Cạnh MÀU ĐỎ:** **Cạnh lối vào khả dĩ** — cạnh hở, tiếp giáp trực tiếp với **Vùng xe đi được** và không bị vật cản cố định chắn → xe **có thể** đi vào ô đỗ từ cạnh này.
 - **Cạnh MÀU XANH LÁ:** **Cạnh không vào được** — cạnh bị chặn bởi **vật cản cố định** (tường, rào, cột), bị **thanh chặn bánh (màu xanh dương)** khóa đầu ở phía đó, hoặc **giáp lưng/giáp hông với ô đỗ khác**.
 
-![Sơ đồ 4 kịch bản nhầm lẫn cạnh lối vào](../../assets/300-10/t6_slot_ec1_diagram.png)
+![Sơ đồ 4 kịch bản nhầm lẫn cạnh lối vào](../../assets/diagrams-vi/spec-300-10-slot-entrance-confusion.svg)
 
 > **Quy tắc đếm nhanh:** Đếm số **cạnh đỏ** của riêng ô đỗ đang xét:
 > - Cạnh đỏ **`= 1`** → lối vào rõ ràng (**`entrance_confusion = 0`**).
