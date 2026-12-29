@@ -128,11 +128,14 @@
   - **Đường 2 chiều `< 6 m`:** hướng điểm `Border` đi **theo hướng quỹ đạo xe thu thập**.
   - **Vạch liền bị gạch chéo (`×`) do thi công:** bỏ dấu `×`, vẽ đường liền là **`Vạch cũ`**.
   - **Đảo dẫn hướng viền kép & vạch ngang gần nút giao:** vẽ `Border` cho cả hai đường viền (ngắt khi đổi đơn ↔ kép); **không vẽ** vạch vuông góc hướng đường bên trong đảo dẫn hướng gần nút giao.
-  - **Case đặc thù Pháp (`2026-12-22 / 12-24`):**
-    - *Tổ hợp `đứt + liền` không rõ ngữ nghĩa trong nút giao:* Khi không xác định chắc là `Vạch dừng nước ngoài`, `Vạch dẫn hướng nút giao` hay `Vạch dẫn hướng xe phi cơ giới` → gán trung thực theo thực tế (`Nét đứt` / `Nét liền`): **đoạn vạch kép dài (nét đứt `≥ 3 m` chạy song song vạch liền)** bắt buộc **ngắt đồng bộ tại vị trí đơn ↔ kép**; **đoạn ngắn (`< 3 m`)** thì **KHÔNG ngắt đồng bộ**.
-    - *Khung chữ `U` tăng cường thị giác + chỉ hướng làn xe đạp trước mũi đảo (`12-24`):* Chỉ vẽ **`Border` vạch liền bên ngoài**, **không** vẽ `Vùng đảo dẫn hướng` và bỏ qua ký hiệu bên trong.
+  - **Case đặc thù Pháp & Châu Âu S-Curve (`2026-12-22..29`):**
+    - *Pháp — Tổ hợp `đứt + liền` không rõ ngữ nghĩa trong nút giao:* Khi không xác định chắc là `Vạch dừng nước ngoài`, `Vạch dẫn hướng nút giao` hay `Vạch dẫn hướng xe phi cơ giới` → gán trung thực theo thực tế (`Nét đứt` / `Nét liền`): **đoạn vạch kép dài (nét đứt `≥ 3 m` chạy song song vạch liền)** bắt buộc **ngắt đồng bộ tại vị trí đơn ↔ kép**; **đoạn ngắn (`< 3 m`)** thì **KHÔNG ngắt đồng bộ**.
+    - *Pháp — Khung chữ `U` tăng cường thị giác + chỉ hướng làn xe đạp trước mũi đảo (`12-24`):* Chỉ vẽ **`Border` vạch liền bên ngoài**, **không** vẽ `Vùng đảo dẫn hướng` và bỏ qua ký hiệu bên trong.
+    - *Châu Âu S-Curve — Vạch liền làn khẩn cấp phải có khoảng hở định kỳ (`12-28`):* Tại các khe hở đứt quãng trên vạch biên ngoài cùng bên phải (kiểu cao tốc Pháp `N104/A16`), **KHÔNG ngắt đoạn**, nối liền thành **1 dây `Nét liền` (`实线`) liên tục** *(kèm vẽ `Làn khẩn cấp` giữa vạch này và `Roadedge` phải)*.
+    - *Châu Âu S-Curve — Cụm 3 vạch nét đứt ngang sau `Stopline` (`12-28`):* Dải giữa vạch 1–2 gán `Zebra` (**không** vẽ `Border` cho vạch 1–2); riêng **vạch nét đứt ngang thứ 3** (biên ngoài làn xe đạp băng ngang) gán **`1` dây `Border` loại `Vạch dẫn hướng xe phi cơ giới - nét đứt`** nối giữa 2 `Roadedge`.
 
   ![Sơ đồ V1.6: Tiểu đảo an toàn, Làn hỗn hợp và Case đặc thù Pháp](../assets/diagrams-vi/v16-safety-islands-and-france-cases.svg)
+  ![Sơ đồ Case V1.6 bổ sung: Border 2 chiều (2.2.1), Pháp/Brazil và Châu Âu S-Curve](../assets/diagrams-vi/v16-europe-s-curve-and-brazil-cases.svg)
 
 ---
 

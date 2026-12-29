@@ -165,7 +165,8 @@
   - **Trùng ký hiệu loại làn trên cùng 1 làn:** Xe buýt + Phi cơ giới → **`Làn dành riêng cho xe buýt`** *(đã chính thức luật hóa ở `Spec V1.6 Mục 3.1.4 (17)`)*; Làn thường + Làn chuyên dụng → ưu tiên **`Làn thường`**.
   - **Đỗ xe hai bên khiến phần chạy ở giữa `< 2.5 m` (vd `~2.2 m`):** Nếu thực tế vẫn lưu thông được → vẽ `Border` biên chỗ đỗ hai bên và vẽ `Lane` theo chiều lưu thông thực tế (`Một chiều`/`Hai chiều`).
   - **Làn xe phi cơ giới 2 chiều có vạch đứt ở giữa (`双向的非机动车道`):** Có vạch đứt giữa + 2 mũi tên ngược chiều hai bên → vẽ **1 dây `Làn xe phi cơ giới` (`Hai chiều`) ở chính giữa**, vạch đứt ở giữa vẫn vẽ `Border` bình thường.
-  - **Khu vực dừng khẩn cấp (`紧急停靠带`):** **Không** vẽ `Lane` bên trong (vẫn vẽ `Border` và `Roadedge` bình thường).
+  - **Khu vực dừng khẩn cấp (`紧急停靠带`):** **Không** vẽ `Lane` bên trong (vẫn vẽ `Border` và `Roadedge` bình thường). *Phân biệt với **Làn dừng khẩn cấp dọc cao tốc kiểu Pháp (`欧洲S弯`, `12-28`)** có vạch liền phải đứt quãng định kỳ:* nối liền vạch biên thành `1` dây `Nét liền` và **CÓ vẽ `Lane` loại `Làn khẩn cấp`** ở giữa vạch liền đó và `Roadedge` phải.
+  - **Nút giao đặc biệt kiểu Châu Âu (`欧洲S弯 — 特殊的交叉口`, `12-28`):** **KHÔNG vẽ Mặt nút giao**; các làn đi thẳng đường chính chạy liên tục, còn đầu **làn chờ rẽ trái riêng** (dừng ở `Stopline` ngang) và đầu **nhánh phụ đi vào** (dừng ở vạch nét đứt trên tiểu đảo tam giác) **để ngắt rời, KHÔNG nối chuyển làn**.
 - **Thiếu đám mây điểm (`Mục 4`):** Kéo `Lane` bằng cạnh ngắn của vạch làn bên cạnh, không cần ngắt đồng bộ.
 
 ---

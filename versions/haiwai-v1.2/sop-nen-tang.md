@@ -1,6 +1,6 @@
 # Quy trình Tác nghiệp Gán nhãn Thị trường Nước ngoài — Overseas Annotation SOP
 
-> **Tài liệu gốc:** [Overseas Annotation SOP (Feishu Wiki)](https://kcnx67wcj2zy.feishu.cn/wiki/SmyVw5gL0iltwZk9mnRc8ub7nCh) — Tác giả: `chenlijun` (cập nhật ngày `2026-12-23`, đồng bộ đỉnh `0` mục `3.8.3`/`3.8.4` theo `V1.4`).
+> **Tài liệu gốc:** [Overseas Annotation SOP (Feishu Wiki)](https://kcnx67wcj2zy.feishu.cn/wiki/SmyVw5gL0iltwZk9mnRc8ub7nCh) — Tác giả: `chenlijun` (cập nhật ngày `2026-12-28`, đồng bộ đỉnh `0` mục `3.8.3`/`3.8.4` theo `V1.4` & bổ sung `2.3.2` tự động làm dày điểm `自动加密`).
 > **Thư mục hình minh họa:** [`assets/sop/`](../../assets/sop/) (25 ảnh sạch, đã tách riêng 5 hình BEV từ bảng gốc Feishu; ảnh bảng/sơ đồ gốc lưu đối chiếu tại [`sources/feishu-raw/`](../../sources/feishu-raw/)).
 > **Tài liệu đi kèm:** [`full-spec.md`](full-spec.md) | [`qa.md`](qa.md) | [Phím tắt & Thao tác Web](../../guides/00-phim-tat-va-thao-tac-web.md) | [Cổng tra cứu nhanh](../../guides/README.md).
 
@@ -71,11 +71,11 @@ Công cụ `Warning` đóng vai trò như một **danh sách kiểm tra chất l
 2. Kiểm tra và sửa lần lượt từng mục. Nếu đúng là lỗi thật và đã sửa xong, bấm **`Confirm`**; nếu kiểm tra thấy là cảnh báo giả (false alarm), bấm **`Ignore`**.
 3. Bấm **`Refresh`** để kiểm tra còn cảnh báo nào chưa xác nhận không. **Chỉ được nộp (submit) dữ liệu sau khi toàn bộ các mục cảnh báo đã được xác nhận.**
 
-#### 2.3.2 Công cụ Cài đặt (`Settings Tool`)
+#### 2.3.2 Công cụ Cài đặt (`Settings Tool` — cập nhật `2026-12-28`)
 
-1. Bao gồm thiết lập gán nhãn (`annotation settings`), góc nhìn 2D (`2D perspective`) và góc nhìn 3D (`3D perspective`).
-2. Thông thường giữ nguyên thiết lập mặc định. Khi gán nhãn, chủ yếu hiển thị theo **màu sắc (`color`)**, kết hợp **cường độ phản xạ (`intensity`)** để hỗ trợ.
-3. Có thể dùng tính năng **ẩn chữ (`hide text`)** để ẩn nhãn chữ thuộc tính của đối tượng trên khung nhìn 2D hoặc 3D.
+1. Giữ nguyên thiết lập mặc định; khi gán nhãn, chọn kiểu hiển thị theo **màu sắc (`Color`)** *(có thể kết hợp cường độ phản xạ `Intensity` để hỗ trợ)*.
+2. **Bật tính năng tự động làm dày điểm (`开启自动加密功能`)** khi tác nghiệp.
+3. **Cấu hình hiển thị nhãn (`标签展示配置`):** Mode 1 = `id + nhãn` (`id+标签`) · Mode 2 = `id + nhãn + nội dung thuộc tính` (`id+标签+属性内容`); có thể dùng **`Hide Text`** để ẩn chữ khi cần thoáng màn hình.
 
 ![Công cụ Settings Tool](../../assets/diagrams-vi/sop-settings-tool.svg)
 

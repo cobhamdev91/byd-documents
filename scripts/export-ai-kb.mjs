@@ -2,7 +2,7 @@
 /**
  * Export AI-ready Knowledge Base packages (Combo 2 files + All-in-one Multimodal PDF)
  * from normalized RAG contexts (contexts/general/2026-12-08/*.md),
- * 23 Vietnamese vector SVG diagrams (assets/diagrams-vi/*.svg), and
+ * 28 curated Vietnamese vector SVG Atlas diagrams (assets/diagrams-vi/*.svg), and
  * 12 real-world Q&A BEV/2D photos (assets/haiwai-v1.2/qa_*).
  *
  * Zero external npm dependencies + Headless Google Chrome.
@@ -10,7 +10,7 @@
  * Outputs in dist/:
  *   1. dist/BYD-Knowledge-Base-V1.6.md          (ChatGPT / Gemini / NotebookLM clean text + rules)
  *   2. dist/BYD-Knowledge-Base-V1.6.jsonl       (Chunked VectorDB JSONL with metadata)
- *   3. dist/BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf (Visual Atlas: 27 SVGs + 12 Q&A BEV/2D photos)
+ *   3. dist/BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf (Visual Atlas: 28 SVGs + 12 Q&A BEV/2D photos)
  *   4. dist/BYD-Full-AI-Pack-V1.6.pdf           (All-in-one Multimodal PDF for Gemini / NotebookLM)
  */
 
@@ -26,8 +26,8 @@ const DIAGRAM_DIR = path.join(ROOT, 'assets', 'diagrams-vi');
 const HAIWAI_IMG_DIR = path.join(ROOT, 'assets', 'haiwai-v1.2');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const BUILD_DATE = '2026-12-26';
-const SPEC_VERSION = 'V1.6 (2026-12-23 · Case 12-24)';
+const BUILD_DATE = '2026-12-29';
+const SPEC_VERSION = 'V1.6 (2026-12-29 · SOP 12-28)';
 
 // ==================== CURATED VISUAL ATLAS CATALOG ====================
 
@@ -69,7 +69,7 @@ const SVG_SECTIONS = [
   },
   {
     id: 'sec-d',
-    title: 'Phần D · Roadedge, Stopline & Quy chuẩn mới V1.4–V1.6 (8 sơ đồ)',
+    title: 'Phần D · Roadedge, Stopline & Quy chuẩn mới V1.4–V1.6 (9 sơ đồ)',
     items: [
       { file: 'roadedge-snap-vs-40cm-gap.svg', title: 'Roadedge: Snap nối liền khi cùng chiều vs Ngắt đôi khe hở ≤ 40 cm khi ngược chiều', ref: 'V1.4 Mục 3.1.6 (10, 11) · Q&A #6, #14' },
       { file: 'stopline-horizontal-slant-step.svg', title: 'Vạch dừng (Stopline) dạng ngang, nghiêng chéo & bậc thang nhiều làn', ref: 'V1.4 Mục 3.1.7 (1–3)' },
@@ -79,6 +79,7 @@ const SVG_SECTIONS = [
       { file: 'v15-special-cases-markers-junctions.svg', title: 'Case bổ sung V1.5: Khu cấm dừng tròn, Đảo viền kép, Ngã ba 1 chiều & Vòng xuyến siêu lớn', ref: 'Case bổ sung V1.5 (2026-12-17)' },
       { file: 'v16-t-junction-vs-merge-diverge.svg', title: 'Quy chuẩn V1.6: 10 kịch bản nhập/tách thường (KHÔNG vẽ) vs 4 kịch bản Mặt nút giao chữ T', ref: 'V1.6 Mục 3.13 (2026-12-22)' },
       { file: 'v16-safety-islands-and-france-cases.svg', title: 'Quy chuẩn V1.6: Hai tiểu đảo an toàn (3.1.6), Làn hỗn hợp (3.1.4) & Case đặc thù Pháp', ref: 'V1.6 Mục 3.1.4 (17), 3.1.6 (3) & Pháp (2026-12-22)' },
+      { file: 'v16-europe-s-curve-and-brazil-cases.svg', title: 'Case V1.6 bổ sung: Border 2 chiều (2.2.1), Pháp/Brazil & 3 kịch bản Châu Âu S-Curve', ref: 'V1.6 Mục 2.2.1 & Case Pháp/Brazil/欧洲S弯 (2026-12-29)' },
     ],
   },
   {
@@ -314,9 +315,9 @@ function buildMarkdownKb(docs) {
   const aiHeader = `# Bộ Tri Thức Chuẩn Hóa Gán Nhãn Đường BEV / 4D BYD (Phiên bản ${SPEC_VERSION})
 
 > **Hướng dẫn sử dụng cho Trợ lý AI (ChatGPT / Gemini / NotebookLM):**
-> 1. **Quy chuẩn ưu tiên hiện hành:** Luôn lấy **Quy chuẩn Thị trường Nước ngoài \`V1.6\` (\`2026-12-22/23\` + Case đặc thù Pháp & Brazil \`12-22/24\`, Delta luỹ tiến trên \`V1.5\` và bản nền \`V1.4\`) + SOP Nền tảng Web (\`2026-12-23\`) + 21 tình huống Q&A thực hành** làm chuẩn trả lời chính.
+> 1. **Quy chuẩn ưu tiên hiện hành:** Luôn lấy **Quy chuẩn Thị trường Nước ngoài \`V1.6\` (\`2026-12-29\` + Case đặc thù Pháp / Brazil / Châu Âu S-Curve \`12-29\`, Delta luỹ tiến trên \`V1.5\` và bản nền \`V1.4\`) + SOP Nền tảng Web (\`2026-12-28\`) + 21 tình huống Q&A thực hành** làm chuẩn trả lời chính.
 > 2. **Phạm vi dùng \`300-10 v3.2.1\`:** Chỉ dùng để đối chiếu **mã số thuộc tính (\`0..99\`, remap \`101–106\`)**, **KPI nghiệm thu (Phụ lục \`4.1\`)**, và **Chỗ đỗ xe / Thanh chặn bánh (\`Slot / StopBlock\`)** mà bản \`V1.6\` không có. Mọi quy tắc đường (như ngưỡng chiều dài \`≥ 150 m\`, đường cấp thấp \`> 6 m\`, 2 vạch ngựa vằn không topo...) đều ưu tiên \`V1.6\`.
-> 3. **Khi trả lời người gán nhãn:** Trích dẫn rõ số **Mục** (ví dụ \`Mục 2.2.1\`, \`3.1.4 (10, 11, 17)\`, \`3.1.6 (3)\`, \`3.7\`, \`3.1.5 (6)\`, \`3.1.8 (7)\`, \`3.13\`), **Q&A #...**, nêu rõ phím tắt thao tác (\`F3\`, \`R\`, \`Y\`, \`U\`, \`K\`, \`J\`, \`H\`, \`Shift+R\`), và đối chiếu sang file hình đi kèm **\`BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf\`** (27 sơ đồ vector SVG + 12 ảnh BEV/2D Q&A thực tế).
+> 3. **Khi trả lời người gán nhãn:** Trích dẫn rõ số **Mục** (ví dụ \`Mục 2.2.1\`, \`3.1.4 (10, 11, 17)\`, \`3.1.6 (3)\`, \`3.7\`, \`3.1.5 (6)\`, \`3.1.8 (7)\`, \`3.13\`), **Q&A #...**, nêu rõ phím tắt thao tác (\`F3\`, \`R\`, \`Y\`, \`U\`, \`K\`, \`J\`, \`H\`, \`Shift+R\`), và đối chiếu sang file hình đi kèm **\`BYD-Atlas-So-do-va-Anh-BEV-V1.6.pdf\`** (28 sơ đồ vector SVG + 12 ảnh BEV/2D Q&A thực tế).
 
 ## Mục lục 10 chuyên đề trong tài liệu
 
@@ -354,7 +355,7 @@ function buildJsonlChunks(docs) {
           doc_title: doc.title,
           section: sectionTitle,
           version: 'V1.6',
-          updated: '2026-12-26',
+          updated: '2026-12-29',
           text: `[${doc.title} > ${sectionTitle}]\n${secText}`,
         })
       );
@@ -364,8 +365,13 @@ function buildJsonlChunks(docs) {
 }
 
 function buildAtlasHtmlFragments() {
-  // Verify all SVGs in assets/diagrams-vi/ are covered
-  const diskSvgs = fs.readdirSync(DIAGRAM_DIR).filter((f) => f.endsWith('.svg')).sort();
+  // Verify all full-size Atlas SVGs in assets/diagrams-vi/ are covered
+  // (exclude compact inline guide/spec replacement cards: rm-*, spec-*, sop-* except sop-workflow-11-steps.svg)
+  const INLINE_DOC_SVG_RE = /^(rm-|spec-|sop-(?!workflow-11-steps\.svg$))/;
+  const diskSvgs = fs
+    .readdirSync(DIAGRAM_DIR)
+    .filter((f) => f.endsWith('.svg') && !INLINE_DOC_SVG_RE.test(f))
+    .sort();
   const listedSvgs = new Set(SVG_SECTIONS.flatMap((s) => s.items.map((i) => i.file)));
   const unlisted = diskSvgs.filter((f) => !listedSvgs.has(f));
   if (unlisted.length > 0) {

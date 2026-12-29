@@ -1,12 +1,12 @@
 # Quy trình tác nghiệp nền tảng Web và phím tắt gán nhãn BYD (Overseas SOP)
 
-Nguồn gốc: `versions/haiwai-v1.2/sop-nen-tang.md` và `guides/00-phim-tat-va-thao-tac-web.md` (cập nhật SOP Feishu `2026-12-23` — đã đồng bộ đỉnh `0` mục `3.8.3` & `3.8.4` theo hướng lưu thông thực tế của đường).
+Nguồn gốc: `versions/haiwai-v1.2/sop-nen-tang.md` và `guides/00-phim-tat-va-thao-tac-web.md` (cập nhật SOP Feishu `2026-12-28` — đã đồng bộ đỉnh `0` mục `3.8.3`/`3.8.4` theo hướng lưu thông thực tế của đường & bổ sung bật `自动加密` tại `2.3.2`).
 
 ## Cài đặt nền tảng web bắt buộc trước khi gán nhãn
 
 - **Phím `F3` (hoặc `Fn + F3`) — Bắt dính điểm (`Point Snapping`):** Bắt buộc để **MẶC ĐỊNH TẮT** khi vẽ để tránh vô tình hút nhầm đầu mút giữa `Border` và `Lane`; chỉ bật tạm khi cần snap đầu–cuối 2 đường tại điểm đổi thuộc tính hoặc nối topo, xong tắt ngay.
 - **Phím `R` — Khóa kéo toàn bộ đối tượng (`Disable overall dragging`):** Bắt buộc để **MẶC ĐỊNH BẬT** khi vẽ, tự kiểm tra và QC; khi bật chỉ chỉnh được từng điểm kiểm soát, ngăn làm xê dịch toàn bộ đường.
-- **Settings Tool (bảng bên phải — ảnh: `assets/sop/sop_06_img_VOqPdgbLMo.png`):** Giữ thiết lập mặc định (`annotation settings`, `2D/3D perspective`); khi gán nhãn hiển thị chính theo **Màu sắc (`Color`)** kết hợp **Cường độ phản xạ (`Intensity`)** để nhìn rõ vạch sơn; dùng **`Hide Text`** để ẩn nhãn chữ thuộc tính trên khung nhìn 2D/3D khi cần thoáng màn hình.
+- **Settings Tool (`2.3.2`, cập nhật `2026-12-28` — ảnh: `assets/sop/sop_06_img_VOqPdgbLMo.png`):** Giữ thiết lập mặc định, chọn hiển thị theo **Màu sắc (`Color`)** *(kết hợp `Intensity`)*; **bật tính năng tự động làm dày điểm (`开启自动加密功能`)**; cấu hình hiển thị nhãn Mode 1 (`id+nhãn`) / Mode 2 (`id+nhãn+thuộc tính`), dùng **`Hide Text`** khi cần ẩn chữ cho thoáng màn hình.
 - **Giao diện 6 khu vực trên nền tảng web (ảnh: `assets/sop/sop_02_img_LI1ed7WUMo.png`):** Khu ảnh đa góc nhìn 7 camera (`Multi-view image area`, trong đó `front-wide` và `front-narrow` dùng nhiều nhất), Bảng phần tử (`Element panel`), Khung nhìn chính BEV (`BEV main view`), Thanh công cụ gán nhãn phía trên (`Annotation toolbar` — ảnh: `assets/sop/sop_03_img_doxcngNl4z.png`), Bảng thiết lập bên phải (`Settings Tool`, `Warning Tool` — ảnh: `assets/sop/sop_05_img_OjZodMQgjo.png`), và Thanh điều hướng khung hình (`Frame navigation bar`).
 
 ## Phím tắt vẽ, chỉnh sửa hình học, cao độ và điều hướng trên web

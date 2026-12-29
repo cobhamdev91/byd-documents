@@ -80,7 +80,7 @@
 
 | Công cụ | Cài đặt & Cách dùng khuyến nghị | Giao diện |
 | :--- | :--- | :---: |
-| **Settings Tool** | Giữ mặc định; khi gán nhãn chủ yếu hiển thị theo **Màu sắc (`Color`)** kết hợp **Cường độ phản xạ (`Intensity`)** để nhìn rõ vạch sơn. Có thể bật **`Hide Text`** để ẩn nhãn chữ thuộc tính trên 2D/3D cho thoáng mắt. | ![Settings Tool](../assets/diagrams-vi/sop-settings-tool.svg) |
+| **Settings Tool** | Giữ mặc định; khi gán nhãn hiển thị theo **Màu sắc (`Color`)** *(kết hợp `Intensity`)*. **`(SOP 12-28)`** **Bật tự động làm dày điểm (`开启自动加密功能`)**; cấu hình nhãn: Mode 1 (`id+nhãn`) / Mode 2 (`id+nhãn+thuộc tính`), bật `Hide Text` khi cần thoáng mắt. | ![Settings Tool](../assets/diagrams-vi/sop-settings-tool.svg) |
 | **Warning Tool** | Danh sách kiểm tra QC bắt buộc trước khi nộp:<br>1. Mở `Warning` xem từng cảnh báo.<br>2. Lỗi thật → sửa xong bấm **`Confirm`**; cảnh báo giả → bấm **`Ignore`**.<br>3. Bấm **`Refresh`** — **chỉ nộp khi toàn bộ cảnh báo đã xác nhận hết**. | ![Warning Tool](../assets/diagrams-vi/sop-warning-tool.svg) |
 
 ---

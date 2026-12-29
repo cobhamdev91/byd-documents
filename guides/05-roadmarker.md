@@ -114,6 +114,9 @@
   - **Vạch liền nối vùng sơn trắng đặc tại tách/nhập làn & Đảo dẫn hướng viền kép:** Kéo dài `Border` nét liền + gán vùng sơn trắng đặc (`白色区域`) là `Vùng đảo dẫn hướng`; với viền kép, đa giác bọc **mép trong** và vẽ `Border` cho cả 2 mép.
   - **Ký hiệu người đi bộ / xe đạp có khung tam giác bao ngoài:** Với **2 hình người trong khung tam giác**, gộp vẽ **1 khung chữ nhật** cho cả 2 hình người; với **xe đạp**, vẽ khung sát hình xe đạp — đều **bỏ khung tam giác ngoài**.
   - **Nút giao chữ nhất (`一字`) cấm rẽ** *(kể cả lối chỉ dẫn vào tòa nhà)* → **không vẽ Mặt nút giao**, nối thẳng `Lane`.
+  - **Châu Âu S-Curve (`欧洲S弯`, mới `2026-12-28/29`):**
+    - *Nút giao đặc biệt (`特殊的交叉口` — kiểu Đức có làn chờ rẽ trái riêng & tiểu đảo tam giác bên nhánh phụ):* **KHÔNG vẽ Mặt nút giao**; làn đi thẳng giữ liên tục, đầu làn chờ rẽ trái & nhánh phụ đi vào **ngắt rời**, không nối chuyển làn.
+    - *Cụm 3 vạch nét đứt ngang sau `Stopline` (`路口斑马线与非机动车引导线`):* Dải giữa **vạch đứt ngang 1 & 2** gán đa giác **`Vạch qua đường` (`斑马线`)** *(không vẽ `Border` cho vạch 1 & 2)*; **vạch đứt ngang thứ 3** gán `Border` **`Vạch dẫn hướng xe phi cơ giới - nét đứt`**.
   - **Ngã ba 3 nhánh đều một chiều (`三叉路口`)** không khớp cấu trúc chữ T → gán **`Mặt nút giao thường`**; **nút giao đặc biệt nước ngoài** (giao cắt luồng + vạch dừng dạng đặc biệt) → **`Mặt nút giao đặc biệt nước ngoài`**; **nút giao siêu lớn** → vẽ **1 Mặt nút giao bao trọn**.
 
 ![Sơ đồ bổ sung Case V1.5: Khu cấm dừng tròn, Đảo viền kép, Ngã ba 1 chiều & Vòng xuyến siêu lớn](../assets/diagrams-vi/v15-special-cases-markers-junctions.svg)

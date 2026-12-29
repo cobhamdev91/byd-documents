@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'Noto Sans', 'Liberation Sans', sans-serif">
+  <defs>
+    <marker id="arr-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-re" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="1000" height="560" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="0" y="0" width="1000" height="58" rx="12" fill="#F8FAFC"/>
+  <rect x="0" y="46" width="1000" height="12" fill="#F8FAFC"/>
+  <line x1="0" y1="58" x2="1000" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="27" font-size="16" font-weight="700" fill="#0F172A">Case V1.6 bổ sung (12-23..12-29) · Border 2 chiều (2.2.1), Pháp/Brazil &amp; Châu Âu S-Curve</text>
+  <text x="24" y="46" font-size="11.6" fill="#475569">Feishu Spec V1.6 (2.2.1) &amp; 海外案例补充 — 不同国家的特色场景 (法国 dòng 4 · 巴西 · 欧洲S弯 3 kịch bản mới)</text>
+
+  <!-- ==================== ROW 1 (TOP): 2.2.1 + FRANCE ROW 4 + BRAZIL ==================== -->
+  <!-- Card 1: Spec 2.2.1 Two-way Border point order + Brazil solid<->dashed -->
+  <rect x="20" y="72" width="474" height="186" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="34" y="93" font-size="12.5" font-weight="700" fill="#0F172A">1. Border 2 chiều (Spec 2.2.1) &amp; Làn xe máy Brazil (Case 12-24)</text>
+
+  <!-- Sub 1A: 2.2.1 -->
+  <rect x="34" y="104" width="218" height="140" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="121" font-size="10.2" font-weight="700" fill="#1D4ED8">a) Border Hai chiều (2.2.1 V1.6)</text>
+  <rect x="52" y="130" width="182" height="58" rx="4" fill="#E2E8F0"/>
+  <!-- Opposite lane arrows -->
+  <line x1="78" y1="144" x2="78" y2="178" stroke="#64748B" stroke-width="1.8"/>
+  <polygon points="74,174 78,183 82,174" fill="#64748B"/>
+  <line x1="208" y1="178" x2="208" y2="144" stroke="#16A34A" stroke-width="2.2" marker-end="url(#arr-gr)"/>
+  <text x="208" y="186" text-anchor="middle" font-size="8" font-weight="700" fill="#15803D">Quỹ đạo ↑</text>
+  <!-- Center two-way border pointing UP matching ego trajectory -->
+  <line x1="143" y1="184" x2="143" y2="136" stroke="#2563EB" stroke-width="2.8" marker-end="url(#arr-bl)"/>
+  <text x="143" y="207" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Thứ tự điểm khớp quỹ đạo ↑</text>
+  <text x="143" y="221" text-anchor="middle" font-size="8.8" fill="#475569">Mọi Border hướng Hai chiều (双向)</text>
+  <text x="143" y="234" text-anchor="middle" font-size="8.5" fill="#64748B">đều vẽ theo chiều quỹ đạo xe Ego</text>
+
+  <!-- Sub 1B: Brazil moto lane solid <-> dashed -->
+  <rect x="262" y="104" width="218" height="140" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="272" y="121" font-size="10.2" font-weight="700" fill="#0F766E">b) Brazil: Xanh–Trắng liền ↔ đứt</text>
+  <rect x="280" y="130" width="182" height="58" rx="4" fill="#334155"/>
+  <!-- Solid half -->
+  <line x1="292" y1="154" x2="368" y2="154" stroke="#38BDF8" stroke-width="2.5"/>
+  <line x1="292" y1="162" x2="368" y2="162" stroke="#FFFFFF" stroke-width="2.5"/>
+  <!-- Dashed half snapped cleanly -->
+  <line x1="368" y1="154" x2="450" y2="154" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="368" y1="162" x2="450" y2="162" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <circle cx="368" cy="154" r="3.6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="368" cy="162" r="3.6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="371" y="207" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">Snap nối liền, KHÔNG để hở!</text>
+  <text x="371" y="221" text-anchor="middle" font-size="8.8" fill="#475569">Chuyển nét liền ↔ nét đứt trên</text>
+  <text x="371" y="234" text-anchor="middle" font-size="8.5" fill="#64748B">biên làn xe máy Brazil (giống 3.1.5)</text>
+
+  <!-- Card 2: France Row 4 (U-shape bike guidance NOT channelization) + Europe S-Curve Row 1 (BAU gaps) -->
+  <rect x="506" y="72" width="474" height="186" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="520" y="93" font-size="12.5" font-weight="700" fill="#0F172A">2. Pháp: Khung xe đạp chữ U (12-24) &amp; Châu Âu: Vạch khẩn cấp hở</text>
+
+  <!-- Sub 2A: France Row 4 -->
+  <rect x="520" y="104" width="218" height="140" rx="6" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="530" y="121" font-size="10.2" font-weight="700" fill="#B91C1C">a) Pháp: Khung U chỉ hướng xe đạp</text>
+  <rect x="538" y="130" width="182" height="58" rx="4" fill="#334155"/>
+  <!-- Curb island right -->
+  <rect x="676" y="140" width="34" height="38" rx="8" fill="#64748B" stroke="#EF4444" stroke-width="2"/>
+  <!-- White U-border enclosing 3 chevrons >>> -->
+  <path d="M 674,142 L 574,142 Q 554,159 574,176 L 674,176" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  <text x="618" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="#CBD5E1">&gt; &gt; &gt;</text>
+  <text x="629" y="207" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">✕ KHÔNG thuộc Đảo dẫn hướng!</text>
+  <text x="629" y="221" text-anchor="middle" font-size="8.8" fill="#475569">Chỉ gán Border nét liền bên ngoài,</text>
+  <text x="629" y="234" text-anchor="middle" font-size="8.5" fill="#64748B">bỏ qua toàn bộ ký hiệu bên trong</text>
+
+  <!-- Sub 2B: Europe S-Curve Row 1 (French BAU solid line with periodic gaps) -->
+  <rect x="748" y="104" width="218" height="140" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="758" y="121" font-size="10.2" font-weight="700" fill="#B45309">b) Châu Âu: Làn khẩn cấp vạch hở</text>
+  <rect x="766" y="130" width="182" height="58" rx="4" fill="#334155"/>
+  <!-- Actual paint segments with periodic gaps -->
+  <line x1="774" y1="158" x2="812" y2="158" stroke="#94A3B8" stroke-width="4.5"/>
+  <line x1="824" y1="158" x2="872" y2="158" stroke="#94A3B8" stroke-width="4.5"/>
+  <line x1="884" y1="158" x2="938" y2="158" stroke="#94A3B8" stroke-width="4.5"/>
+  <!-- Continuous solid Border bridging gaps -->
+  <line x1="774" y1="158" x2="940" y2="158" stroke="#38BDF8" stroke-width="2"/>
+  <!-- Right Roadedge + Emergency lane in between -->
+  <line x1="774" y1="182" x2="940" y2="182" stroke="#EF4444" stroke-width="2.2"/>
+  <line x1="780" y1="170" x2="930" y2="170" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#arr-am)"/>
+  <text x="857" y="207" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">KHÔNG ngắt ở khe hở định kỳ!</text>
+  <text x="857" y="221" text-anchor="middle" font-size="8.8" fill="#475569">Nối liền thành 1 dây Nét liền (实线)</text>
+  <text x="857" y="234" text-anchor="middle" font-size="8.5" fill="#64748B">+ vẽ Làn khẩn cấp giữa vạch &amp; Roadedge</text>
+
+  <!-- ==================== ROW 2 (BOTTOM): EUROPE S-CURVE ROW 2 & ROW 3 ==================== -->
+  <!-- Card 3: Europe S-Curve Row 2 (Special German T-junction: NO Intersection Polygon, disconnected Lanes) -->
+  <rect x="20" y="274" width="474" height="270" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="34" y="295" font-size="12.5" font-weight="700" fill="#0F172A">3. Châu Âu S-Curve · Nút giao đặc biệt (特殊的交叉口 — 12-28)</text>
+  <rect x="34" y="306" width="446" height="224" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+
+  <!-- Left schematic of Card 3 -->
+  <rect x="46" y="318" width="206" height="200" rx="6" fill="#1E293B"/>
+  <!-- Main road vertical + left side road -->
+  <rect x="116" y="324" width="118" height="188" fill="#334155"/>
+  <polygon points="50,356 122,356 122,442 50,442" fill="#334155"/>
+  <!-- Small triangular raised island in side road mouth -->
+  <polygon points="88,376 112,386 112,414 88,402" fill="#475569" stroke="#EF4444" stroke-width="1.8"/>
+  <!-- Hatched gore above left-turn bay -->
+  <polygon points="154,328 184,328 184,394 154,394" fill="#475569" stroke="#F8FAFC" stroke-width="1.4"/>
+  <!-- Stopline at front of left-turn bay -->
+  <line x1="154" y1="398" x2="186" y2="398" stroke="#E879F9" stroke-width="2.8"/>
+  <!-- White dashed yield border at side road entry -->
+  <line x1="114" y1="358" x2="114" y2="384" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Lanes: Through lanes continuous, left-turn bay & upper side branch DISCONNECTED! -->
+  <!-- Right Ego through lane UP continuous -->
+  <line x1="208" y1="506" x2="208" y2="334" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arr-gr)"/>
+  <!-- Left oncoming lane DOWN continuous + Y merge from lower side exit -->
+  <line x1="136" y1="332" x2="136" y2="504" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arr-gr)"/>
+  <path d="M 56,426 Q 112,428 136,464" fill="none" stroke="#22C55E" stroke-width="2.2" marker-end="url(#arr-gr)"/>
+  <!-- Dedicated left-turn bay STOPS & DISCONNECTED (red circle!) -->
+  <line x1="170" y1="506" x2="170" y2="404" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arr-gr)"/>
+  <circle cx="170" cy="400" r="4.5" fill="none" stroke="#EF4444" stroke-width="2"/>
+  <!-- Upper side entry STOPS & DISCONNECTED (red circle!) -->
+  <line x1="56" y1="370" x2="108" y2="370" stroke="#22C55E" stroke-width="2.4" marker-end="url(#arr-gr)"/>
+  <circle cx="111" cy="370" r="4.5" fill="none" stroke="#EF4444" stroke-width="2"/>
+
+  <!-- Text explanation of Card 3 -->
+  <rect x="262" y="320" width="206" height="24" rx="4" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="365" y="336" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">✕ KHÔNG vẽ Mặt nút giao!</text>
+  <text x="262" y="364" font-size="10" font-weight="700" fill="#0F172A">• Làn đi thẳng trên đường chính:</text>
+  <text x="270" y="379" font-size="9.2" fill="#334155">Giữ Lane chạy thẳng liên tục không ngắt</text>
+  <text x="270" y="392" font-size="9.2" fill="#334155">(nhánh thoát dưới-trái nhập chữ Y bình thường).</text>
+  <text x="262" y="414" font-size="10" font-weight="700" fill="#B91C1C">• 2 vị trí vòng tròn đỏ (ngắt rời):</text>
+  <text x="270" y="429" font-size="9.2" fill="#334155">1. Làn rẽ trái riêng: dừng ở Stopline ngang,</text>
+  <text x="278" y="442" font-size="9.2" fill="#B91C1C" font-weight="600">để rời, KHÔNG nối sang nhánh trái.</text>
+  <text x="270" y="458" font-size="9.2" fill="#334155">2. Nhánh phụ đi vào (trên tiểu đảo): dừng ở</text>
+  <text x="278" y="471" font-size="9.2" fill="#B91C1C" font-weight="600">vạch nét đứt, KHÔNG nối chuyển làn.</text>
+  <text x="262" y="494" font-size="8.8" fill="#64748B">Border đảo xương cá &amp; Roadedge tiểu đảo</text>
+  <text x="262" y="507" font-size="8.8" fill="#64748B">tam giác vẫn vẽ đầy đủ theo thực tế.</text>
+
+  <!-- Card 4: Europe S-Curve Row 3 (3 Parallel Transverse Dashed Lines: Zebra + Bike Guide Border) -->
+  <rect x="506" y="274" width="474" height="270" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="520" y="295" font-size="12.5" font-weight="700" fill="#0F172A">4. Châu Âu S-Curve · Ngựa vằn &amp; Dẫn hướng xe đạp ngang (12-28)</text>
+  <rect x="520" y="306" width="446" height="224" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+
+  <!-- Left schematic of Card 4 -->
+  <rect x="532" y="318" width="206" height="200" rx="6" fill="#1E293B"/>
+  <rect x="556" y="324" width="158" height="188" fill="#334155"/>
+  <!-- Left & Right Roadedges -->
+  <line x1="556" y1="324" x2="556" y2="512" stroke="#EF4444" stroke-width="2.4"/>
+  <line x1="714" y1="324" x2="714" y2="512" stroke="#EF4444" stroke-width="2.4"/>
+  <!-- Longitudinal lane Borders stopping at Line 3 & before Stopline -->
+  <line x1="635" y1="512" x2="635" y2="462" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="8 6"/>
+  <line x1="635" y1="378" x2="635" y2="324" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="8 6"/>
+  <!-- Foreground thick Stopline -->
+  <line x1="558" y1="458" x2="712" y2="458" stroke="#E879F9" stroke-width="3.6"/>
+  <!-- Band between dashed lines 1 & 2 = ZEBRA CROSSING polygon -->
+  <rect x="558" y="410" width="154" height="32" fill="#3B82F6" fill-opacity="0.32" stroke="#60A5FA" stroke-width="2"/>
+  <text x="635" y="430" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Zebra (斑马线)</text>
+  <!-- Line 3 (outer chunky dashes of bike crossing) = BORDER Vạch dẫn hướng phi cơ giới - nét đứt -->
+  <line x1="558" y1="382" x2="712" y2="382" stroke="#FBBF24" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="635" y="399" text-anchor="middle" font-size="8.2" font-weight="600" fill="#FDE68A">Làn xe đạp ngang</text>
+  <!-- Approach Lanes stopping at Stopline -->
+  <line x1="596" y1="506" x2="596" y2="464" stroke="#22C55E" stroke-width="2.4" marker-end="url(#arr-gr)"/>
+  <line x1="674" y1="506" x2="674" y2="464" stroke="#22C55E" stroke-width="2.4" marker-end="url(#arr-gr)"/>
+  <!-- Labels 1, 2, 3 -->
+  <text x="544" y="462" text-anchor="middle" font-size="8.5" font-weight="700" fill="#E879F9">SL</text>
+  <text x="544" y="428" text-anchor="middle" font-size="8.5" font-weight="700" fill="#60A5FA">1-2</text>
+  <text x="544" y="386" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FBBF24">3</text>
+
+  <!-- Text explanation of Card 4 -->
+  <text x="750" y="336" font-size="10.2" font-weight="700" fill="#0F172A">Cụm 3 vạch nét đứt ngang sau Stopline:</text>
+  <text x="750" y="357" font-size="9.5" fill="#334155">1. <tspan font-weight="700" fill="#A21CAF">Vạch liền dày đầu tiên (SL):</tspan></text>
+  <text x="760" y="371" font-size="9.2" fill="#475569">Gán <tspan font-weight="700">Stopline</tspan>; Lane đi vào dừng tại đây.</text>
+  <text x="750" y="393" font-size="9.5" fill="#334155">2. <tspan font-weight="700" fill="#1D4ED8">Dải giữa vạch đứt 1 &amp; 2 (đi bộ):</tspan></text>
+  <text x="760" y="407" font-size="9.2" fill="#475569">Gán 1 đa giác <tspan font-weight="700">Vạch qua đường (斑马线)</tspan>.</text>
+  <text x="760" y="420" font-size="9.2" fill="#B91C1C" font-weight="600">KHÔNG gán vạch 1 &amp; 2 thành Border.</text>
+  <text x="750" y="442" font-size="9.5" fill="#334155">3. <tspan font-weight="700" fill="#B45309">Vạch đứt ngang thứ 3 (biên xe đạp):</tspan></text>
+  <text x="760" y="456" font-size="9.2" fill="#475569">Gán 1 dây <tspan font-weight="700" fill="#B45309">Border</tspan> loại:</text>
+  <text x="760" y="470" font-size="9.2" font-weight="700" fill="#0F172A">Vạch dẫn hướng phi cơ giới - nét đứt</text>
+  <text x="760" y="484" font-size="9" fill="#64748B">(nối giữa 2 Roadedge trái ↔ phải; các</text>
+  <text x="760" y="497" font-size="9" fill="#64748B">vạch chia làn dọc dừng/bắt đầu ở vạch 3).</text>
+</svg>
